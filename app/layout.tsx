@@ -1,27 +1,27 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const titulo = "Affluente: abastecimento sem falta";
+const descricao =
+  "A SupplyIA agora é Affluente. Ajudamos a indústria de Manaus a não parar por falta de insumo.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://supplyia.com.br"),
-  title: "Claude aplicado à Logística e Supply Chain | SupplyIA",
-  description:
-    "Treinamento in-company para transformar um processo real de supply chain com Claude, governança e resultado medido.",
-  icons: {
-    icon: "/supplyia-icon.svg",
-    shortcut: "/supplyia-icon.svg",
-  },
+  title: titulo,
+  description: descricao,
+  icons: { icon: "/affluente-simbolo.svg", shortcut: "/affluente-simbolo.svg" },
   openGraph: {
-    title: "Claude aplicado à Logística e Supply Chain | SupplyIA",
-    description: "Um processo real. Governança. Resultado medido.",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Claude aplicado à Logística e Supply Chain, SupplyIA" }],
+    title: titulo,
+    description: descricao,
+    images: [{ url: "/og-affluente.png", width: 1200, height: 630, alt: "Affluente. Abastecimento sem falta." }],
     locale: "pt_BR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Claude aplicado à Logística e Supply Chain | SupplyIA",
-    description: "Um processo real. Governança. Resultado medido.",
-    images: ["/og.jpg"],
+    title: titulo,
+    description: descricao,
+    images: ["/og-affluente.png"],
   },
 };
 
