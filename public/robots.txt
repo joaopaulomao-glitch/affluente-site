@@ -1,5 +1,4 @@
-# SupplyIA — robots.txt
-# https://supplyia.com.br
+# Affluente: robots.txt
 
 # ── Motores de busca ──────────────────────────────────────
 User-agent: *

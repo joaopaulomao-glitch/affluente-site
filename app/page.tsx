@@ -13,10 +13,9 @@ export default function Provisoria() {
       </header>
       <main className={estilo.centro}>
         <div className={`${estilo.caixa} ${estilo.texto}`}>
-          <h1 className={estilo.titulo}>A SupplyIA agora é Affluente.</h1>
+          <h1 className={estilo.titulo}>Abastecimento sem falta.</h1>
           <p className={estilo.apoio}>
-            Nome novo e foco mais claro: ajudar a indústria de Manaus a não parar por falta de insumo. O site novo entra
-            no ar em janeiro.
+            A Affluente ajuda a indústria de Manaus a não parar por falta de insumo. O site novo entra no ar em janeiro.
           </p>
           <p>
             A primeira aula grátis para gestores de supply, PCP e compras é na quarta, 27/01/2027, às 18h. As inscrições

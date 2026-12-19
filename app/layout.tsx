@@ -3,7 +3,7 @@ import "./globals.css";
 
 const titulo = "Affluente: abastecimento sem falta";
 const descricao =
-  "A SupplyIA agora é Affluente. Ajudamos a indústria de Manaus a não parar por falta de insumo.";
+  "A Affluente ajuda a indústria de Manaus a não parar por falta de insumo.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://supplyia.com.br"),

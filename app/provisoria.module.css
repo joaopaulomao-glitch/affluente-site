@@ -1,4 +1,4 @@
-/* Página provisória da Affluente no supplyia.com.br, até o site novo entrar no ar. */
+/* Página provisória da Affluente, até o site novo entrar no ar. */
 .pagina{min-height:100dvh;display:flex;flex-direction:column;background:#fff;color:#0D1117;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:24px}
 .topo{background:#0D1117;border-top:3px solid #F59E0B}
 .caixa{width:100%;max-width:1216px;margin:0 auto;padding:24px clamp(20px,5vw,48px)}

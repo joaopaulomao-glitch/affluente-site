@@ -1,6 +1,6 @@
-# supplyia-site
+# affluente-site
 
-Site da SupplyIA (treinamento in-company). Next.js publicado na Vercel.
+Site da Affluente. Next.js publicado na Vercel.
 
     npm install
     npm run dev
