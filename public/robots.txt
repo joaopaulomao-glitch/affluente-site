@@ -54,4 +54,4 @@ User-agent: Applebot
 Allow: /
 
 # ── Sitemap ───────────────────────────────────────────────
-Sitemap: https://supplyia.com.br/sitemap.xml
+Sitemap: https://affluente.com.br/sitemap.xml

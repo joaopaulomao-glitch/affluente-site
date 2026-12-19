@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // O catálogo antigo saiu do ar em 18/12/2026. Redirecionamento temporário:
-  // quando o affluente.com.br entrar, o domínio inteiro passa a redirecionar para lá.
+  // o supplyia.com.br já redireciona inteiro para o affluente.com.br (configurado na Vercel).
   async redirects() {
     return [
       { source: "/catalogo", destination: "/", permanent: false },

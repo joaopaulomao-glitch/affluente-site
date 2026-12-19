@@ -6,7 +6,7 @@ const descricao =
   "A Affluente ajuda a indústria de Manaus a não parar por falta de insumo.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://supplyia.com.br"),
+  metadataBase: new URL("https://affluente.com.br"),
   title: titulo,
   description: descricao,
   icons: { icon: "/affluente-simbolo.svg", shortcut: "/affluente-simbolo.svg" },
