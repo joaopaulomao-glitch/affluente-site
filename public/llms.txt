@@ -1,8 +1,8 @@
 # Affluente
-
-> A Affluente, empresa de Manaus (AM), ajuda a indústria a não parar por falta de insumo. Fundador: João Paulo Costa.
-
-O site novo entra no ar em janeiro de 2027. A primeira aula grátis para gestores de supply, PCP e compras é na quarta, 27/01/2027, às 18h (horário de Manaus).
-
-## Contato
-- WhatsApp: +55 92 97400-8668
+> Abastecimento para as indústrias do Polo Industrial de Manaus. A Affluente capacita equipes para ganhar produtividade e oferece um piloto de análise de pedidos.
+- [Formação Affluente: IA no Abastecimento](https://affluente.com.br/formacao) | 16 horas em 4 semanas para uma única empresa, com medição no dia 30.
+- [Ficha da Formação para Recursos Humanos](https://affluente.com.br/formacao/rh)
+- [Aula gratuita ao vivo](https://affluente.com.br/aula) | 30 minutos para analisar 500 pedidos fictícios e negociar uma entrega parcial.
+- [Aplicação Affluente](https://affluente.com.br/aplicacao) | Piloto de 60 dias com análise manual e envio de prioridades duas vezes por semana.
+- [Radar Affluente](https://affluente.com.br/radar) | Boletim mensal gratuito sobre compras e abastecimento em Manaus.
+- [Privacidade e uso de dados](https://affluente.com.br/privacidade)

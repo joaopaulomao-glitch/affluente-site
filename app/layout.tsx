@@ -1,38 +1,52 @@
-import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
-
-const titulo = "Affluente: abastecimento sem falta";
-const descricao =
-  "A Affluente ajuda a indústria de Manaus a não parar por falta de insumo.";
-
-export const metadata: Metadata = {
+import { Topo, Origem } from "@/components/navegacao";
+const inter = localFont({
+  src: "./fonts/inter.woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--inter",
+});
+const mono = localFont({
+  src: "./fonts/jetbrains-mono.woff2",
+  weight: "100 800",
+  display: "swap",
+  variable: "--mono",
+});
+export const metadata = {
   metadataBase: new URL("https://affluente.com.br"),
-  title: titulo,
-  description: descricao,
-  icons: { icon: "/affluente-simbolo.svg", shortcut: "/affluente-simbolo.svg" },
-  openGraph: {
-    title: titulo,
-    description: descricao,
-    images: [{ url: "/og-affluente.png", width: 1200, height: 630, alt: "Affluente. Abastecimento sem falta." }],
-    locale: "pt_BR",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: titulo,
-    description: descricao,
-    images: ["/og-affluente.png"],
-  },
+  icons: { icon: "/affluente-simbolo.svg", shortcut: "/favicon-32.png" },
 };
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
-      <body>{children}</body>
+    <html lang="pt-BR" className={inter.variable + " " + mono.variable}>
+      <body>
+        <a className="skip" href="#conteudo">
+          Ir para o conteúdo
+        </a>
+        <Origem />
+        <Topo />
+        <main id="conteudo">{children}</main>
+        <footer>
+          <div className="wrap foot">
+            <a href="/">
+              <img
+                src="/affluente-logo-frase-claro.svg"
+                alt="Affluente. Abastecimento sem falta."
+                width="143"
+              />
+            </a>
+            <span>Manaus, AM</span>
+            <nav aria-label="Rodapé">
+              <a href="/formacao">Formação</a>
+              <a href="/formacao/rh">Ficha para o RH</a>
+              <a href="/aplicacao">Aplicação</a>
+              <a href="/radar">Radar</a>
+              <a href="/privacidade">Privacidade</a>
+            </nav>
+          </div>
+        </footer>
+      </body>
     </html>
   );
 }

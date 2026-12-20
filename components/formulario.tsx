@@ -1,0 +1,317 @@
+"use client";
+import { useState, useRef, type FormEvent } from "react";
+import {
+  campos,
+  complemento,
+  validar,
+  type Tipo,
+  type Dados,
+  type Campo,
+} from "@/conteudo/campos";
+import { medir } from "./medicao";
+import { contato } from "@/conteudo/contato";
+import { proxima } from "@/conteudo/aulas";
+const info = {
+  aula: [
+    "Quero participar da aula gratuita",
+    "Usamos seus dados para enviar o acesso por e-mail e falar com você sobre a aula e a Formação.",
+  ],
+  proposta: [
+    "Quero receber uma proposta",
+    "Usamos suas respostas para preparar a proposta e entrar em contato sobre o pedido.",
+  ],
+  radar: [
+    "Quero receber o Radar gratuitamente",
+    "Um e-mail por mês. Para cancelar, responda ao boletim pedindo a saída.",
+  ],
+};
+export function Formulario({
+  tipo,
+  anterior,
+}: {
+  tipo: Tipo;
+  anterior?: string;
+}) {
+  const [erros, setErros] = useState<Dados>({});
+  const [status, setStatus] = useState("");
+  const ocupado = useRef(false),
+    id = useRef("");
+  const extra = !!anterior;
+  const iniciou = useRef(false);
+  const lista = (extra ? complemento : campos)[tipo];
+  const grupos: [string, Campo[]][] = extra
+    ? [
+        [
+          tipo === "aula"
+            ? "Sobre sua equipe"
+            : "Dados para personalizar a proposta",
+          lista,
+        ],
+      ]
+    : [
+        [
+          tipo === "radar"
+            ? "Receba o Radar por e-mail"
+            : tipo === "proposta"
+              ? "Quem vai receber a proposta?"
+              : "Inscrição gratuita",
+          lista,
+        ],
+      ];
+  function mostrarErros(form: HTMLFormElement, e: Dados) {
+    setErros(e);
+    setStatus("");
+    const campo = form.elements.namedItem(Object.keys(e)[0]);
+    if (campo instanceof HTMLElement) campo.focus();
+  }
+  async function enviar(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (ocupado.current) return;
+    const form = event.currentTarget;
+    const dados = Object.fromEntries(new FormData(form)) as Dados;
+    const e = validar(tipo, dados, extra);
+    if (extra && !lista.some((c) => dados[c.nome]?.trim())) {
+      setStatus("vazio");
+      return;
+    }
+    if (Object.keys(e).length) return mostrarErros(form, e);
+    ocupado.current = true;
+    setErros({});
+    setStatus("enviando");
+    try {
+      if (process.env.NEXT_PUBLIC_PREVIA === "1") {
+        setStatus("previa");
+        ocupado.current = false;
+        return;
+      }
+      if (!id.current) id.current = crypto.randomUUID();
+      let origem = "";
+      try {
+        origem = sessionStorage.getItem("origem") || "";
+      } catch {}
+      const aula = tipo === "aula" ? proxima()?.data || "A confirmar" : "";
+      const r = await fetch("/api/registro", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          tipo,
+          dados,
+          origem,
+          idEnvio: anterior || id.current,
+          complementar: extra,
+          aula,
+        }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const resp = await r.json();
+      if (resp.erros) {
+        mostrarErros(form, resp.erros);
+        ocupado.current = false;
+        return;
+      }
+      if (!r.ok || resp.ok !== true) throw Error();
+      if (extra) {
+        setStatus("completo");
+        try {
+          sessionStorage.setItem("extra-" + anterior, "1");
+        } catch {}
+        return;
+      }
+      medir("envio", "/" + tipo);
+      if (tipo === "radar") {
+        setStatus("feito");
+        return;
+      }
+      try {
+        sessionStorage.setItem(
+          "recibo-" + tipo,
+          JSON.stringify({ aula, quando: Date.now(), id: id.current }),
+        );
+      } catch {
+        setStatus("semRecibo");
+        return;
+      }
+      location.assign(
+        tipo === "aula" ? "/aula/inscricao-feita" : "/proposta/pedido-enviado",
+      );
+    } catch {
+      setStatus("falha");
+      ocupado.current = false;
+    }
+  }
+  if (status === "semRecibo")
+    return (
+      <div className="box" role="status">
+        <h2>Registro recebido.</h2>
+        <p>
+          {tipo === "aula"
+            ? "Confira seu e-mail para receber o acesso."
+            : "A proposta chega por e-mail em até 48 horas."}{" "}
+          Seu navegador bloqueou a confirmação nesta aba. Não é preciso repetir
+          o envio.
+        </p>
+      </div>
+    );
+  if (status === "completo")
+    return (
+      <p role="status">As informações complementares foram registradas.</p>
+    );
+  return (
+    <>
+      {status === "feito" ? (
+        <div role="status" className="box">
+          <h2>Você está na lista do Radar.</h2>
+          <p>
+            A próxima edição do Radar Affluente chegará ao e-mail que você
+            informou.
+          </p>
+        </div>
+      ) : (
+        <form
+          className={"form " + tipo}
+          method="post"
+          noValidate
+          onSubmit={enviar}
+          onChange={(e) => {
+            if (!iniciou.current && !extra) {
+              iniciou.current = true;
+              medir("inicio", "/" + tipo);
+            }
+            if (status === "vazio" || status === "previa") setStatus("");
+            const key = e.target.getAttribute("name") || "";
+            if (erros[key]) setErros({ ...erros, [key]: "" });
+          }}
+        >
+          <div hidden aria-hidden="true">
+            <label>
+              Site pessoal
+              <input name="site" autoComplete="off" tabIndex={-1} />
+            </label>
+          </div>
+          {grupos.map(([titulo, grupo]) => (
+            <fieldset key={titulo}>
+              <legend>{titulo}</legend>
+              <div className="fields">
+                {grupo.map(
+                  ({
+                    nome,
+                    titulo,
+                    largo,
+                    opcoes,
+                    opcional,
+                    exemplo,
+                    auto,
+                  }) => {
+                    const props = {
+                      id: nome,
+                      name: nome,
+                      required: !opcional,
+                      "aria-invalid": Boolean(erros[nome]),
+                      "aria-describedby": erros[nome]
+                        ? nome + "-erro"
+                        : undefined,
+                    };
+                    return (
+                      <div key={nome} className={largo ? "wide" : ""}>
+                        <label htmlFor={nome}>
+                          {titulo}
+                          {opcional && <small> (opcional)</small>}
+                        </label>
+                        {opcoes ? (
+                          <select {...props} defaultValue="">
+                            <option disabled value="">
+                              Selecione uma opção
+                            </option>
+                            {opcoes.map((x) => (
+                              <option key={x}>{x}</option>
+                            ))}
+                          </select>
+                        ) : (
+                          <input
+                            {...props}
+                            autoComplete={auto || "off"}
+                            type={
+                              nome === "email"
+                                ? "email"
+                                : nome === "whatsapp"
+                                  ? "tel"
+                                  : "text"
+                            }
+                            placeholder={exemplo}
+                            inputMode={
+                              ["horas", "custo"].includes(nome)
+                                ? "decimal"
+                                : undefined
+                            }
+                            maxLength={250}
+                          />
+                        )}
+                        {erros[nome] && (
+                          <span id={nome + "-erro"} className="error">
+                            {erros[nome]}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  },
+                )}
+              </div>
+              {tipo === "proposta" && grupo.some((c) => c.nome === "custo") && (
+                <p className="ajudaCusto">
+                  Some as horas de todas as pessoas que fazem a tarefa. Para o
+                  custo por hora, use uma estimativa da empresa. Se precisar de
+                  ajuda, <a href={contato.whatsapp}>fale com João Paulo</a>.
+                </p>
+              )}
+            </fieldset>
+          ))}
+          <button type="submit" disabled={status === "enviando"}>
+            {status === "enviando"
+              ? "Enviando…"
+              : extra
+                ? "Enviar informações opcionais"
+                : info[tipo][0]}
+          </button>
+          {status === "vazio" && (
+            <p role="alert" className="error">
+              Preencha pelo menos um campo ou feche esta etapa opcional.
+            </p>
+          )}
+          {status === "previa" && (
+            <p role="status" className="fine">
+              Campos conferidos na prévia. Nenhum dado foi enviado.
+            </p>
+          )}
+          {status === "falha" && (
+            <p role="alert" className="error">
+              Não conseguimos registrar agora. Tente de novo ou{" "}
+              <a href={contato.whatsapp}>fale pelo WhatsApp</a>.
+            </p>
+          )}
+          <p className="fine">
+            {extra
+              ? "Essas informações ficam vinculadas ao envio inicial."
+              : info[tipo][1]}{" "}
+            <a href="/privacidade">Como cuidamos dos seus dados</a>.
+          </p>
+          {process.env.NEXT_PUBLIC_PREVIA === "1" && (
+            <p className="fine">
+              <strong>Prévia privada.</strong> Use apenas dados fictícios. Esta
+              versão não registra envios.
+            </p>
+          )}
+        </form>
+      )}
+      {process.env.NEXT_PUBLIC_PREVIA === "1" && tipo !== "radar" && !extra && (
+        <details className="extra ensaio">
+          <summary>Prévia da etapa opcional</summary>
+          <p>
+            Na versão oficial, esta etapa aparece após o registro. Este teste
+            não grava respostas.
+          </p>
+          <Formulario tipo={tipo} anterior="previa" />
+        </details>
+      )}
+    </>
+  );
+}

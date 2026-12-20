@@ -1,14 +1,19 @@
 import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
-  // O catálogo antigo saiu do ar em 18/12/2026. Redirecionamento temporário:
-  // o supplyia.com.br já redireciona inteiro para o affluente.com.br (configurado na Vercel).
-  async redirects() {
-    return [
-      { source: "/catalogo", destination: "/", permanent: false },
-      { source: "/catalogo.pdf", destination: "/", permanent: false },
-    ];
-  },
+const preview = process.env.SITES_PREVIEW_BUILD === "1";
+const config: NextConfig = {
+  devIndicators: false,
+  poweredByHeader: false,
+  ...(preview
+    ? { output: "export", trailingSlash: true }
+    : {
+        async redirects() {
+          return ["/catalogo", "/catalogo.pdf"].map((source) => ({
+            source,
+            destination: "/",
+            permanent: false,
+          }));
+        },
+      }),
+  env: { NEXT_PUBLIC_PREVIA: preview ? "1" : "0" },
 };
-
-export default nextConfig;
+export default config;
