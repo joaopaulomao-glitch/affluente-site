@@ -1,6 +1,6 @@
 import { Instrutor } from "@/components/instrutor";
 import { meta } from "@/components/meta";
-import { DataAula } from "@/components/data";
+import { DataAula, Repeticao } from "@/components/data";
 import { Formulario } from "@/components/formulario";
 export const metadata = meta(
   "/aula",
@@ -30,6 +30,7 @@ export default function Page() {
             <div>
               <DataAula />
               <p>Horário de Manaus · On-line · Sem gravação</p>
+              <Repeticao />
             </div>
             <a className="btn irInscricao" href="#inscricao">
               Quero participar da aula gratuita

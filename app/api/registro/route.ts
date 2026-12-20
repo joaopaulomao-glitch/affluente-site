@@ -79,13 +79,11 @@ export async function POST(req: Request) {
       return json({ ok: false }, 400);
     const erros = validar(tipo, dados, complementar);
     if (Object.keys(erros).length) return json({ ok: false, erros }, 422);
-    const sessao = !complementar && tipo === "aula" ? proxima() : null;
-    if (
-      !complementar &&
-      tipo === "aula" &&
-      aula !== (sessao?.data || "A confirmar")
-    )
-      return json({ ok: false }, 409);
+    const inscricao = !complementar && tipo === "aula";
+    const agora = Date.now();
+    const sessao = inscricao ? proxima(agora) : null;
+    // A data vista no formulário serve apenas para avisar se houve uma troca.
+    const data = sessao?.data || "A confirmar";
     const url = process.env.PLANILHA_URL,
       chave = process.env.PLANILHA_CHAVE;
     if (!url || !chave) return json({ ok: false }, 503);
@@ -108,14 +106,14 @@ export async function POST(req: Request) {
       tipo,
       complementar,
       idEnvio,
-      enviadoEm: new Date().toISOString(),
+      enviadoEm: new Date(agora).toISOString(),
       pagina: "/" + tipo,
       origem: JSON.stringify(campanha),
       ...limpos,
       // Nunca aceitar o ambiente, a data do convite ou o corpo do e-mail do cliente.
       ambiente: process.env.VERCEL_ENV || "development",
       ...(sessao ? { horaAula: sessao.hora, convite: agenda(sessao) } : {}),
-      ...(!complementar && tipo === "aula" ? { aula } : {}),
+      ...(inscricao ? { aula: data } : {}),
     };
     const r = await fetch(url, {
       method: "POST",
@@ -125,6 +123,8 @@ export async function POST(req: Request) {
       signal: AbortSignal.timeout(15000),
     });
     if (!r.ok || (await r.json())?.ok !== true) return json({ ok: false }, 502);
+    if (inscricao)
+      return json({ ok: true, aula: data, mudou: Boolean(aula && aula !== data), agora });
     return json({ ok: true });
   } catch {
     return json({ ok: false }, 503);

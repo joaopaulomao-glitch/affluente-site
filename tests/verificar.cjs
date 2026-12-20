@@ -2,7 +2,7 @@ const ts = require("typescript"),
   fs = require("node:fs"),
   vm = require("node:vm"),
   assert = require("node:assert/strict");
-const { test } = require("node:test");
+const { test, after } = require("node:test");
 require.extensions[".ts"] = (m, f) =>
   m._compile(
     ts.transpileModule(fs.readFileSync(f, "utf8"), {
@@ -13,31 +13,60 @@ require.extensions[".ts"] = (m, f) =>
     }).outputText,
     f,
   );
-const { proxima, aulas, inicio, agenda } = require("../conteudo/aulas.ts");
+const { calendario, aulaNaData, proxima, inicio, agenda } = require("../conteudo/aulas.ts");
 const { POST } = require("../app/api/registro/route.ts");
+const { GET } = require("../app/api/aula/route.ts");
 const { campos } = require("../conteudo/campos.ts");
-const primeira = aulas[0],
-  t = inicio(primeira);
+const primeira = aulaNaData("2027-01-26"), t = inicio(primeira);
 const real = Date.now;
+after(() => { Date.now = real; });
 Date.now = () => t - 10000;
-test("Manaus, antes, início, durante, término e próxima confirmação", () => {
-  assert.equal(t, Date.parse("2027-01-27T22:00:00Z"));
-  for (const n of [-1, 0, 1799999]) assert.equal(proxima(t + n), primeira);
-  assert.equal(proxima(t + 1800000), null);
-  assert.equal(
-    proxima(t + 3600000, [primeira, { ...aulas[1], confirmada: true }]).data,
-    "2027-02-10",
-  );
-  assert.match(
-    agenda(primeira),
-    /DTSTART;TZID=America\/Manaus:20270127T180000\r\nDTEND;TZID=America\/Manaus:20270127T183000/,
-  );
+test("a-g | horário de Manaus, início, fim e semanas canceladas", () => {
+  assert.equal(t, Date.parse("2027-01-26T22:00:00Z"));
+  for (const [instante, data, aoVivo] of [
+    [t - 86400000, "2027-01-26", false],
+    [t - 60000, "2027-01-26", false],
+    [t, "2027-02-02", true],
+    [t + 1799999, "2027-02-02", true],
+    [t + 1800000, "2027-02-02", false],
+    [Date.parse("2027-02-02T22:31Z"), "2027-02-16", false],
+    [Date.parse("2027-08-31T22:31Z"), "2027-09-14", false],
+    [Date.parse("2027-12-14T22:31Z"), "2028-01-04", false],
+  ]) {
+    const s = calendario(instante);
+    assert.equal(s.proxima.data, data);
+    assert.equal(s.aoVivo, aoVivo);
+    assert.ok(s.troca > instante);
+  }
+  for (const cancelada of ["02-09", "09-07", "10-12", "11-02", "12-21", "12-28"]) {
+    const agora = Date.parse("2027-" + cancelada + "T22:01Z");
+    assert.equal(calendario(agora).aberta, false);
+    assert.equal(calendario(agora).aoVivo, false);
+    assert.ok(inicio(proxima(agora)) > agora);
+  }
+});
+test("Convite individual com início, término e entrada pública", () => {
+  const ics = agenda(primeira);
+  assert.match(ics, /DTSTART;TZID=America\/Manaus:20270126T180000\r\nDTEND;TZID=America\/Manaus:20270126T183000/);
+  assert.match(ics, /LOCATION:https:\/\/affluente.com.br\/entrar/);
+  assert.equal(ics.match(/BEGIN:VEVENT/g).length, 1);
+  assert.ok(!ics.includes("RRULE"));
+});
+test("k-m | janela da sala, atualização sem cache e pausa", async () => {
+  for (const [min, aberta] of [[-16,false],[-15,true],[-14,true],[0,true],[30,false],[31,false]]) {
+    assert.equal(calendario(t + min * 60000).aberta, aberta);
+  }
+  const resposta = GET();
+  assert.match(resposta.headers.get("cache-control"), /no-store/);
+  assert.equal((await resposta.json()).agora, Date.now());
+  assert.deepEqual(calendario(t, true), { proxima: null, aberta: false, aoVivo: false, troca: null });
 });
 const chave = crypto.randomUUID();
 const abas = {},
   avisos = [];
 let travado = false;
 const script = {
+  Date, // A planilha simulada e o servidor usam o mesmo instante.
   Utilities: { formatDate: () => "2026-12-19" },
   PropertiesService: {
     getScriptProperties: () => ({
@@ -157,10 +186,31 @@ for (const tipo of ["aula", "proposta", "radar"])
       assert.equal(travado, false);
     },
   );
+test("i | o servidor registra a nova data mesmo que o formulário envie a anterior", async () => {
+  const antes = Date.now;
+  Date.now = () => t + 60000;
+  try {
+    const resp = await POST(new Request("https://example.invalid/api/registro", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        tipo: "aula", aula: primeira.data, idEnvio: crypto.randomUUID(),
+        dados: { nome: "TESTE INTERNO", empresa: "Teste", cargo: "Teste",
+          whatsapp: "92900000000", email: "teste@example.invalid" },
+      }),
+    }));
+    assert.equal(resp.status, 200);
+    const resultado = await resp.json();
+    assert.equal(resultado.mudou, true);
+    assert.equal(resultado.aula, "2027-02-02");
+    assert.ok(abas.Aula.rows.at(-1).includes(resultado.aula));
+  } finally {
+    Date.now = antes;
+    abas.Aula.rows.pop();
+  }
+});
 test("Caracteres de fórmula no início da célula", () => {
   for (const c of ["=", "+", "-", "@", "  ="])
     assert.equal(script.textoSeguro(c + "1"), "'" + c + "1");
-  Date.now = real;
 });
 test("Chegada no começo do dia, quantidade a antecipar e custo da parada", () => {
   const { cenario } = require("../conteudo/cenario.ts");

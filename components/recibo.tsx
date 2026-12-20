@@ -1,13 +1,15 @@
 "use client";
 import { useState, useEffect } from "react";
-import { aulas, dataCurta, hora, agenda, inicio } from "@/conteudo/aulas";
+import { aulaNaData, dataCurta, hora, agenda } from "@/conteudo/aulas";
+import { Faixa, useAula } from "./data";
 import { Formulario } from "./formulario";
 import { contato } from "@/conteudo/contato";
 export function Recibo({ tipo }: { tipo: "aula" | "proposta" }) {
+  const estado = useAula(tipo === "aula");
   const revisao = process.env.NEXT_PUBLIC_REVISAO === "1";
   const [finalizado, finalizar] = useState(false);
   const [recibo, set] = useState<
-    { aula: string; quando: number; id: string } | null | undefined
+    { aula: string; mudou?: boolean; agora?: number; quando: number; id: string } | null | undefined
   >(undefined);
   useEffect(() => {
     try {
@@ -64,11 +66,13 @@ export function Recibo({ tipo }: { tipo: "aula" | "proposta" }) {
         {adicional}
       </>
     );
-  const a = aulas.find((a) => a.data === recibo.aula && a.confirmada);
+  if (estado === undefined) return <p>Conferindo a aula…</p>;
+  const a = estado && !estado.proxima ? null : aulaNaData(recibo.aula);
   if (!a)
     return (
       <>
         <h1>Cadastro recebido.</h1>
+        {recibo.mudou && <p role="status">A programação mudou durante o preenchimento.</p>}
         <p>
           Próxima data em breve. Vamos avisar por e-mail assim que a aula for
           confirmada.
@@ -78,19 +82,19 @@ export function Recibo({ tipo }: { tipo: "aula" | "proposta" }) {
     );
   return (
     <>
+      <Faixa />
       <h1>
         Inscrição confirmada.
         <br />
         Aula na {dataCurta(a).toLowerCase()}, às {hora(a)}.
       </h1>
+      {recibo.mudou && (
+        <p role="status">A data mudou durante o preenchimento. Sua inscrição ficou para {dataCurta(a).toLowerCase()}, às {hora(a)}.</p>
+      )}
       <p>
         {revisao
           ? "Inscrição de teste. Esta prévia não envia o acesso à sala."
-          : recibo.quando < inicio(a) - 18 * 3600000
-            ? "Você receberá o link por e-mail até " +
-              dataCurta(a, -1).toLowerCase() +
-              "."
-            : "Se ainda não recebeu o link, peça o acesso pelo WhatsApp."}{" "}
+          : <>Estamos enviando o link para o seu e-mail. Se não chegar em 10 min, olhe o spam ou entre por <a href="/entrar">affluente.com.br/entrar</a>.</>}{" "}
         A aula dura 30 minutos e segue o horário de Manaus. É ao vivo, sem
         gravação.
       </p>
@@ -98,7 +102,7 @@ export function Recibo({ tipo }: { tipo: "aula" | "proposta" }) {
         className="btn"
         download={"affluente-" + a.data + ".ics"}
         href={
-          "data:text/calendar;charset=utf-8," + encodeURIComponent(agenda(a))
+          "data:text/calendar;charset=utf-8," + encodeURIComponent(agenda(a, recibo.agora))
         }
       >
         Colocar na minha agenda

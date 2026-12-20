@@ -10,7 +10,7 @@ import {
 } from "@/conteudo/campos";
 import { medir } from "./medicao";
 import { contato } from "@/conteudo/contato";
-import { proxima } from "@/conteudo/aulas";
+import { useAula } from "./data";
 const emRevisao = process.env.NEXT_PUBLIC_REVISAO === "1";
 const info = {
   aula: [
@@ -35,10 +35,14 @@ export function Formulario({
 }) {
   const [erros, setErros] = useState<Dados>({});
   const [status, setStatus] = useState("");
+  const [semAba, setSemAba] = useState("");
   const ocupado = useRef(false),
     id = useRef("");
   const extra = !!anterior;
   const iniciou = useRef(false);
+  const estado = useAula(tipo === "aula" && !extra);
+  const exibida = estado ? estado.proxima?.data || "A confirmar" : "";
+  const dataInicial = useRef("");
   const lista = (extra ? complemento : campos)[tipo];
   const grupos: [string, Campo[]][] = extra
     ? [
@@ -91,7 +95,7 @@ export function Formulario({
       try {
         origem = sessionStorage.getItem("origem") || "";
       } catch {}
-      const aula = tipo === "aula" ? proxima()?.data || "A confirmar" : "";
+      const aula = dataInicial.current || exibida;
       const r = await fetch("/api/registro", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -127,9 +131,16 @@ export function Formulario({
       try {
         sessionStorage.setItem(
           "recibo-" + tipo,
-          JSON.stringify({ aula, quando: Date.now(), id: id.current }),
+          JSON.stringify({
+            aula: resp.aula, mudou: resp.mudou, agora: resp.agora,
+            quando: Date.now(), id: id.current,
+          }),
         );
       } catch {
+        if (tipo === "aula")
+          setSemAba(resp.aula === "A confirmar" ? "Próxima data em breve." :
+            (resp.mudou ? "A data mudou durante o preenchimento. " : "") +
+            "Inscrição para " + resp.aula.split("-").reverse().join("/") + ".");
         setStatus("semRecibo");
         return;
       }
@@ -147,7 +158,7 @@ export function Formulario({
         <h2>Registro recebido.</h2>
         <p>
           {tipo === "aula"
-            ? "Confira seu e-mail para receber o acesso."
+            ? semAba
             : "A proposta chega por e-mail em até 48 horas."}{" "}
           Seu navegador bloqueou a confirmação nesta aba. Não é preciso repetir
           o envio.
@@ -178,6 +189,7 @@ export function Formulario({
           onChange={(e) => {
             if (!iniciou.current && !extra) {
               iniciou.current = true;
+              dataInicial.current = exibida;
               medir("inicio", "/" + tipo);
             }
             if (status === "vazio" || status === "previa") setStatus("");
@@ -302,7 +314,7 @@ export function Formulario({
             {extra
               ? "Essas informações ficam vinculadas ao envio inicial."
               : info[tipo][1]}{" "}
-            <a href="/privacidade">Como cuidamos dos seus dados</a>.
+            <a href="/privacidade">Como cuidamos dos seus dados</a>
           </p>
           {process.env.NEXT_PUBLIC_PREVIA === "1" && (
             <p className="fine">
