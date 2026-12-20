@@ -6,7 +6,7 @@ import {
   type Tipo,
   type Dados,
 } from "../../../conteudo/campos";
-import { proxima } from "../../../conteudo/aulas";
+import { agenda, proxima } from "../../../conteudo/aulas";
 const json = (body: object, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 export async function POST(req: Request) {
@@ -79,10 +79,11 @@ export async function POST(req: Request) {
       return json({ ok: false }, 400);
     const erros = validar(tipo, dados, complementar);
     if (Object.keys(erros).length) return json({ ok: false, erros }, 422);
+    const sessao = !complementar && tipo === "aula" ? proxima() : null;
     if (
       !complementar &&
       tipo === "aula" &&
-      aula !== (proxima()?.data || "A confirmar")
+      aula !== (sessao?.data || "A confirmar")
     )
       return json({ ok: false }, 409);
     const url = process.env.PLANILHA_URL,
@@ -111,6 +112,9 @@ export async function POST(req: Request) {
       pagina: "/" + tipo,
       origem: JSON.stringify(campanha),
       ...limpos,
+      // Nunca aceitar o ambiente, a data do convite ou o corpo do e-mail do cliente.
+      ambiente: process.env.VERCEL_ENV || "development",
+      ...(sessao ? { horaAula: sessao.hora, convite: agenda(sessao) } : {}),
       ...(!complementar && tipo === "aula" ? { aula } : {}),
     };
     const r = await fetch(url, {

@@ -247,3 +247,88 @@ test("Contagem agregada sem gravação dos dados do formulário", async () => {
   assert.equal(abas.Indicadores.rows.length, 2);
   assert.equal(abas.Indicadores.rows[1].join("|"), "2026-12-19|/aula|visita|2");
 });
+
+test("Comprovantes da prévia restritos ao destinatário interno e sem dados livres", () => {
+  const email = "interno@example.invalid";
+  const notas = [],
+    caixa = [];
+  const sheet = { getRange: () => ({ setNote: (nota) => notas.push(nota) }) };
+  const props = { getProperty: () => "" };
+  script.MailApp.sendEmail = (m) => caixa.push(m);
+  script.Utilities.newBlob = (conteudo, mime, nome) => ({
+    conteudo,
+    mime,
+    nome,
+  });
+  for (const tipo of ["aula", "proposta", "radar"]) {
+    const d = {
+      tipo,
+      email,
+      ambiente: "preview",
+      aula: primeira.data,
+      horaAula: primeira.hora,
+      convite: agenda(primeira),
+      nome: "Dados que não devem ser replicados",
+    };
+    const enviar = (data) =>
+      script.confirmarRegistro(data, email, props, sheet, 2, 6);
+    const antes = caixa.length;
+    enviar({ ...d, email: "visitante@example.invalid" });
+    enviar({ ...d, ambiente: "production" });
+    enviar({ ...d, email: email + ",outra@example.invalid" });
+    assert.equal(caixa.length, antes);
+    enviar(d);
+    const msg = caixa.at(-1);
+    assert.equal(caixa.length, antes + 1);
+    assert.equal(msg.to, email);
+    assert.match(msg.subject, /^\[TESTE\]/);
+    assert(!msg.body.includes(d.nome));
+    if (tipo === "aula") {
+      assert.equal(msg.attachments[0].conteudo, agenda(primeira));
+      assert.equal(msg.attachments[0].mime, "text/calendar");
+    }
+    if (tipo === "proposta") assert.match(msg.body, /48 horas/);
+    if (tipo === "radar") assert.match(msg.body, /cancelar/);
+  }
+  assert.equal(notas.length, 3);
+});
+test("Falha no comprovante mantém o cadastro, registra pendência e não repete a entrega", () => {
+  let envios = 0,
+    nota = "";
+  script.MailApp.sendEmail = (m) => {
+    if (typeof m === "object") {
+      envios++;
+      throw Error("cota");
+    }
+  };
+  const tab = abas.Radar,
+    obter = tab.getRange;
+  tab.getRange = (...args) => ({
+    ...obter(...args),
+    setNote: (v) => (nota = v),
+  });
+  const dados = {
+    chave,
+    tipo: "radar",
+    nome: "Teste",
+    email: "teste",
+    idEnvio: crypto.randomUUID(),
+    ambiente: "preview",
+  };
+  const original = script.PropertiesService.getScriptProperties;
+  script.PropertiesService.getScriptProperties = () => ({
+    getProperty: (k) =>
+      k === "EMAIL_AVISO" ? "caixa@example.invalid" : original().getProperty(k),
+  });
+  dados.email = "caixa@example.invalid";
+  const n = tab.rows.length;
+  for (let i = 0; i < 2; i++)
+    assert.equal(
+      script.doPost({ postData: { contents: JSON.stringify(dados) } }).ok,
+      true,
+    );
+  assert.equal(tab.rows.length, n + 1);
+  assert.equal(envios, 1);
+  assert.match(nota, /pendente/);
+  script.PropertiesService.getScriptProperties = original;
+});

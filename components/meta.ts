@@ -23,7 +23,9 @@ export function meta(
     description,
     alternates: { canonical: url },
     robots:
-      hide || process.env.NEXT_PUBLIC_PREVIA === "1"
+      hide ||
+      process.env.NEXT_PUBLIC_PREVIA === "1" ||
+      process.env.NEXT_PUBLIC_REVISAO === "1"
         ? { index: false, follow: false }
         : undefined,
     openGraph: {

@@ -13,14 +13,20 @@ export default function Page() {
   return (
     <>
       <section className="dark home">
-        <img
-          className="rio"
-          src="/terminal-manaus.webp"
-          width="1902"
-          height="827"
-          fetchPriority="high"
-          alt="Ilustração de um terminal fluvial moderno com navio de contêineres, guindastes e caminhões ao pôr do sol"
-        />
+        <picture>
+          <source
+            media="(max-width: 740px)"
+            srcSet="/terminal-manaus-mobile.webp"
+          />
+          <img
+            className="rio"
+            src="/terminal-manaus.webp"
+            width="1902"
+            height="827"
+            fetchPriority="high"
+            alt="Ilustração de um terminal fluvial moderno com navio de contêineres, guindastes e caminhões ao pôr do sol"
+          />
+        </picture>
         <div className="wrap hero">
           <span className="local">Polo Industrial de Manaus</span>
           <h1>

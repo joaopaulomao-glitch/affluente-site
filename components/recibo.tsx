@@ -4,6 +4,7 @@ import { aulas, dataCurta, hora, agenda, inicio } from "@/conteudo/aulas";
 import { Formulario } from "./formulario";
 import { contato } from "@/conteudo/contato";
 export function Recibo({ tipo }: { tipo: "aula" | "proposta" }) {
+  const revisao = process.env.NEXT_PUBLIC_REVISAO === "1";
   const [finalizado, finalizar] = useState(false);
   const [recibo, set] = useState<
     { aula: string; quando: number; id: string } | null | undefined
@@ -54,8 +55,10 @@ export function Recibo({ tipo }: { tipo: "aula" | "proposta" }) {
       <>
         <h1>Recebemos seu pedido de proposta.</h1>
         <p>
-          Em até 48 horas, a Affluente envia a proposta para o e-mail que você
-          informou. Se precisar corrigir algum dado,{" "}
+          {revisao
+            ? "Pedido de teste registrado. Esta prévia não gera uma proposta comercial."
+            : "Em até 48 horas, a Affluente envia a proposta para o e-mail que você informou."}{" "}
+          Se precisar corrigir algum dado,{" "}
           <a href={contato.whatsapp}>fale com João Paulo pelo WhatsApp</a>.
         </p>
         {adicional}
@@ -81,11 +84,13 @@ export function Recibo({ tipo }: { tipo: "aula" | "proposta" }) {
         Aula na {dataCurta(a).toLowerCase()}, às {hora(a)}.
       </h1>
       <p>
-        {recibo.quando < inicio(a) - 18 * 3600000
-          ? "Você receberá o link por e-mail até " +
-            dataCurta(a, -1).toLowerCase() +
-            "."
-          : "Se ainda não recebeu o link, peça o acesso pelo WhatsApp."}{" "}
+        {revisao
+          ? "Inscrição de teste. Esta prévia não envia o acesso à sala."
+          : recibo.quando < inicio(a) - 18 * 3600000
+            ? "Você receberá o link por e-mail até " +
+              dataCurta(a, -1).toLowerCase() +
+              "."
+            : "Se ainda não recebeu o link, peça o acesso pelo WhatsApp."}{" "}
         A aula dura 30 minutos e segue o horário de Manaus. É ao vivo, sem
         gravação.
       </p>

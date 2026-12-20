@@ -11,6 +11,7 @@ import {
 import { medir } from "./medicao";
 import { contato } from "@/conteudo/contato";
 import { proxima } from "@/conteudo/aulas";
+const emRevisao = process.env.NEXT_PUBLIC_REVISAO === "1";
 const info = {
   aula: [
     "Quero participar da aula gratuita",
@@ -62,7 +63,8 @@ export function Formulario({
     setErros(e);
     setStatus("");
     const campo = form.elements.namedItem(Object.keys(e)[0]);
-    if (campo instanceof HTMLElement) campo.focus();
+    if (campo instanceof HTMLElement)
+      requestAnimationFrame(() => campo.focus());
   }
   async function enviar(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -162,8 +164,9 @@ export function Formulario({
         <div role="status" className="box">
           <h2>Você está na lista do Radar.</h2>
           <p>
-            A próxima edição do Radar Affluente chegará ao e-mail que você
-            informou.
+            {emRevisao
+              ? "Teste registrado. Nenhum boletim será enviado por esta prévia."
+              : "A próxima edição do Radar Affluente chegará ao e-mail que você informou."}
           </p>
         </div>
       ) : (
@@ -188,6 +191,13 @@ export function Formulario({
               <input name="site" autoComplete="off" tabIndex={-1} />
             </label>
           </div>
+          {emRevisao && !extra && (
+            <p className="avisoRevisao">
+              <strong>Prévia de teste.</strong> Os dados são gravados. Use
+              apenas dados fictícios. O envio de e-mails externos está
+              desativado.
+            </p>
+          )}
           {grupos.map(([titulo, grupo]) => (
             <fieldset key={titulo}>
               <legend>{titulo}</legend>

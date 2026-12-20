@@ -1,15 +1,29 @@
 import { meta } from "@/components/meta";
 import { contato } from "@/conteudo/contato";
+const pendente = ![
+  contato.cnpj,
+  contato.email,
+  contato.prazo,
+  contato.resposta,
+  contato.atualizada,
+].every(Boolean);
+const canal = contato.email ? (
+  <a href={"mailto:" + contato.email}>{contato.email}</a>
+) : (
+  <a href={contato.whatsapp}>WhatsApp da Affluente</a>
+);
 export const metadata = meta(
   "/privacidade",
   "Privacidade e uso de dados",
   "Entenda quais dados a Affluente recebe nos formulários, para que os usa e como solicitar acesso, correção ou exclusão.",
+  pendente,
 );
 export default function Page() {
   return (
     <>
       <section className="dark privacidade">
         <div className="wrap hero">
+          {pendente && <span className="local">Documento em revisão</span>}
           <h1>Como cuidamos dos seus dados</h1>
           <p>
             Veja o que acontece com as informações que você envia ao se
@@ -24,7 +38,8 @@ export default function Page() {
               <h2>Quem é o responsável?</h2>
               <p>
                 João Paulo Costa é o responsável pelo tratamento dos dados na
-                Affluente, CNPJ {contato.cnpj}, em Manaus, AM.
+                Affluente{contato.cnpj ? ", CNPJ " + contato.cnpj : ""}, em
+                Manaus, AM.
               </p>
             </section>
             <section>
@@ -47,7 +62,7 @@ export default function Page() {
               <p>
                 <strong>Radar.</strong> Usamos seu nome e e-mail para enviar o
                 boletim mensal. Informar a empresa é opcional. Para cancelar,
-                responda ao boletim ou escreva para {contato.email}.
+                responda ao boletim ou use o canal de atendimento abaixo.
               </p>
             </section>
             <section>
@@ -68,19 +83,26 @@ export default function Page() {
               <p>
                 Usamos a Vercel para hospedar o site e os serviços do Google
                 para registrar as respostas e enviar avisos. Não vendemos seus
-                dados. Excluímos os registros depois de {contato.prazo} sem
-                contato ou antes, se você solicitar.
+                dados.{" "}
+                {contato.prazo
+                  ? "Excluímos os registros depois de " +
+                    contato.prazo +
+                    " sem contato ou antes, se você solicitar."
+                  : "O prazo de guarda dos registros ainda está em definição."}
               </p>
             </section>
             <section>
               <h2>Como consultar, corrigir ou excluir seus dados?</h2>
               <p>
-                Escreva para {contato.email}. Você também pode pedir que a
-                Affluente deixe de entrar em contato. Respondemos em até{" "}
-                {contato.resposta}.
+                Fale conosco pelo {canal}. Você também pode solicitar que a
+                Affluente deixe de entrar em contato.
+                {contato.resposta &&
+                  " Respondemos em até " + contato.resposta + "."}
               </p>
             </section>
-            <p>Última atualização em {contato.atualizada}.</p>
+            {contato.atualizada && (
+              <p>Última atualização em {contato.atualizada}.</p>
+            )}
           </div>
         </div>
       </section>

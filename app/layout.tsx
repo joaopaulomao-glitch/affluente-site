@@ -26,7 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </a>
         <Origem />
         <Topo />
-        <main id="conteudo">{children}</main>
+        <main id="conteudo" tabIndex={-1}>{children}</main>
         <footer>
           <div className="wrap foot">
             <a href="/">

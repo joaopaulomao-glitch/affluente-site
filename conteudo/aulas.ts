@@ -68,7 +68,7 @@ export function agenda(a: Aula) {
     "DTEND;TZID=" + zona + ":" + local(inicio(a) + 1800000),
     "SUMMARY:Affluente | Como antecipar a falta de insumos",
     "LOCATION:On-line",
-    "DESCRIPTION:Abra o link enviado por e-mail para entrar na aula.",
+    "DESCRIPTION:O acesso à sala será enviado separadamente por e-mail.",
     "END:VEVENT",
     "END:VCALENDAR",
     "",

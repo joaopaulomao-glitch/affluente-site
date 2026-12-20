@@ -14,6 +14,9 @@ const config: NextConfig = {
           }));
         },
       }),
-  env: { NEXT_PUBLIC_PREVIA: preview ? "1" : "0" },
+  env: {
+    NEXT_PUBLIC_PREVIA: preview ? "1" : "0",
+    NEXT_PUBLIC_REVISAO: process.env.VERCEL_ENV === "preview" ? "1" : "0",
+  },
 };
 export default config;

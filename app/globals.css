@@ -2125,3 +2125,27 @@ fieldset + fieldset {
     max-width: 61%;
   }
 }
+
+/* O link pode quebrar em mais de uma linha no celular. */
+.form .fine a, .request p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  line-height: 1.4;
+}
+.form .fine a { display: flex; width: fit-content; }
+.privacy a, .privacy p { overflow-wrap: anywhere; }
+:where(input, select, a, button, summary) { scroll-margin-block: 18px; }
+main:focus { outline: none; }
+
+.form .avisoRevisao {
+  background: #fff6df;
+  border-left: 3px solid var(--gold);
+  border-radius: 4px;
+  color: #583708;
+  line-height: 1.45;
+  padding: 10px 12px;
+  margin: 0 0 16px;
+  font-size: .875rem;
+}
