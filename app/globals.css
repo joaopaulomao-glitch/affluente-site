@@ -2211,3 +2211,33 @@ main:focus { outline: none; }
 .inscricoes + .date {
   margin-top: 6px;
 }
+.form .aceite {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--soft);
+  cursor: pointer;
+  font-weight: 500;
+}
+.form .aceite input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  accent-color: var(--rust);
+  cursor: pointer;
+}
+.receipt .pedirLink {
+  border: 1px solid var(--rust);
+  background: var(--paper);
+  color: var(--rust);
+  margin-top: -10px;
+}
+.receipt .pedirLink:hover {
+  background: var(--soft);
+  color: var(--ink);
+}

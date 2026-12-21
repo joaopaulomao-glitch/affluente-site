@@ -51,6 +51,11 @@ export default function Page() {
                 equipe e as ferramentas de inteligência artificial permitidas.
               </p>
               <p>
+                Se você se inscrever na aula, enviamos o link e um lembrete por
+                e-mail e, se você aceitar, por WhatsApp. Para parar de receber,
+                responda a qualquer mensagem.
+              </p>
+              <p>
                 <strong>Proposta.</strong> Pedimos nome, cargo, empresa, e-mail,
                 WhatsApp e tamanho da turma. Descrever a tarefa é opcional. Após
                 o registro, você pode informar horas, custo, indicador,

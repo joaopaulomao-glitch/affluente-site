@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef, type FormEvent } from "react";
+import { Fragment, useState, useRef, type FormEvent } from "react";
 import {
   campos,
   complemento,
@@ -234,46 +234,54 @@ export function Formulario({
                         : undefined,
                     };
                     return (
-                      <div key={nome} className={largo ? "wide" : ""}>
-                        <label htmlFor={nome}>
-                          {titulo}
-                          {opcional && <small> (opcional)</small>}
-                        </label>
-                        {opcoes ? (
-                          <select {...props} defaultValue="">
-                            <option disabled value="">
-                              Selecione uma opção
-                            </option>
-                            {opcoes.map((x) => (
-                              <option key={x}>{x}</option>
-                            ))}
-                          </select>
-                        ) : (
-                          <input
-                            {...props}
-                            autoComplete={auto || "off"}
-                            type={
-                              nome === "email"
-                                ? "email"
-                                : nome === "whatsapp"
-                                  ? "tel"
-                                  : "text"
-                            }
-                            placeholder={exemplo}
-                            inputMode={
-                              ["horas", "custo"].includes(nome)
-                                ? "decimal"
-                                : undefined
-                            }
-                            maxLength={250}
-                          />
+                      <Fragment key={nome}>
+                        <div className={largo ? "wide" : ""}>
+                          <label htmlFor={nome}>
+                            {titulo}
+                            {opcional && <small> (opcional)</small>}
+                          </label>
+                          {opcoes ? (
+                            <select {...props} defaultValue="">
+                              <option disabled value="">
+                                Selecione uma opção
+                              </option>
+                              {opcoes.map((x) => (
+                                <option key={x}>{x}</option>
+                              ))}
+                            </select>
+                          ) : (
+                            <input
+                              {...props}
+                              autoComplete={auto || "off"}
+                              type={
+                                nome === "email"
+                                  ? "email"
+                                  : nome === "whatsapp"
+                                    ? "tel"
+                                    : "text"
+                              }
+                              placeholder={exemplo}
+                              inputMode={
+                                ["horas", "custo"].includes(nome)
+                                  ? "decimal"
+                                  : undefined
+                              }
+                              maxLength={250}
+                            />
+                          )}
+                          {erros[nome] && (
+                            <span id={nome + "-erro"} className="error">
+                              {erros[nome]}
+                            </span>
+                          )}
+                        </div>
+                        {tipo === "aula" && !extra && nome === "whatsapp" && (
+                          <label className="wide aceite">
+                            <input type="checkbox" name="aceitaWhatsapp" value="sim" />
+                            Quero receber o link e o lembrete também por WhatsApp.
+                          </label>
                         )}
-                        {erros[nome] && (
-                          <span id={nome + "-erro"} className="error">
-                            {erros[nome]}
-                          </span>
-                        )}
-                      </div>
+                      </Fragment>
                     );
                   },
                 )}

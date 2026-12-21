@@ -107,11 +107,19 @@ export function Recibo({ tipo }: { tipo: "aula" | "proposta" }) {
       >
         Colocar na minha agenda
       </a>
+      <a
+        className="btn pedirLink"
+        href={contato.whatsapp + "?text=" + encodeURIComponent(
+          "Olá, me inscrevi na aula de " + dataCurta(a).toLowerCase() +
+          ". Pode me mandar o link?",
+        )}
+      >
+        Receber o link no WhatsApp
+      </a>
       <p>
         Quer convidar alguém da sua equipe? Compartilhe o link de inscrição{" "}
         <a href="/aula">affluente.com.br/aula</a>
       </p>
-      <a href={contato.whatsapp}>Falar com João Paulo pelo WhatsApp</a>
       {adicional}
     </>
   );

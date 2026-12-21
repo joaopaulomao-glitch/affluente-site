@@ -310,7 +310,7 @@ test("Comprovantes da prévia restritos ao destinatário interno e sem dados liv
     mime,
     nome,
   });
-  for (const tipo of ["aula", "proposta", "radar"]) {
+  for (const tipo of ["proposta", "radar"]) {
     const d = {
       tipo,
       email,
@@ -333,14 +333,10 @@ test("Comprovantes da prévia restritos ao destinatário interno e sem dados liv
     assert.equal(msg.to, email);
     assert.match(msg.subject, /^\[TESTE\]/);
     assert(!msg.body.includes(d.nome));
-    if (tipo === "aula") {
-      assert.equal(msg.attachments[0].conteudo, agenda(primeira));
-      assert.equal(msg.attachments[0].mime, "text/calendar");
-    }
     if (tipo === "proposta") assert.match(msg.body, /48 horas/);
     if (tipo === "radar") assert.match(msg.body, /cancelar/);
   }
-  assert.equal(notas.length, 3);
+  assert.equal(notas.length, 2);
 });
 test("Falha no comprovante mantém o cadastro, registra pendência e não repete a entrega", () => {
   let envios = 0,
@@ -381,4 +377,209 @@ test("Falha no comprovante mantém o cadastro, registra pendência e não repete
   assert.equal(envios, 1);
   assert.match(nota, /pendente/);
   script.PropertiesService.getScriptProperties = original;
+});
+
+// Ambiente isolado. Nenhum acesso à planilha, ao serviço de e-mail ou à internet.
+function simularAula() {
+  const antes = ["idEnvio","enviadoEm","pagina","origem","aula","nome","email","whatsapp","empresa","cargo","pessoas","ia"];
+  const linhas = [antes.slice(), antes.map((k,i)=>i ? "" : "antigo")];
+  const emailAdmin = "teste@affluente.com.br";
+  const config = { PLANILHA_ID:"mock", PLANILHA_CHAVE:chave, EMAIL_AVISO:emailAdmin, AULA_ATIVA:"SIM" };
+  const base = Date.parse("2027-01-26T10:00:00Z");
+  const sim = {linhas, config, agora:base, enviados:[], alertas:[], falhas:0, conta:emailAdmin};
+  const aba = {
+    getLastRow:()=>linhas.length, getLastColumn:()=>linhas[0].length,
+    getMaxColumns:()=>26, getMaxRows:()=>1000, getFilter:()=>sim.filtro||null,
+    getRange:(n,c,h=1,w=1)=>({
+      setNumberFormat(f){assert.equal(f,"@");return this},
+      setFontColor(){return this},setBackground(){return this},setFontWeight(){return this},
+      setValues(v){
+        v.forEach((r,k)=>{linhas[n+k-1]??=[];r.forEach((x,j)=>{linhas[n+k-1][c+j-1]=x})});
+        return this;
+      },
+      getValues(){return linhas.slice(n-1,n-1+h).map(r=>Array.from({length:w},(_,j)=>r[c-1+j]??""))},
+      setValue(x){return this.setValues([[x]])},
+      createTextFinder(id){return {matchEntireCell:()=>({findNext:()=>{
+        const i=linhas.findIndex(r=>r[0]===id);
+        return i<0?null:{getRow:()=>i+1};
+      }})}},
+    }),
+  };
+  const livro = {getId:()=>"mock",getSheetByName:n=>n==="Aula"?aba:null,
+    getSpreadsheetTimeZone:()=>"America/Manaus",getUrl:()=>"mock"};
+  let lock=false;
+  class Relogio extends Date { static now(){return sim.agora} }
+  const ctx={
+    Date:Relogio,
+    Session:{getEffectiveUser:()=>({getEmail:()=>sim.conta}),getScriptTimeZone:()=>"America/Manaus"},
+    PropertiesService:{getScriptProperties:()=>({
+      getProperty:k=>config[k],setProperty:(k,v)=>{config[k]=v},
+    })},
+    LockService:{getScriptLock:()=>({
+      waitLock(){assert.ok(!lock);lock=true},tryLock(){return lock=true},
+      releaseLock(){lock=false},hasLock:()=>lock,
+    })},
+    ContentService:script.ContentService,
+    SpreadsheetApp:{getActiveSpreadsheet:()=>livro,openById:()=>livro,flush:()=>{}},
+    Utilities:{
+      newBlob:(conteudo,mime,nome)=>({conteudo,mime,nome}),
+      formatDate:(d,z,f)=>{
+        assert.equal(z,"America/Manaus");
+        const local=new Date(+d-14400000).toISOString();
+        return f==="HH"?local.slice(11,13):local.slice(0,10);
+      },
+    },
+    UrlFetchApp:{fetch:()=>{
+      const next=sim.pausa?null:proxima(sim.agora);
+      return {getContentText:()=>JSON.stringify({proxima:next,convite:next&&agenda(next,sim.agora)})};
+    }},
+    MailApp:{sendEmail:(m,...args)=>{
+      if(typeof m==="string")return sim.alertas.push(args);
+      if(linhas.length<3)throw Error("Tentativa antes da gravação");
+      if(sim.falhas>0){sim.falhas--;throw Error("Falha simulada")}
+      sim.enviados.push(m);
+    }},
+  };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync("google/planilha.gs","utf8"),ctx);
+  sim.ctx=ctx;
+  sim.valor=(k,n=2)=>linhas[n][linhas[0].indexOf(k)];
+  sim.enviar=(campos={})=>{
+    const d={tipo:"aula",chave,ambiente:"production",idEnvio:crypto.randomUUID(),
+      aula:primeira.data, horaAula:primeira.hora, convite:agenda(primeira,sim.agora),
+      enviadoEm:new Date(sim.agora).toISOString(),nome:"João José",email:"caso@example.invalid",
+      whatsapp:"(92) 90000-0000",aceitaWhatsapp:"sim",...campos};
+    const resultado=ctx.doPost({postData:{contents:JSON.stringify(d)}});
+    assert.equal(resultado.ok,true);
+    return d;
+  };
+  ctx.prepararAula();
+  return sim;
+}
+test("B | migração preserva 12 colunas, adiciona seis uma vez e bloqueia outra conta",()=>{
+  const s=simularAula();
+  const copia=JSON.stringify(s.linhas);
+  s.ctx.prepararAula();
+  assert.equal(JSON.stringify(s.linhas),copia);
+  assert.equal(s.linhas[1][0],"antigo");
+  assert.equal(s.linhas[0].length,18);
+  assert.deepEqual(s.linhas[0].slice(12),["aceitaWhatsapp","emailEnviadoEm","lembreteEnviadoEm","erroEnvio","abrirWhatsapp","presenca"]);
+  s.conta="outra@example.invalid";
+  assert.throws(()=>s.ctx.prepararAula());
+  assert.throws(()=>s.ctx.testarEnvio());
+});
+test("B | inscrição, acentos, convite único, consentimento e reenvio do formulário",()=>{
+  const s=simularAula();
+  const d=s.enviar();s.enviar(d);
+  assert.equal(s.linhas.length,3);assert.equal(s.enviados.length,1);
+  const msg=s.enviados[0];
+  assert.equal(msg.name,"João Paulo, da Affluente");
+  assert.equal(msg.to,d.email);
+  assert.equal(msg.subject,"Sua inscrição na aula de terça, 26/01, às 18h");
+  assert.ok(msg.body.startsWith("Olá, João José.\n"));
+  assert.equal(msg.attachments[0].mime,"text/calendar");
+  assert.equal(msg.attachments[0].conteudo,d.convite);
+  assert.equal(s.valor("aceitaWhatsapp"),"sim");
+  const url=new URL(s.valor("abrirWhatsapp"));
+  assert.equal(url.pathname,"/5592900000000");
+  assert.match(url.searchParams.get("text"),/João José.*18h.*affluente.com.br\/entrar/);
+  assert.ok(s.valor("emailEnviadoEm"));assert.equal(s.valor("erroEnvio"),"");
+});
+test("B | falha, alerta, três novas tentativas e limite",()=>{
+  const s=simularAula();s.falhas=10;s.enviar();
+  assert.equal(s.linhas.length,3);assert.equal(s.alertas.length,1);
+  assert.match(s.alertas[0][1],/pendente/);assert.match(s.valor("erroEnvio"),/^PENDENTE\|1/);
+  s.agora+=3599999;s.ctx.tentarNovamente();assert.equal(s.falhas,9);
+  s.agora++;
+  for(let i=0;i<5;i++){s.ctx.tentarNovamente();s.agora+=3600000}
+  assert.equal(s.falhas,6);assert.equal(s.enviados.length,0);
+  assert.match(s.valor("erroEnvio"),/Falha após 3/);
+});
+test("B | recuperação após uma falha e fim das tentativas",()=>{
+  const s=simularAula();s.falhas=1;s.enviar();
+  s.agora+=3600000;s.ctx.tentarNovamente();s.agora+=3600000;s.ctx.tentarNovamente();
+  assert.equal(s.enviados.length,1);assert.ok(s.valor("emailEnviadoEm"));assert.equal(s.valor("erroEnvio"),"");
+});
+test("B | lembrete único por e-mail, duas execuções, limite de duas horas e janela",()=>{
+  const s=simularAula();
+  s.enviar();s.enviar();s.enviar({email:"recente@example.invalid",enviadoEm:"2027-01-26T11:00:00.001Z"});
+  s.enviar({email:"limite@example.invalid",enviadoEm:"2027-01-26T11:00:00.000Z"});
+  s.agora=Date.parse("2027-01-26T12:59Z");s.ctx.lembrarAula();assert.equal(s.enviados.length,4);
+  s.agora=Date.parse("2027-01-26T13:00Z");s.ctx.lembrarAula();s.ctx.lembrarAula();
+  assert.equal(s.enviados.length,6);assert.ok(s.valor("lembreteEnviadoEm"));
+  assert.equal(s.enviados.at(-1).subject,"É hoje, às 18h: aula da Affluente");
+  assert.equal(s.valor("lembreteEnviadoEm",4),"");
+  s.agora=Date.parse("2027-01-26T14:00Z");s.ctx.lembrarAula();assert.equal(s.enviados.length,6);
+});
+test("B | sem lembrete na terça cancelada ou na pausa",()=>{
+  const s=simularAula();s.enviar();s.pausa=true;s.agora=Date.parse("2027-01-26T13:20Z");s.ctx.lembrarAula();
+  s.pausa=false;s.agora=Date.parse("2027-02-09T13:20Z");s.linhas[2][4]="2027-02-09";s.ctx.lembrarAula();
+  assert.equal(s.enviados.length,1);
+});
+test("B | TESTE INTERNO não dispara nenhum e-mail nem lembrete",()=>{
+  const s=simularAula();s.enviar({empresa:"TESTE INTERNO"});s.agora+=3*3600000;
+  s.ctx.lembrarAula();s.ctx.tentarNovamente();
+  assert.equal(s.enviados.length+s.alertas.length,0);
+});
+test("B | sem consentimento, sem atalho. PARAR impede o lembrete",()=>{
+  const s=simularAula();s.enviar({aceitaWhatsapp:"não",abrirWhatsapp:"=1+1"});
+  assert.equal(s.valor("aceitaWhatsapp"),"não");assert.equal(s.valor("abrirWhatsapp"),"");
+  s.linhas[2][s.linhas[0].indexOf("erroEnvio")]="PARAR";
+  s.agora+=3*3600000;s.ctx.lembrarAula();assert.equal(s.enviados.length,1);
+});
+test("B | prévia isolada e teste manual com dois e-mails apenas para a conta corporativa",()=>{
+  const s=simularAula();s.config.AULA_ATIVA="NÃO";
+  s.enviar({ambiente:"preview",nome:"TESTE INTERNO"});
+  assert.equal(s.enviados.length,0);
+  assert.deepEqual(Object.keys(JSON.parse(s.config.AULA_MODELO)).sort(),["aula","convite","horaAula"]);
+  s.ctx.testarEnvio();assert.equal(s.enviados.length,2);
+  assert.ok(s.enviados.every(m=>m.to===s.conta&&m.subject.startsWith("[TESTE] ")));
+  s.enviar();assert.equal(s.enviados.length,2);
+});
+test("B | consulta do convite usada pela automação",async()=>{
+  const r=await GET(new Request("https://example.invalid/api/aula?convite=1"));
+  const d=await r.json();
+  assert.equal(d.convite,agenda(d.proxima,d.agora));
+  assert.ok(!JSON.stringify(d).includes("MEET_URL"));
+});
+test("B | consentimento explícito, proteção da origem e isolamento entre formulários",async()=>{
+  const realFetch=global.fetch, anterior=process.env.VERCEL_ENV;
+  process.env.VERCEL_ENV="preview";
+  try {
+    for(const [escolha,esperada] of [[undefined,"não"],["sim","sim"],["false","não"],[true,"não"]]){
+      let lido;
+      global.fetch=async(_url,op)=>{lido=JSON.parse(op.body);return Response.json({ok:true})};
+      const dados={nome:"TESTE INTERNO",email:"teste@example.invalid",empresa:"Teste",cargo:"Teste",
+        whatsapp:"92900000000",aceitaWhatsapp:escolha,ambiente:"production",emailEnviadoEm:"falso"};
+      const r=await POST(new Request("https://example.invalid/api/registro",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({tipo:"aula",dados,idEnvio:crypto.randomUUID(),ambiente:"production"}),
+      }));
+      assert.equal(r.status,200);assert.equal(lido.aceitaWhatsapp,esperada);
+      assert.equal(lido.ambiente,"preview");assert.ok(!("emailEnviadoEm" in lido));
+    }
+  } finally {
+    global.fetch=realFetch;
+    if(anterior===undefined)delete process.env.VERCEL_ENV;else process.env.VERCEL_ENV=anterior;
+  }
+});
+test("B | em pausa o comprovante não promete sala nem anexa convite",()=>{
+  const s=simularAula();s.enviar({aula:"A confirmar",convite:"",horaAula:""});
+  assert.equal(s.enviados.length,1);assert.ok(!s.enviados[0].attachments);
+  assert.ok(!s.valor("abrirWhatsapp"));assert.ok(!s.enviados[0].body.includes("/entrar"));
+});
+test("B | filtro antigo não deixa separar os contatos dos controles de envio",()=>{
+  const s=simularAula();
+  s.linhas[0].splice(12);
+  s.filtro={getRange:()=>({getNumColumns:()=>12})};
+  assert.throws(()=>s.ctx.prepararAula(),/filtro antigo/);
+  assert.equal(s.linhas[0].length,12);
+  s.filtro=null;s.ctx.prepararAula();
+  assert.equal(s.linhas[0].length,18);
+});
+test("B | falha no lembrete exige conferência sem segunda entrega automática",()=>{
+  const s=simularAula();s.enviar();s.agora+=3*3600000;s.falhas=1;
+  s.ctx.lembrarAula();s.ctx.lembrarAula();
+  assert.equal(s.enviados.length,1);assert.equal(s.valor("lembreteEnviadoEm"),"CONFERIR");
+  assert.match(s.valor("erroEnvio"),/lembrete/);
 });

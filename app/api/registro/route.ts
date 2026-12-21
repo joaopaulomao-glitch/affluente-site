@@ -113,7 +113,10 @@ export async function POST(req: Request) {
       // Nunca aceitar o ambiente, a data do convite ou o corpo do e-mail do cliente.
       ambiente: process.env.VERCEL_ENV || "development",
       ...(sessao ? { horaAula: sessao.hora, convite: agenda(sessao) } : {}),
-      ...(inscricao ? { aula: data } : {}),
+      ...(inscricao ? {
+        aula: data,
+        aceitaWhatsapp: dados.aceitaWhatsapp === "sim" ? "sim" : "não",
+      } : {}),
     };
     const r = await fetch(url, {
       method: "POST",
