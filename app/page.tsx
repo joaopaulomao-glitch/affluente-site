@@ -18,7 +18,7 @@ export default function Provisoria() {
             A Affluente ajuda a indústria de Manaus a não parar por falta de insumo. O site novo entra no ar em janeiro.
           </p>
           <p>
-            A primeira aula grátis para gestores de supply, PCP e compras é na quarta, 27/01/2027, às 18h. As inscrições
+            A primeira aula grátis para gestores de supply, PCP e compras é na terça, 26/01/2027, às 18h, e depois se repete toda terça, no mesmo horário. As inscrições
             abrem em janeiro.
           </p>
           <a className={estilo.botao} href={whatsapp}>
