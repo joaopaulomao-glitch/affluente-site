@@ -43,6 +43,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <a href="/formacao/rh">Ficha para o RH</a>
               <a href="/aplicacao">Aplicação</a>
               <a href="/radar">Radar</a>
+              <a href="/onde-usar">Onde usar IA no abastecimento</a>
               <a href="/privacidade">Privacidade</a>
             </nav>
           </div>
