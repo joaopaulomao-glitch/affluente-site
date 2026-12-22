@@ -59,6 +59,45 @@ export default function Page() {
         </div>
       </section>
       <Exemplo />
+      <section className="tese" aria-labelledby="titulo-tese">
+        <div className="wrap block">
+          <div className="teseIntro">
+            <div>
+              <span className="rotulo">COMO A AFFLUENTE USA IA</span>
+              <h2 id="titulo-tese">Onde a IA ajuda no abastecimento. E onde atrapalha.</h2>
+            </div>
+            <p>A data em que um insumo acaba é conta. Conta precisa dar o mesmo resultado toda vez, e quem faz é o código. A IA entra onde o trabalho é texto: e-mail de fornecedor, status da importação, explicação de atraso, cobrança. Ela pode ajudar a montar a planilha que calcula, mas o número sai da fórmula, não da resposta do chat.</p>
+          </div>
+          <div className="teseColunas">
+            <div>
+              <h3>Use IA para</h3>
+              <ul role="list">
+                <li>Ler e-mails de fornecedores e achar data nova, atraso e reajuste</li>
+                <li>Resumir o status da importação que chega do despachante e do agente de carga</li>
+                <li>Explicar por que um item vai faltar, na linguagem do gestor</li>
+                <li>Redigir a cobrança do fornecedor e o aviso para a produção</li>
+                <li>Montar o resumo da semana para a diretoria</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Não use IA para</h3>
+              <ul role="list">
+                <li>Calcular no chat a data da falta e o saldo projetado</li>
+                <li>Calcular no chat o estoque de segurança e a cobertura</li>
+                <li>Rodar o MRP</li>
+                <li>Somar o R$ em risco sem fórmula que se possa conferir</li>
+                <li>Decidir sozinha o que comprar</li>
+              </ul>
+            </div>
+          </div>
+          <div className="teseFecho">
+            <p>Na Formação, sua equipe aprende a separar as duas coisas. Na Aplicação Affluente, o código faz a conta e a IA escreve o aviso.</p>
+            <a className="linkAula" href="/onde-usar">
+              Leia o guia: onde usar IA no abastecimento <Seta />
+            </a>
+          </div>
+        </div>
+      </section>
       <section className="escolha">
         <div className="wrap block">
           <span className="rotulo">E na sua fábrica?</span>

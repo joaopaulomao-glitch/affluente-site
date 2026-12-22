@@ -1766,6 +1766,115 @@ fieldset + fieldset {
   grid-template-columns: 1fr 1fr;
   gap: clamp(28px, 5vw, 70px);
 }
+.teseIntro,
+.teseColunas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 5vw, 70px);
+}
+.teseIntro h2 {
+  max-width: 21ch;
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+}
+.teseIntro p {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.teseColunas {
+  margin-top: clamp(30px, 3.2vw, 48px);
+}
+.teseColunas h3 {
+  padding: 19px 0;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  border-top: 3px solid var(--gold);
+}
+.teseColunas > div + div h3 {
+  border-color: var(--ink);
+}
+.teseColunas li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  text-wrap: pretty;
+}
+.teseColunas li::before {
+  content: "";
+  flex: none;
+  align-self: flex-start;
+  margin-top: 0.42em;
+  width: 14px;
+  height: 8px;
+  border: solid var(--rust);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+.teseColunas > div + div li::before {
+  height: 2px;
+  margin-top: 0.72em;
+  background: var(--muted);
+  border: 0;
+  transform: none;
+}
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 741px) {
+    .teseColunas > div,
+    .teseColunas ul {
+      display: grid;
+      grid-template-rows: subgrid;
+    }
+    .teseColunas > div {
+      grid-row: span 6;
+    }
+    .teseColunas ul {
+      grid-row: span 5;
+    }
+  }
+}
+.teseFecho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 48px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+.teseFecho p {
+  max-width: 61ch;
+  color: var(--ink);
+  font-weight: 550;
+}
+.teseFecho a {
+  gap: 10px;
+  margin-top: 0;
+}
+.teseFecho svg {
+  flex: none;
+}
+@media (max-width: 960px) {
+  .teseFecho {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 740px) {
+  .teseIntro,
+  .teseColunas {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+  .teseIntro p {
+    font-size: 1rem;
+  }
+  .teseColunas li {
+    padding: 13px 0;
+    gap: 12px;
+  }
+  .teseColunas h3 {
+    padding: 16px 0;
+  }
+}
 .escolha .dupla {
   margin-top: 34px;
 }
