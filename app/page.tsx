@@ -100,14 +100,25 @@ export default function Page() {
         </div>
       </section>
       <MapaAbastecimento />
-      <section className="escolha">
+      <section className="escolha" id="na-sua-fabrica">
         <div className="wrap block">
           <span className="rotulo">E na sua fábrica?</span>
           <h2>
             Quanto tempo sua equipe leva para descobrir quais pedidos precisam
             de atenção?
           </h2>
-          <div className="dupla">
+          <div className="servicos">
+            <div>
+              <span className="rotulo">Formação on-line · em avaliação</span>
+              <h3>Prefere que a equipe aprenda no próprio ritmo?</h3>
+              <p>
+                Estamos avaliando uma versão gravada da Formação para equipes.
+                Deixe seu contato e avisamos se ela sair.
+              </p>
+              <a className="linkAula" href="#lista-espera" aria-haspopup="dialog">
+                Entrar na lista de espera <Seta />
+              </a>
+            </div>
             <div>
               <span>Formação Affluente</span>
               <h3>Sua equipe passa horas conferindo planilhas?</h3>
@@ -132,6 +143,11 @@ export default function Page() {
                 Entender como funciona o piloto <Seta />
               </a>
             </div>
+          </div>
+          <div className="barraServicos">
+            <span>Sua equipe faz</span>
+            <span className="direcaoServicos" aria-hidden="true" />
+            <span>A Affluente vigia por você</span>
           </div>
         </div>
       </section>

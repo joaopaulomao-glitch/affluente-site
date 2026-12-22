@@ -29,7 +29,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Origem />
         <Topo />
         <main id="conteudo" tabIndex={-1}>{children}</main>
-        {process.env.VERCEL_ENV === "preview" && <ListaEspera />}
+        <ListaEspera />
         <footer>
           <div className="wrap foot">
             <a href="/">

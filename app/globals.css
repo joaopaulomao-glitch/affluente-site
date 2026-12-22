@@ -1728,7 +1728,7 @@ fieldset + fieldset {
   gap: 10px;
 }
 .rotulo,
-.dupla > div > span {
+.servicos > div > span {
   display: block;
   font-size: 0.78rem;
   letter-spacing: 0.1em;
@@ -1739,7 +1739,6 @@ fieldset + fieldset {
 }
 .problemas .block,
 .perfil,
-.dupla,
 .fecho .wrap,
 .marcos {
   display: grid;
@@ -1761,10 +1760,6 @@ fieldset + fieldset {
 }
 .sinais b {
   color: var(--ink);
-}
-.dupla {
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(28px, 5vw, 70px);
 }
 .teseIntro,
 .teseColunas {
@@ -2129,20 +2124,72 @@ fieldset + fieldset {
     align-items: stretch;
   }
 }
-.escolha .dupla {
+.servicos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(24px, 3vw, 44px);
   margin-top: 34px;
 }
-.dupla > div {
+.servicos > div {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  align-items: start;
   border-top: 3px solid var(--gold);
   padding-top: 20px;
 }
-.dupla h3 {
+.servicos h3 {
   font-size: clamp(1.35rem, 2vw, 1.65rem);
   max-width: 29ch;
   text-wrap: pretty;
 }
-.dupla a {
+.servicos a {
+  justify-self: start;
   gap: 10px;
+}
+.servicos a svg {
+  flex: none;
+}
+.barraServicos {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-top: 32px;
+  padding: 17px 22px;
+  border-radius: 8px;
+  background: var(--soft);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.direcaoServicos {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: var(--gold);
+}
+.direcaoServicos::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--gold);
+  border-right: 2px solid var(--gold);
+  transform: translateY(-50%) rotate(45deg);
+}
+@media (max-width: 960px) {
+  .servicos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .servicos > div {
+    display: block;
+    grid-row: auto;
+  }
+  .barraServicos {
+    display: none;
+  }
 }
 .escolha h2 {
   max-width: 34ch;
@@ -2360,7 +2407,6 @@ fieldset + fieldset {
   }
   .perfil,
   .problemas .block,
-  .dupla,
   .fecho .wrap {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
