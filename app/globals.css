@@ -2594,6 +2594,52 @@ main:focus { outline: none; }
   accent-color: var(--rust);
   cursor: pointer;
 }
+body:has(.listaEspera[open]) {
+  overflow: hidden;
+}
+.listaEspera {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 12px;
+  margin: auto;
+  padding: clamp(20px, 3vw, 32px);
+  width: min(610px, 100% - 28px);
+  max-height: calc(100dvh - 32px);
+  overscroll-behavior: contain;
+  box-shadow: 0 18px 70px #0d111747;
+}
+.listaEspera::backdrop {
+  background: #0d1117bd;
+}
+.listaEspera .fecharEspera {
+  background: var(--soft);
+  padding: 0;
+  min-height: 44px;
+  width: 44px;
+  float: right;
+  margin: -8px -8px 0 8px;
+  border-radius: 50%;
+}
+.listaEspera .fecharEspera:hover {
+  background: var(--line);
+}
+.listaEspera h2 {
+  font-size: clamp(1.6rem, 4vw, 2rem);
+}
+.listaEspera .form {
+  margin-top: 20px;
+}
+.listaEspera .form .fine a {
+  display: inline;
+}
+.listaEspera .esperaConfirmada {
+  background: var(--soft);
+  color: var(--ink);
+  border-left: 3px solid var(--gold);
+  padding: 18px;
+  font-weight: 600;
+  margin-top: 24px;
+}
 .receipt .pedirLink {
   border: 1px solid var(--rust);
   background: var(--paper);

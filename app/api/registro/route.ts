@@ -20,6 +20,7 @@ export async function POST(req: Request) {
     if (raw.length > 16000) return json({ ok: false }, 400);
     const evento = JSON.parse(raw).evento;
     if (evento) {
+      if (process.env.VERCEL_ENV === "preview") return json({ ok: true });
       const url = process.env.PLANILHA_URL,
         chave = process.env.PLANILHA_CHAVE;
       if (
@@ -58,6 +59,7 @@ export async function POST(req: Request) {
       dados,
       tipo,
       origem,
+      pagina,
       aula,
     }: {
       idEnvio: string;
@@ -65,12 +67,14 @@ export async function POST(req: Request) {
       dados: Dados;
       tipo: Tipo;
       origem: string;
+      pagina?: string;
       aula: string;
     } = JSON.parse(raw);
     if (
       !tipos.includes(tipo) ||
       typeof complementar !== "boolean" ||
-      (complementar && tipo === "radar") ||
+      (complementar && (tipo === "radar" || tipo === "espera")) ||
+      (tipo === "espera" && pagina !== "/" && pagina !== "/formacao") ||
       !dados ||
       dados.site ||
       typeof idEnvio !== "string" ||
@@ -107,7 +111,7 @@ export async function POST(req: Request) {
       complementar,
       idEnvio,
       enviadoEm: new Date(agora).toISOString(),
-      pagina: "/" + tipo,
+      pagina: tipo === "espera" ? pagina : "/" + tipo,
       origem: JSON.stringify(campanha),
       ...limpos,
       // Nunca aceitar o ambiente, a data do convite ou o corpo do e-mail do cliente.
@@ -128,6 +132,11 @@ export async function POST(req: Request) {
     if (!r.ok || (await r.json())?.ok !== true) return json({ ok: false }, 502);
     if (inscricao)
       return json({ ok: true, aula: data, mudou: Boolean(aula && aula !== data), agora });
+    if (tipo === "espera") {
+      const interno = payload.ambiente !== "production" ||
+        [...Object.values(limpos), ...Object.values(campanha)].some((v) => /TESTE\s+INTERNO/i.test(v));
+      return json({ ok: true, interno });
+    }
     return json({ ok: true });
   } catch {
     return json({ ok: false }, 503);

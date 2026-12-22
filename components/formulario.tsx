@@ -13,6 +13,10 @@ import { contato } from "@/conteudo/contato";
 import { useAula } from "./data";
 const emRevisao = process.env.NEXT_PUBLIC_REVISAO === "1";
 const info = {
+  espera: [
+    "Entrar na lista",
+    "Usamos seus dados para avisar sobre a Formação on-line, se ela sair.",
+  ],
   aula: [
     "Quero participar da aula gratuita",
     "Usamos seus dados para enviar o acesso por e-mail e falar com você sobre a aula e a Formação.",
@@ -44,6 +48,8 @@ export function Formulario({
   const exibida = estado ? estado.proxima?.data || "A confirmar" : "";
   const dataInicial = useRef("");
   const lista = (extra ? complemento : campos)[tipo];
+  const espera = tipo === "espera";
+  const campoId = (nome: string) => espera ? "espera-" + nome : nome;
   const grupos: [string, Campo[]][] = extra
     ? [
         [
@@ -55,7 +61,7 @@ export function Formulario({
       ]
     : [
         [
-          tipo === "radar"
+          espera ? "Lista de espera da Formação on-line" : tipo === "radar"
             ? "Receba o Radar por e-mail"
             : tipo === "proposta"
               ? "Quem vai receber a proposta?"
@@ -101,6 +107,7 @@ export function Formulario({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           tipo,
+          ...(espera ? { pagina: location.pathname } : {}),
           dados,
           origem,
           idEnvio: anterior || id.current,
@@ -123,8 +130,12 @@ export function Formulario({
         } catch {}
         return;
       }
-      medir("envio", "/" + tipo);
-      if (tipo === "radar") {
+      if (espera) {
+        if (!emRevisao && !resp.interno) medir("envio", location.pathname);
+      } else {
+        medir("envio", "/" + tipo);
+      }
+      if (tipo === "radar" || espera) {
         setStatus("feito");
         return;
       }
@@ -152,6 +163,12 @@ export function Formulario({
       ocupado.current = false;
     }
   }
+  if (espera && status === "feito")
+    return (
+      <p className="esperaConfirmada" role="status" tabIndex={-1} ref={(p) => p?.focus()}>
+        Pronto. Se a versão on-line sair, você recebe o aviso neste e-mail.
+      </p>
+    );
   if (status === "semRecibo")
     return (
       <div className="box" role="status">
@@ -190,7 +207,7 @@ export function Formulario({
             if (!iniciou.current && !extra) {
               iniciou.current = true;
               dataInicial.current = exibida;
-              medir("inicio", "/" + tipo);
+              if (!espera) medir("inicio", "/" + tipo);
             }
             if (status === "vazio" || status === "previa") setStatus("");
             const key = e.target.getAttribute("name") || "";
@@ -212,7 +229,7 @@ export function Formulario({
           )}
           {grupos.map(([titulo, grupo]) => (
             <fieldset key={titulo}>
-              <legend>{titulo}</legend>
+              {espera ? <legend className="sr-only">{titulo}</legend> : <legend>{titulo}</legend>}
               <div className="fields">
                 {grupo.map(
                   ({
@@ -225,18 +242,30 @@ export function Formulario({
                     auto,
                   }) => {
                     const props = {
-                      id: nome,
+                      id: campoId(nome),
                       name: nome,
                       required: !opcional,
                       "aria-invalid": Boolean(erros[nome]),
                       "aria-describedby": erros[nome]
-                        ? nome + "-erro"
+                        ? campoId(nome) + "-erro"
                         : undefined,
                     };
+                    if (espera && nome === "aceitaAviso")
+                      return (
+                        <div className="wide" key={nome}>
+                          <label className="aceite">
+                            <input {...props} type="checkbox" value="sim" />
+                            {titulo}
+                          </label>
+                          {erros[nome] && (
+                            <span id={campoId(nome) + "-erro"} className="error">{erros[nome]}</span>
+                          )}
+                        </div>
+                      );
                     return (
                       <Fragment key={nome}>
                         <div className={largo ? "wide" : ""}>
-                          <label htmlFor={nome}>
+                          <label htmlFor={campoId(nome)}>
                             {titulo}
                             {opcional && <small> (opcional)</small>}
                           </label>
@@ -270,7 +299,7 @@ export function Formulario({
                             />
                           )}
                           {erros[nome] && (
-                            <span id={nome + "-erro"} className="error">
+                            <span id={campoId(nome) + "-erro"} className="error">
                               {erros[nome]}
                             </span>
                           )}
@@ -332,7 +361,7 @@ export function Formulario({
           )}
         </form>
       )}
-      {process.env.NEXT_PUBLIC_PREVIA === "1" && tipo !== "radar" && !extra && (
+      {process.env.NEXT_PUBLIC_PREVIA === "1" && !espera && tipo !== "radar" && !extra && (
         <details className="extra ensaio">
           <summary>Prévia da etapa opcional</summary>
           <p>

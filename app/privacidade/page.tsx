@@ -27,7 +27,8 @@ export default function Page() {
           <h1>Como cuidamos dos seus dados</h1>
           <p>
             Veja o que acontece com as informações que você envia ao se
-            inscrever na aula, pedir uma proposta ou assinar o Radar.
+            inscrever na aula, pedir uma proposta, assinar o Radar ou entrar na
+            lista de espera da Formação on-line.
           </p>
         </div>
       </section>
@@ -68,6 +69,12 @@ export default function Page() {
                 <strong>Radar.</strong> Usamos seu nome e e-mail para enviar o
                 boletim mensal. Informar a empresa é opcional. Para cancelar,
                 responda ao boletim ou use o canal de atendimento abaixo.
+              </p>
+              <p>
+                <strong>Lista de espera.</strong> Com seu consentimento, usamos
+                nome, e-mail da empresa, empresa, cargo e tamanho da equipe de
+                abastecimento para avisar sobre a Formação on-line, se ela sair.
+                Você pode retirar o consentimento pelo canal de atendimento abaixo.
               </p>
             </section>
             <section>

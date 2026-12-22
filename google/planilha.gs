@@ -1,6 +1,7 @@
 // Apps Script ligado à planilha da Affluente.
 const EXTRAS_AULA = ['aceitaWhatsapp','emailEnviadoEm','lembreteEnviadoEm','erroEnvio','abrirWhatsapp','presenca'];
 const ABAS = {
+  espera:['Espera','nome','email','empresa','cargo','pessoas','aceitaAviso','controle'],
   aula:['Aula','aula','nome','email','whatsapp','empresa','cargo','pessoas','ia',...EXTRAS_AULA],
   proposta:['Proposta','nome','cargo','empresa','email','whatsapp','rh','turma','rotina','horas','custo','indicador','ia','erp','implantador'],
   radar:['Radar','nome','email','empresa']
@@ -21,6 +22,16 @@ function doPost(e) {
     const chave=props.getProperty('PLANILHA_CHAVE');
     const aviso=props.getProperty('EMAIL_AVISO');
     if(!chave||data.chave!==chave||!aviso||!props.getProperty('PLANILHA_ID'))return resposta(false);
+    if(data.tipo==='espera'){
+      if(data.complementar || data.aceitaAviso!=='sim' ||
+         !['/','/formacao'].includes(data.pagina) ||
+         !['1 a 5','6 a 15','16 a 40','mais de 40'].includes(data.pessoas) ||
+         !['nome','empresa','cargo','email'].every(k=>typeof data[k]==='string' && data[k].trim() && data[k].length<=250) ||
+         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))return resposta(false);
+      const teste = data.ambiente!=='production' ||
+        Object.values(data).some(v=>typeof v==='string' && /TESTE\s+INTERNO/i.test(v));
+      data.controle = teste ? 'TESTE INTERNO' : 'Cadastro';
+    }
     if(data.tipo==='contagem'){
       if(!['visita','agenda','inicio','envio'].includes(data.evento)||!['/','/formacao','/formacao/rh','/aplicacao','/aula','/radar','/proposta','/privacidade'].includes(data.pagina)||!lock.tryLock(2000))return resposta(false);
       const ss=SpreadsheetApp.openById(props.getProperty('PLANILHA_ID'));
@@ -93,7 +104,7 @@ function doPost(e) {
           const resultado = confirmarAula_(aba, ultima+1, data, aviso, 0);
           if (!resultado) statusConfirmacao = 'Confirmação pendente. Confira erroEnvio na aba Aula.';
         }
-      } else {
+      } else if (data.tipo !== 'espera') {
         statusConfirmacao = confirmarRegistro(data,aviso,props,aba,ultima+1,colunas.indexOf('email')+1) || '';
       }
     } catch (_) {

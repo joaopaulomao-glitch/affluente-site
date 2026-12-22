@@ -2,6 +2,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./aberturas.css";
 import { Topo, Origem } from "@/components/navegacao";
+import { ListaEspera } from "@/components/lista-espera";
 const inter = localFont({
   src: "./fonts/inter.woff2",
   weight: "100 900",
@@ -28,6 +29,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Origem />
         <Topo />
         <main id="conteudo" tabIndex={-1}>{children}</main>
+        {process.env.VERCEL_ENV === "preview" && <ListaEspera />}
         <footer>
           <div className="wrap foot">
             <a href="/">

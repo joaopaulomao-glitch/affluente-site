@@ -1,4 +1,4 @@
-export const tipos = ["aula", "proposta", "radar"] as const;
+export const tipos = ["aula", "proposta", "radar", "espera"] as const;
 export type Tipo = (typeof tipos)[number];
 export type Dados = Record<string, string>;
 export type Campo = {
@@ -34,6 +34,19 @@ const ia = {
   ],
 };
 const todos: Record<Tipo, Campo[]> = {
+  espera: [
+    { ...nome, titulo: "Nome" },
+    { ...email, titulo: "E-mail da empresa" },
+    empresa,
+    cargo,
+    {
+      nome: "pessoas",
+      titulo: "Pessoas na equipe de abastecimento",
+      largo: true,
+      opcoes: ["1 a 5", "6 a 15", "16 a 40", "mais de 40"],
+    },
+    { nome: "aceitaAviso", titulo: "Consentimento para receber o aviso", largo: true },
+  ],
   aula: [
     { ...nome, largo: true },
     email,
@@ -112,6 +125,7 @@ const extras = [
   "implantador",
 ];
 export const campos: Record<Tipo, Campo[]> = {
+  espera: todos.espera,
   aula: todos.aula.filter((c) => !extras.includes(c.nome)),
   proposta: todos.proposta.filter((c) => !extras.includes(c.nome)),
   radar: todos.radar,
@@ -121,6 +135,7 @@ const adicionais = (t: Tipo) =>
     .filter((c) => extras.includes(c.nome))
     .map((c) => ({ ...c, opcional: true }));
 export const complemento: Record<Tipo, Campo[]> = {
+  espera: [],
   aula: adicionais("aula"),
   proposta: adicionais("proposta"),
   radar: [],
@@ -131,6 +146,10 @@ export function validar(tipo: Tipo, dados: Dados, adicional = false) {
     tipo
   ]) {
     const valor = typeof dados[nome] === "string" ? dados[nome].trim() : "";
+    if (nome === "aceitaAviso" && valor !== "sim") {
+      erros[nome] = "Marque a opção para receber o aviso.";
+      continue;
+    }
     if (!valor) {
       if (!opcional)
         erros[nome] = opcoes

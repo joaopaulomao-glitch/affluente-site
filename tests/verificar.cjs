@@ -583,3 +583,80 @@ test("B | falha no lembrete exige conferência sem segunda entrega automática",
   assert.equal(s.enviados.length,1);assert.equal(s.valor("lembreteEnviadoEm"),"CONFERIR");
   assert.match(s.valor("erroEnvio"),/lembrete/);
 });
+
+const dadosEspera = {
+  nome: "Equipe de teste", email: "equipe@example.invalid", empresa: "Exemplo",
+  cargo: "Compras", pessoas: "6 a 15", aceitaAviso: "sim",
+};
+function pedidoEspera(dados, extras = {}) {
+  return POST(new Request("https://example.invalid/api/registro", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      tipo: "espera", pagina: "/", dados, idEnvio: crypto.randomUUID(), ...extras,
+    }),
+  }));
+}
+test("Espera | seis campos, consentimento explícito, faixas e páginas permitidas", async () => {
+  const { validar } = require("../conteudo/campos.ts");
+  assert.equal(campos.espera.length, 6);
+  for (const { nome } of campos.espera) {
+    const r = await pedidoEspera({ ...dadosEspera, [nome]: "" });
+    assert.equal(r.status, 422);
+    assert.ok((await r.json()).erros[nome]);
+  }
+  for (const patch of [{ aceitaAviso: "não" }, { pessoas: "1 a 3" }, { email: "abc" }])
+    assert.equal((await pedidoEspera({ ...dadosEspera, ...patch })).status, 422);
+  for (const pessoas of ["1 a 5", "6 a 15", "16 a 40", "mais de 40"])
+    assert.deepEqual(validar("espera", { ...dadosEspera, pessoas }), {});
+  for (const extra of [{ pagina: "/espera" }, { complementar: true }])
+    assert.equal((await pedidoEspera(dadosEspera, extra)).status, 400);
+});
+test("Espera | prévia isolada, campanha, proteção de células e repetição sem duplicata", async (t) => {
+  const original = process.env.VERCEL_ENV;
+  process.env.VERCEL_ENV = "preview";
+  t.after(() => {
+    if (original === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = original;
+  });
+  const antes = JSON.stringify(abas.Indicadores);
+  const mensagens = t.mock.method(script.MailApp, "sendEmail", () => {});
+  const receptor = t.mock.method(global, "fetch", async (_, op) =>
+    Response.json(script.doPost({ postData: { contents: op.body } })));
+  const dados = { ...dadosEspera, nome: "TESTE INTERNO", empresa: "=1+1" };
+  const campanha = { utm_source: "linkedin", utm_medium: "social", utm_campaign: "lista" };
+  const op = { pagina: "/formacao", ambiente: "production", idEnvio: crypto.randomUUID(),
+    origem: JSON.stringify({ ...campanha, segredo: "ignorar" }) };
+  for (let i = 0; i < 2; i++)
+    assert.deepEqual(await (await pedidoEspera(dados, op)).json(), { ok: true, interno: true });
+  assert.equal(abas.Espera.rows.length, 2);
+  const [cols, row] = abas.Espera.rows;
+  const registro = Object.fromEntries(cols.map((k, i) => [k, row[i]]));
+  assert.equal(registro.controle, "TESTE INTERNO");
+  assert.equal(registro.empresa, "'=1+1");
+  assert.equal(registro.aceitaAviso, "sim");
+  assert.equal(registro.pagina, "/formacao");
+  assert.deepEqual(JSON.parse(registro.origem), campanha);
+  await pedidoEspera(dados, { evento: { nome: "envio", pagina: "/" } });
+  assert.equal(receptor.mock.calls.length, 2);
+  assert.equal(JSON.stringify(abas.Indicadores), antes);
+  assert.equal(mensagens.mock.calls.length, 0);
+});
+test("Espera | simulação de aviso interno único sem mensagem ao visitante", (t) => {
+  const mensagens = t.mock.method(script.MailApp, "sendEmail", () => {});
+  const dados = { ...dadosEspera, tipo: "espera", chave, ambiente: "production",
+    pagina: "/", idEnvio: crypto.randomUUID(), controle: "ignorar" };
+  const enviar = (patch = {}) =>
+    script.doPost({ postData: { contents: JSON.stringify({ ...dados, ...patch }) } }).ok;
+  assert.equal(enviar({ aceitaAviso: "não" }), false);
+  assert.equal(enviar({ complementar: true }), false);
+  assert.equal(enviar(), true);
+  assert.equal(enviar(), true);
+  assert.equal(abas.Espera.rows.at(-1).at(-1), "Cadastro");
+  assert.equal(enviar({ nome: "TESTE INTERNO", idEnvio: crypto.randomUUID() }), true);
+  assert.equal(abas.Espera.rows.at(-1).at(-1), "TESTE INTERNO");
+  assert.equal(mensagens.mock.calls.length, 1);
+  const [destino, assunto, corpo] = mensagens.mock.calls[0].arguments;
+  assert.equal(destino, "teste");
+  assert.match(assunto, /Espera/);
+  assert.ok(!corpo.includes(dados.email));
+});
