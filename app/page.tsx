@@ -3,6 +3,7 @@ import { meta } from "@/components/meta";
 import { Exemplo } from "@/components/cenario";
 import { Instrutor } from "@/components/instrutor";
 import { Mapa } from "@/components/mapa";
+import { MapaAbastecimento } from "@/components/mapa-abastecimento";
 import { Seta } from "@/components/abertura";
 import { DataDestaque, Faixa } from "@/components/data";
 import { anuncio } from "@/conteudo/radar";
@@ -98,6 +99,7 @@ export default function Page() {
           </div>
         </div>
       </section>
+      <MapaAbastecimento />
       <section className="escolha">
         <div className="wrap block">
           <span className="rotulo">E na sua fábrica?</span>

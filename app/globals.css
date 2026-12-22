@@ -1875,6 +1875,110 @@ fieldset + fieldset {
     padding: 16px 0;
   }
 }
+.mapaAbastecimento h2 {
+  max-width: none;
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+}
+.mapaAbastecimento table {
+  margin-top: clamp(28px, 3vw, 40px);
+  table-layout: fixed;
+}
+.mapaAbastecimento :is(th, td) {
+  padding: 21px clamp(14px, 2vw, 28px);
+  text-align: left;
+  vertical-align: top;
+}
+.mapaAbastecimento th:first-child {
+  width: 17%;
+  padding-left: 0;
+}
+.mapaAbastecimento thead th {
+  border-bottom: 2px solid var(--ink);
+  font-weight: 650;
+  vertical-align: middle;
+  letter-spacing: -0.02em;
+}
+.mapaColuna {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mapaColuna svg {
+  flex: none;
+  color: var(--rust);
+}
+.mapaAbastecimento tbody th {
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.mapaAbastecimento td {
+  color: var(--muted);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.mapaAbastecimento td > span {
+  display: none;
+}
+@media (max-width: 740px) {
+  .mapaAbastecimento table,
+  .mapaAbastecimento tbody,
+  .mapaAbastecimento tr,
+  .mapaAbastecimento th,
+  .mapaAbastecimento td {
+    display: block;
+  }
+  .mapaAbastecimento thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .mapaAbastecimento tbody {
+    display: grid;
+    gap: 18px;
+  }
+  .mapaAbastecimento tbody tr {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .mapaAbastecimento tbody th:first-child {
+    width: auto;
+    padding: 0 0 15px;
+    font-size: 1.35rem;
+  }
+  .mapaAbastecimento tbody th::before {
+    content: "";
+    display: inline-block;
+    width: 22px;
+    height: 3px;
+    margin-right: 10px;
+    background: var(--gold);
+    vertical-align: middle;
+  }
+  .mapaAbastecimento td {
+    padding: 16px 0;
+  }
+  .mapaAbastecimento td:last-child {
+    border: 0;
+    padding-bottom: 0;
+  }
+  .mapaAbastecimento td > span {
+    display: block;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .mapaColuna {
+    gap: 8px;
+  }
+}
 .escolha .dupla {
   margin-top: 34px;
 }
