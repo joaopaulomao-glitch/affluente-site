@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { medir } from "./medicao";
 import { contato } from "@/conteudo/contato";
@@ -35,9 +35,32 @@ export function Origem() {
   return null;
 }
 export function Topo() {
+  const [aberto, abrir] = useState(false);
+  const topo = useRef<HTMLElement>(null);
+  const botao = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!aberto) return;
+    function fechar(e: Event) {
+      if (!topo.current?.contains(e.target as Node)) abrir(false);
+    }
+    function tecla(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        abrir(false);
+        botao.current?.focus();
+      }
+    }
+    document.addEventListener("pointerdown", fechar);
+    document.addEventListener("focusin", fechar);
+    document.addEventListener("keydown", tecla);
+    return () => {
+      document.removeEventListener("pointerdown", fechar);
+      document.removeEventListener("focusin", fechar);
+      document.removeEventListener("keydown", tecla);
+    };
+  }, [aberto]);
   const path = usePathname() || "/";
   return (
-    <header>
+    <header ref={topo} className="cabecalhoV6">
       <div className="wrap top">
         <a className="logo" aria-label="Affluente, início" href="/">
           <img
@@ -47,7 +70,14 @@ export function Topo() {
             src="/affluente-logo.svg"
           />
         </a>
-        <nav aria-label="Principal">
+        <button className="menuV6" ref={botao} aria-expanded={aberto}
+          aria-controls="principal" aria-label={aberto ? "Fechar menu" : "Abrir menu"}
+          onClick={() => abrir(!aberto)}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+            <path d={aberto ? "M4 4l16 16M4 20 20 4" : "M2 8h20M2 16h20"} />
+          </svg>
+        </button>
+        <nav id="principal" aria-label="Principal" data-aberto={aberto}>
           {[
             ["/formacao", "Formação"],
             ["/aplicacao", "Aplicação"],

@@ -96,3 +96,34 @@ export function DataAula() {
     </>
   );
 }
+
+// A abertura e os formulários compartilham a mesma consulta ao calendário.
+export function DataDestaque({ compacta = false }: { compacta?: boolean }) {
+  const atual = useAula();
+  const a = atual?.proxima;
+  if (!a) return (
+    <span role="status" className="esperaData">
+      {atual === undefined ? "Consultando a data…" : atual === null ? "Tentando consultar a data…" : "Próxima data em breve"}
+    </span>
+  );
+  const [ano, mes, dia] = a.data.split("-");
+  const nome = new Date(Date.UTC(+ano, +mes - 1, +dia)).toLocaleString("pt-BR", {month: "long", timeZone: "UTC"});
+  return compacta ? (
+    <>
+      <time dateTime={a.data} className="diaCurto"><b>{dia}</b>{nome.slice(0, 3)}</time>
+      <div className="horarioCurto">
+        <strong>{atual.aoVivo ? "Próxima aula grátis" : "Aula grátis ao vivo"}</strong>
+        <span>{dataCurta(a).split(",")[0]}, {hora(a)} em Manaus · 30 min</span>
+      </div>
+    </>
+  ) : (
+    <>
+      <small className="legendaV6">{atual.aoVivo ? "Inscrições para a próxima aula" : "Próxima aula"} / On-line</small>
+      <time dateTime={a.data} className="diaExtenso">
+        <b>{dia}</b><span>{nome}<small>{dataCurta(a).split(",")[0]}-feira · {ano}</small></span>
+      </time>
+      <div className="horaExtenso"><b>{hora(a)}</b> Horário de Manaus</div>
+      <span>30 minutos · Ao vivo · Sem gravação</span>
+    </>
+  );
+}

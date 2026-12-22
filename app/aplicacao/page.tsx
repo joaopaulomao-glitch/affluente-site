@@ -1,3 +1,4 @@
+import { Abertura } from "@/components/abertura";
 import { meta } from "@/components/meta";
 import { contato } from "@/conteudo/contato";
 export const metadata = meta(
@@ -8,18 +9,22 @@ export const metadata = meta(
 export default function Page() {
   return (
     <>
+      <Abertura
+        categoria="Aplicação Affluente  /  Piloto de 60 dias"
+        pergunta="Se três pedidos atrasarem, qual fornecedor você cobra primeiro"
+        resumo="Analisamos suas planilhas manualmente. Duas vezes por semana, você recebe por e-mail as prioridades e uma mensagem para enviar a cada fornecedor."
+        botao="Marcar conversa de 30 min"
+        destino={contato.agenda}
+      >
+        <small className="legendaV6">Exemplo com dados fictícios</small>
+        <h2>Pedido 4501 · Conectores</h2>
+        <div className="cobertura" aria-hidden="true"><span>Estoque disponível</span><span>Sem peças</span></div>
+        <div className="diasV6" aria-hidden="true"><span>Dia 1</span><span>Dia 10</span><span>Dia 13</span></div>
+        <p>O estoque cobre até o dia 9. A carga deve chegar no dia 13.</p>
+        <div className="pedidoV6"><small className="legendaV6">O que pedir ao fornecedor</small>Antecipar 1.200 peças para o dia 10.</div>
+      </Abertura>
       <section className="dark aplicacao">
-        <div className="wrap hero">
-          <span className="local">Aplicação Affluente · Piloto de 60 dias</span>
-          <h1>
-            Se três pedidos atrasarem, qual fornecedor você cobra primeiro?
-          </h1>
-          <p>
-            Começamos com uma análise manual das suas planilhas. Duas vezes por
-            semana, você recebe por e-mail a data prevista de cada falta, o
-            valor em risco e uma mensagem pronta para cobrar cada fornecedor.
-          </p>
-          <a href={contato.agenda}>Marcar conversa de 30 min</a>
+        <div className="wrap tabelaV6">
           <figure>
             <h2>Três pedidos em ordem de valor em risco</h2>
             <div

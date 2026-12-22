@@ -1,5 +1,6 @@
 import localFont from "next/font/local";
 import "./globals.css";
+import "./aberturas.css";
 import { Topo, Origem } from "@/components/navegacao";
 const inter = localFont({
   src: "./fonts/inter.woff2",

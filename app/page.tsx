@@ -2,7 +2,9 @@ import { Fundador } from "@/components/fundador";
 import { meta } from "@/components/meta";
 import { Exemplo } from "@/components/cenario";
 import { Instrutor } from "@/components/instrutor";
-import { DataAula } from "@/components/data";
+import { Mapa } from "@/components/mapa";
+import { Seta } from "@/components/abertura";
+import { DataDestaque, Faixa } from "@/components/data";
 import { anuncio } from "@/conteudo/radar";
 export const metadata = meta(
   "/",
@@ -12,42 +14,25 @@ export const metadata = meta(
 export default function Page() {
   return (
     <>
-      <section className="dark home">
-        <picture>
-          <source
-            media="(max-width: 740px)"
-            srcSet="/terminal-manaus-mobile.webp"
-          />
-          <img
-            className="rio"
-            src="/terminal-manaus.webp"
-            width="1902"
-            height="827"
-            fetchPriority="high"
-            alt="Ilustração de um terminal fluvial moderno com navio de contêineres, guindastes e caminhões ao pôr do sol"
-          />
-        </picture>
-        <div className="wrap hero">
-          <span className="local">Polo Industrial de Manaus</span>
-          <h1>
-            Quanto custa <br />
-            descobrir um atraso <span>tarde demais?</span>
-          </h1>
-          <p>
-            Uma linha parada ou um frete aéreo inesperado podem começar com uma
-            informação que ninguém percebeu a tempo.
-          </p>
-          <p className="apoio">
-            A Affluente combina experiência industrial e inteligência artificial
-            para ajudar sua equipe a antecipar problemas e decidir como agir.
-          </p>
-          <div className="portas">
-            <a className="btn" href="/formacao">
-              Quero capacitar minha equipe <Seta />
-            </a>
-            <a className="btn" href="/aplicacao">
-              Quero antecipar faltas <Seta />
-            </a>
+      <section className="dark inicioV6 fundoV6">
+        <div className="wrap">
+          <div className="capaV6">
+            <div className="textoV6">
+              <span className="chamadaV6">Polo Industrial de Manaus</span>
+              <h1>Abastecimento<br />sem falta<span>.</span></h1>
+              <p>Formamos equipes e aplicamos inteligência artificial para antecipar faltas de insumos na indústria.</p>
+              <div className="acoesV6">
+                <a className="btn" href="/formacao">Ver a Formação <Seta /></a>
+                <a className="btn secundariaV6" href="/aplicacao">Ver a Aplicação <Seta diagonal /></a>
+              </div>
+            </div>
+            <Mapa />
+          </div>
+          <Faixa />
+          <div className="faixaV6">
+            <DataDestaque compacta />
+            <h2>Entre 500 pedidos, quais podem parar a produção?</h2>
+            <a className="btn" href="/aula">Quero participar <Seta /></a>
           </div>
         </div>
       </section>
@@ -110,20 +95,6 @@ export default function Page() {
         </div>
       </section>
       <Fundador />
-      <section className="convite" id="aula">
-        <div className="wrap">
-          <Instrutor />
-          <div className="quando">
-            <span>Aula grátis ao vivo · 30 min</span>
-            <DataAula />
-            <small>Horário de Manaus</small>
-          </div>
-          <a className="btn" href="/aula">
-            Quero participar da aula gratuita <Seta />
-          </a>
-        </div>
-      </section>
-
       <section id="radar" className="radarHome pair">
         <div className="wrap block">
           <div>
@@ -155,10 +126,10 @@ export default function Page() {
           </dl>
         </div>
       </section>
-      <section className="fecho dark">
+      <section id="aula" className="fecho dark">
         <div className="wrap block">
           <div>
-            <span className="local">Aula gratuita · 30 min</span>
+            <Instrutor />
             <h2>Entre 500 pedidos, quais podem parar a produção?</h2>
             <p>
               Veja João Paulo analisar uma base fictícia ao vivo e preparar a
@@ -171,22 +142,5 @@ export default function Page() {
         </div>
       </section>
     </>
-  );
-}
-function Seta() {
-  return (
-    <svg
-      aria-hidden="true"
-      width="19"
-      height="19"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M4 12h16M13 5l7 7-7 7" />
-    </svg>
   );
 }

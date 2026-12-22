@@ -1,0 +1,224 @@
+/* Aberturas e navegação da Affluente */
+.cabecalhoV6 {border:0; position:relative; z-index:5}
+.cabecalhoV6 .top, .fundoV6 .wrap, .wrap.resumoV6, .wrap.inscricaoV6, .wrap.tabelaV6 {
+  width:min(89.375%, 1192px)
+}
+.cabecalhoV6 .top {min-height:87px; padding:0}
+.cabecalhoV6 .logo img {width:156px}
+.cabecalhoV6 .top nav a:last-child {min-height:40px; border-radius:4px; font-size:14px; font-weight:520}
+.menuV6 {display:none}
+.fundoV6, .dark.proposta, .dark.formacao-rh {
+  background:linear-gradient(105deg,#0d1117ab,#0d111759),url('/ondas.webp') center bottom/cover,var(--ink)
+}
+.fundoV6 {overflow:clip}
+.capaV6 {display:grid; grid-template-columns:46% 54%; align-items:center; min-height:clamp(480px,43.5vw,590px)}
+.textoV6 {position:relative; z-index:1}
+.chamadaV6, .legendaV6, .horarioCurto strong, .diaCurto, .mapa small, .diaExtenso small {
+  font:550 12px/1.4 var(--mono),monospace; text-transform:uppercase; letter-spacing:1.55px
+}
+.chamadaV6 {display:flex; gap:12px; align-items:center; color:#d7dee6}
+.chamadaV6:before {content:""; width:32px; height:2px; background:var(--gold); flex:none}
+.textoV6 h1 {font-size:clamp(41px,4.38vw,60px); line-height:1.05; font-weight:710; letter-spacing:-.054em; margin:24px 0 21px; text-wrap:pretty}
+.capaV6 h1 {font-size:min(6.32vw,85px); line-height:1; letter-spacing:-.067em; font-weight:720; margin:25px 0 24px}
+.textoV6 h1 span {color:var(--gold)}
+.textoV6 p {font-size:clamp(17px,1.49vw,20px); line-height:1.5; letter-spacing:-.021em; color:#d9e0e7; max-width:540px}
+.capaV6 p {font-size:clamp(17px,1.56vw,21px); max-width:485px; text-wrap:balance}
+.acoesV6 {display:flex; align-items:center; flex-wrap:wrap; gap:14px; margin-top:32px}
+.acoesV6 .btn,.faixaV6 .btn {font-weight:625; gap:18px; min-height:53px; padding:10px 21px; border-radius:4px; letter-spacing:-.02em}
+.acoesV6 a:not(.btn) {color:#f9fafb; margin-left:10px; font-size:15px; font-weight:470; text-underline-offset:6px}
+.acoesV6 .secundariaV6 {background:#0d111799; border:1px solid #c9d1d959; color:#fff}
+.acoesV6 .secundariaV6:hover {background:#273241}
+.faixaV6, .resumoV6, .tabelaV6, .inscricaoV6 {border-top:1px solid #b4cbdf47}
+.faixaV6 {display:grid; grid-template-columns:auto 1fr auto; align-items:center; column-gap:30px; row-gap:9px; padding:31px 0 63px}
+.diaCurto {grid-row:1/3; display:grid; justify-items:center; color:var(--gold); border-right:1px solid #abb9c944; padding-right:31px; font-size:14px; letter-spacing:2px}
+.diaCurto b {font:625 42px/1.06 var(--inter); color:white; letter-spacing:-2.2px}
+.horarioCurto {display:flex; align-items:center; gap:14px; color:var(--fog); font-size:14px}
+.horarioCurto strong {color:#f5ad33; letter-spacing:1.2px}
+.horarioCurto strong:before {content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--gold); margin-right:9px; vertical-align:middle}
+.horarioCurto span:before {content:"/"; color:#687789; margin-right:14px}
+.faixaV6 .esperaData {grid-column:1/3}
+.faixaV6 h2 {max-width:none; font-size:clamp(18px,1.8vw,24px); font-weight:610; letter-spacing:-.036em; grid-column:2}
+.faixaV6 .btn {grid-area:1/3/3/4; min-height:47px; background:transparent; border:1px solid #eeae4685; color:#ffb941; font-size:15px}
+.faixaV6 .btn:hover {color:var(--ink); background:var(--gold)}
+.docente .perfil {display:grid; max-width:none}
+.fecho .instrutor {max-width:none; margin-bottom:22px}
+
+/* Mapas de Mundo e Brasil com base cartográfica Natural Earth. */
+.mapa {width:112.5%; margin-left:-1.5%; text-align:center; padding:8px 0 18px; position:relative}
+.cartografia {aspect-ratio:720/470; position:relative; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 15%,#000 98%,transparent)}
+.cartografia>img,.cartografia>svg {position:absolute; inset:0; width:100%; height:100%; max-width:none}
+.cartografia img {mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+.cartografia[data-local=true] {mask-image:linear-gradient(90deg,transparent 1%,#000 20%,#000 85%,transparent)}
+.cartografia[data-local=true]>* {width:111%; height:auto; top:-26.6%; left:-6%}
+.cartografia[data-local=true] img {mask-image:linear-gradient(transparent 20%,#000 37%,#000 78%,transparent 94%)}
+.cartografia text {font:560 14px var(--mono); letter-spacing:1px; text-transform:uppercase; fill:#e6edf5; paint-order:stroke; stroke:var(--ink); stroke-width:5; stroke-linejoin:round}
+.cartografia .chegada {font:670 24px var(--inter); fill:white; letter-spacing:-1px; text-transform:none; stroke-width:6}
+.cartografia .destino {fill:#ffc35e; font-size:12px; font-weight:650; letter-spacing:2px}
+.cartografia .agua {font-size:12px; fill:#9cbfd9; letter-spacing:2px; stroke-width:3}
+.cartografia .solimoes {fill:#ecbe73}
+.sentido {fill:#ffb326; stroke:var(--ink); stroke-width:1.7; stroke-linejoin:round; transform:scale(1.08)}
+.remessa {stroke:#fff6d5; stroke-width:5; stroke-dasharray:.3 100; filter:drop-shadow(0 0 4px #ffab19); animation:entrega linear infinite}
+.anel {transform-box:fill-box; transform-origin:center; animation:chegada 3.6s ease-in infinite}
+@keyframes entrega {from {stroke-dashoffset:0} to {stroke-dashoffset:-100}}
+@keyframes chegada {
+  0% {transform:scale(1.65); opacity:0}
+  42% {opacity:.6}
+  95%,100% {transform:scale(.73); opacity:0}
+}
+.mapa[data-pausa=true] :is(.anel,.remessa) {animation-play-state:paused}
+.escalas {display:flex; position:relative; width:max-content; max-width:100%; margin:-15px auto 9px; gap:4px; background:#0e151e; border:1px solid #8ba4bc4c; padding:4px; border-radius:6px}
+.escalas button {padding:0 6px; width:92px; min-height:36px; background:none; border-radius:3px; font-size:14px; font-weight:520; letter-spacing:-.02em; color:#c9d1d9}
+.escalas button:hover {background:#293240; color:white}
+.escalas [aria-pressed=true] {color:#fbc567; background:#273241}
+.escalas [aria-pressed=true]:before {content:""; width:6px; height:6px; background:var(--gold); border-radius:50%; margin-right:8px}
+.escalas .movimento {width:36px; border-left:1px solid #303d4b}
+.mapa small {display:block; font-size:10px; color:#a6b3c2; letter-spacing:1.05px}
+@media (prefers-reduced-motion:reduce) {
+  .mapa .remessa, .mapa .movimento {display:none}
+  .mapa .anel, .mapa .remessa {animation:none}
+}
+
+/* Páginas internas */
+.internaV6 {
+  display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  grid-template-rows:auto auto; align-content:center; column-gap:6%;
+  padding-block:clamp(52px,5.8vw,88px); min-height:clamp(500px,45.75vw,620px)
+}
+.internaV6 .textoV6 {align-self:end}
+.internaV6 .acoesV6 {align-self:start}
+.painelV6 {
+  grid-area:1/2/3/3; align-self:center; padding:clamp(24px,2.7vw,38px);
+  background:linear-gradient(110deg,#19232e,#10161ef7); border:1px solid #a7bfd73b;
+  border-radius:6px; box-shadow:0 10px 52px #0002; color:var(--fog)
+}
+.painelV6 .legendaV6 {display:block; color:#ffb840}
+.painelV6 h2 {color:#fff; margin:13px 0 24px; font-size:clamp(24px,2.27vw,32px); font-weight:640; line-height:1.15; letter-spacing:-.04em; text-wrap:pretty}
+.painelV6 h2 time {white-space:nowrap}
+.painelV6 p {color:var(--fog); font-size:18px; line-height:1.5}
+.exercicioV6 {counter-reset:passo}
+.exercicioV6 li {position:relative; padding:16px 0 16px 44px; border-top:1px solid #d2e7ff28; font-size:16px; line-height:1.38; letter-spacing:-.015em}
+.exercicioV6 li:last-child {padding-bottom:0}
+.exercicioV6 li:before {counter-increment:passo; content:counter(passo,decimal-leading-zero); position:absolute; left:0; color:#ffb840; font:500 16px var(--mono)}
+.exercicioV6 b {display:block; font-size:18px; color:white; font-weight:600; margin-bottom:4px}
+.resumoV6 {display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; padding:30px 0 40px; color:var(--fog)}
+.resumoV6 strong {display:block; font-size:26px; letter-spacing:-.04em; color:#fff; font-weight:620}
+.atalhosV6 {display:flex; flex-wrap:wrap; gap:18px}
+.atalhosV6 a, .pedidoV6 a {color:#ffbd53; font-size:16px}
+.atalhosV6 a:hover, .pedidoV6 a:hover, .acoesV6 a:not(.btn):hover {color:white}
+.cobertura {display:grid; grid-template-columns:3fr 1fr; gap:3px; text-align:center; color:#e3eaf2; margin-top:30px; font-size:15px; letter-spacing:-.02em}
+.cobertura span {background:#273d50; padding:14px 0}
+.cobertura span+span {background:repeating-linear-gradient(135deg,#e5971228 0 4px,#e597120f 4px 8px); outline:1px solid #f59e0b88; outline-offset:-1px; color:#ffc467}
+.diasV6 {display:flex; justify-content:space-between; color:#b8c8d9; font:13px var(--mono); margin:8px 0 24px}
+.diasV6 span:nth-child(2) {margin-left:44%}
+.pedidoV6 {border-top:1px solid #b6cfe437; padding-top:22px; margin-top:22px; font-size:21px; font-weight:570; letter-spacing:-.035em; color:white}
+.pedidoV6 small {margin-bottom:8px}
+.tabelaV6 {padding-bottom:54px}
+.tabelaV6 figure {margin-top:38px}
+.diaExtenso,.horaExtenso {display:flex; gap:24px; align-items:center; color:white}
+.diaExtenso {border-bottom:1px solid #b6cfe437; padding:16px 0 20px; font-size:clamp(24px,2.6vw,36px); font-weight:570; letter-spacing:-.04em; text-transform:capitalize}
+.diaExtenso b {font-size:clamp(72px,8vw,110px); line-height:1; font-weight:680; letter-spacing:-.065em}
+.diaExtenso small {display:block; color:#bacadd; margin-top:5px}
+.horaExtenso {margin:19px 0 9px; font-size:18px}
+.horaExtenso b {font-size:39px; font-weight:650; letter-spacing:-.046em}
+.inscricaoV6 :is(#inscricao,#receber), #fontes, #preco {scroll-margin-block-start:24px}
+.inscricaoV6>div>h2 {font-size:clamp(24px,2.35vw,34px)}
+@media screen {
+  .proposta .hero h1,.formacao-rh .hero h1 {font-weight:710; letter-spacing:-.05em}
+  .proposta .hero h1+p,.formacao-rh .hero h1+p {color:#d9e0e7}
+}
+@media (max-width:1050px) {
+  .acoesV6 .btn {gap:9px; padding-inline:13px; font-size:14px; min-height:47px}
+  .capaV6 {min-height:425px}
+  .mapa {padding-top:24px}
+  .escalas {margin-top:0}
+  .internaV6 {column-gap:4%; grid-template-columns:1fr 1fr}
+  .cobertura {font-size:13px}
+  .faixaV6 {column-gap:18px}
+  .diaCurto {padding-right:18px}
+  .chamadaV6 {font-size:11px; letter-spacing:1px}
+}
+@media (max-width:880px) {
+  .internaV6, .capaV6 {display:flex; flex-direction:column; align-items:stretch; max-width:575px; margin:auto; padding:38px 0}
+  .capaV6 {padding-bottom:20px}
+  .internaV6 .textoV6,.internaV6 .acoesV6,.painelV6 {align-self:stretch}
+  .capaV6 h1 {font-size:clamp(36px,11.5vw,68px)}
+  .capaV6 p {text-wrap:pretty}
+  .mapa {width:100%; padding:0; margin:16px auto 0}
+  .cartografia {width:119%; margin-left:-9.5%; mask-image:linear-gradient(transparent,#000 9%,#000 83%,transparent 97%)}
+  .escalas {margin-top:-20px; margin-bottom:6px; padding:3px; gap:2px}
+  .escalas button {width:min(21.4vw,92px); font-size:13px; min-height:34px}
+  .cartografia text {font-size:19px; stroke-width:6; font-weight:620; letter-spacing:.35px}
+  .cartografia .chegada {font-size:30px}
+  .cartografia .agua,.cartografia .destino {font-size:16px}
+  .cartografia .destino {transform:translateY(-5px)}
+  .sentido {transform:scale(1.34)}
+  .faixaV6 {max-width:575px; margin:auto; padding:16px 0 22px; grid-template-columns:49px 1fr; gap:10px 0}
+  .diaCurto {grid-row:1; align-self:start; justify-items:start; padding-right:0; border:0; font-size:11px; letter-spacing:1.35px}
+  .diaCurto b {font-size:30px; letter-spacing:-.045em}
+  .horarioCurto {flex-direction:column; align-items:start; border-left:1px solid #8da3bb55; padding-left:15px; gap:3px; font-size:13.2px}
+  .horarioCurto strong {font-size:11px}
+  .horarioCurto span:before {display:none}
+  .faixaV6 h2, .faixaV6 .btn {grid-area:auto/1/auto/3}
+  .faixaV6 .btn {min-height:42px; font-size:14px; justify-content:space-between; padding:9px 15px}
+  .painelV6 {margin-top:28px}
+  .internaV6[data-calendario] .acoesV6 {order:3}
+  .inscricaoV6.hero {grid-template-columns:1fr; gap:26px}
+  .resumoV6,.inscricaoV6 {max-width:575px}
+}
+@media (max-width:740px) {
+  .cabecalhoV6 .top {flex-direction:row; min-height:65px; align-items:center; gap:10px; position:relative}
+  .cabecalhoV6 .top .logo {align-self:center; margin-right:auto}
+  .cabecalhoV6 .top .logo img {width:min(32.5vw,128px)}
+  .cabecalhoV6 .top nav {display:contents}
+  .cabecalhoV6 .top nav a:last-child {border:none; padding:0; font-size:12.5px; gap:6px}
+  .cabecalhoV6 .top nav a:last-child svg {display:block; width:16px}
+  .cabecalhoV6 .top nav a:not(:last-child) {display:none}
+  .cabecalhoV6 .top nav[data-aberto=true] a:not(:last-child) {
+    display:flex; position:absolute; top:100%; left:0; width:100%; height:52px; background:#161e29;
+    border-bottom:1px solid #ffffff26; padding:0 20px; font-size:16px
+  }
+  .cabecalhoV6 .top nav a:nth-child(2) {margin-top:52px}
+  .cabecalhoV6 .top nav a:nth-child(3) {margin-top:104px}
+  .menuV6,.menuV6:hover {display:flex; order:3; background:none; color:white; padding:0; width:40px; min-height:44px; margin-right:-8px}
+  .internaV6 {padding:34px 0}
+  .capaV6 {padding:24px 0 13px}
+  .chamadaV6 {font-size:10.5px; gap:9px; letter-spacing:1px}
+  .chamadaV6:before {width:21px; height:1px}
+  .textoV6 h1 {margin:16px 0; font-size:clamp(30px,9vw,43px); letter-spacing:-.049em}
+  .capaV6 h1 {font-size:clamp(34px,11.52vw,62px); letter-spacing:-.063em}
+  .textoV6 p {font-size:16px; line-height:1.4; letter-spacing:-.018em}
+  .acoesV6 {margin-top:20px; gap:10px}
+  .acoesV6 .btn {padding-inline:14px; justify-content:space-between; width:100%; font-size:15px; min-height:46px}
+  .capaV6 .btn {flex:1; justify-content:center; padding:8px 0; font-size:clamp(12px,3.6vw,15px); gap:8px; white-space:nowrap}
+  .capaV6 .btn svg {width:16px}
+  .mapa small {font-size:9px; letter-spacing:.9px}
+  .mapa {margin-top:0}
+  .escalas {margin-top:-34px}
+  .faixaV6 {padding-top:13px; row-gap:9px}
+  .capaV6 h1 {line-height:1.01}
+  .capaV6 .acoesV6 {margin-top:18px}
+  .acoesV6 a:not(.btn) {margin:0; min-height:36px; display:flex; align-items:center}
+  .painelV6 {padding:20px; margin-top:22px}
+  .legendaV6,.diaExtenso small {font-size:10px; letter-spacing:1px}
+  .painelV6 h2 {font-size:22px; margin:9px 0 15px}
+  .exercicioV6 li {font-size:14px; padding:11px 0 11px 31px}
+  .exercicioV6 li:before {font-size:13px}
+  .exercicioV6 b {font-size:15px}
+  .painelV6 p {font-size:15px}
+  .pedidoV6 {padding-top:15px; margin-top:15px; font-size:17px}
+  .cobertura {font-size:12px; margin-top:18px}
+  .cobertura span {padding:10px 0}
+  .diasV6 {font-size:11px; margin:8px 0 14px}
+  .diaExtenso {gap:14px; font-size:24px}
+  .horaExtenso {margin:12px 0 6px; font-size:16px}
+  .horaExtenso b {font-size:32px}
+  .painelV6 {font-size:14px}
+}
+@media (max-width:360px) {
+  .capaV6 .btn {gap:4px}
+  .chamadaV6 {font-size:9px; letter-spacing:.5px}
+  .faixaV6 {grid-template-columns:43px 1fr}
+  .horarioCurto {padding-left:9px; font-size:12px}
+  .escalas button {padding:0 2px}
+  .cobertura {font-size:11px}
+}

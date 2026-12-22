@@ -1,6 +1,7 @@
+import { Abertura } from "@/components/abertura";
 import { Instrutor } from "@/components/instrutor";
 import { meta } from "@/components/meta";
-import { DataAula, Repeticao } from "@/components/data";
+import { DataDestaque, Faixa, Repeticao } from "@/components/data";
 import { Formulario } from "@/components/formulario";
 export const metadata = meta(
   "/aula",
@@ -10,31 +11,23 @@ export const metadata = meta(
 export default function Page() {
   return (
     <>
+      <Abertura
+        categoria="Aula grátis ao vivo"
+        pergunta="Entre 500 pedidos em aberto, quais podem parar sua fábrica"
+        resumo="Em 30 minutos, veja como identificar os itens que vão faltar e preparar uma cobrança ao fornecedor com inteligência artificial."
+        botao="Quero participar da aula"
+        destino="#inscricao"
+        dataAntesDoBotao
+      >
+        <Faixa />
+        <DataDestaque />
+      </Abertura>
       <section className="dark aula">
-        <div className="wrap hero">
+        <div className="wrap hero inscricaoV6">
           <div>
-            <span className="local">Aula grátis ao vivo · 30 min</span>
-            <h1>
-              Entre <span>500 pedidos</span> em aberto, quais podem parar sua
-              fábrica?
-            </h1>
-            <p>
-              Em 30 minutos, veja como encontrar os itens que vão faltar,
-              definir prioridades e usar inteligência artificial para preparar a
-              cobrança ao fornecedor.
-            </p>
-            <small className="exemploAviso">
-              Demonstração com dados fictícios. Você não precisa enviar arquivos
-              da empresa.
-            </small>
-            <div>
-              <DataAula />
-              <p>Horário de Manaus · On-line · Sem gravação</p>
-              <Repeticao />
-            </div>
-            <a className="btn irInscricao" href="#inscricao">
-              Quero participar da aula gratuita
-            </a>
+            <h2>O que você vai ver na aula</h2>
+            <p>João Paulo mostra como priorizar pedidos em uma base fictícia. Você não precisa enviar arquivos da empresa.</p>
+            <Repeticao />
             <Instrutor />
           </div>
           <div id="inscricao" tabIndex={-1}>

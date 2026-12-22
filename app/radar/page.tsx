@@ -1,7 +1,6 @@
 import { meta } from "@/components/meta";
 import { Formulario } from "@/components/formulario";
-import { edicoes } from "@/conteudo/radar";
-const edicao = edicoes[0];
+import { Abertura } from "@/components/abertura";
 export const metadata = meta(
   "/radar",
   "Radar Affluente",
@@ -10,64 +9,32 @@ export const metadata = meta(
 export default function Page() {
   return (
     <>
+      <Abertura
+        categoria="Radar Affluente"
+        pergunta="O que pode afetar suas compras nos próximos 30 dias"
+        resumo="Todo mês, acompanhe o nível do Rio Negro, o frete, as importações e o câmbio. Veja quais prazos e custos conferir nas compras em Manaus."
+        botao="Receber o Radar grátis"
+        destino="#receber"
+      >
+        <small className="legendaV6">Boletim mensal gratuito</small>
+        <h2>A primeira edição chega por <span className="whitespace-nowrap">e-mail</span> em <time dateTime="2027-01-05">05/01/2027</time>.</h2>
+        <div className="pedidoV6">
+          <small className="legendaV6">Abastecimento em Manaus</small>
+          <a href="#fontes">Conhecer as fontes do Radar</a>
+        </div>
+      </Abertura>
       <section className="dark radar">
-        <div className="wrap hero">
+        <div className="wrap hero inscricaoV6">
           <div>
-            <img
-              className="signature"
-              src="/radar-assinatura-escuro.svg"
-              alt="Radar Affluente, boletim mensal gratuito"
-            />
-            <h1>
-              O que pode afetar o abastecimento da sua fábrica nos próximos 30
-              dias?
-            </h1>
-            <p>
-              Todo mês, o Radar Affluente reúne dados do Rio Negro, das
-              importações, do frete e do câmbio. Saiba quais prazos e custos sua
-              equipe deve conferir nas compras em Manaus. É gratuito e chega por
-              e-mail.
-            </p>
+            <h2>Receba o Radar Affluente</h2>
+            <p>Uma edição por mês, com a análise de João Paulo Costa e as fontes de cada indicador.</p>
           </div>
-          <Formulario tipo="radar" />
+          <div id="receber" tabIndex={-1}>
+            <Formulario tipo="radar" />
+          </div>
         </div>
       </section>
-      <section className="indicators">
-        <div className="wrap block">
-          <div>
-            <span className="eyebrow">Radar Affluente · Indicadores</span>
-            <h2>Edição de {edicao.mes.toLowerCase()}</h2>
-            <p>
-              Dados até {edicao.ate}{" "}
-              {edicao.rascunho && (
-                <strong className="draft">Rascunho · Dados em revisão</strong>
-              )}
-            </p>
-          </div>
-          <div className="trio">
-            {edicao.dados.map(([valor, legenda, fonte, acao]) => (
-              <div key={fonte}>
-                <p>{valor}</p>
-                <p>{legenda}</p>
-                <p>
-                  <b>O que conferir</b>
-                </p>
-                <p>{acao}</p>
-                <p>Fonte: {fonte}</p>
-              </div>
-            ))}
-          </div>
-          <p className="leituraRadar">
-            <strong>Na próxima cotação,</strong> pergunte à transportadora se o
-            prazo considera o nível atual do rio e se o valor inclui alguma
-            sobretaxa. Assim você compara as opções na mesma base.
-          </p>
-          {edicao.pdf && !edicao.rascunho && (
-            <a href={edicao.pdf}>Ler a edição completa</a>
-          )}
-        </div>
-      </section>
-      <section className="sources alt">
+      <section className="sources alt" id="fontes">
         <div className="wrap block">
           <div>
             <div>

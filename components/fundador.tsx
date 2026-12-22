@@ -4,18 +4,16 @@ export function Fundador({ curso = false }: { curso?: boolean }) {
     <section className={"autor " + (curso ? "docente" : "")}>
       <div className="wrap block">
         <div className="perfil">
-          {!curso && (
-            <img
-              loading="lazy"
-              src="/joao-paulo.jpg"
-              alt="João Paulo Costa"
-              width="480"
-              height="480"
-            />
-          )}
+          <img
+            loading="lazy"
+            src="/joao-paulo.jpg"
+            alt="João Paulo Costa"
+            width="480"
+            height="480"
+          />
           <div>
             <span className="rotulo">
-              {curso ? "Quem acompanha os projetos" : "Fundador da Affluente"}
+              {curso ? "Instrutor da Formação Affluente" : "Fundador da Affluente"}
             </span>
             <h2>
               {curso

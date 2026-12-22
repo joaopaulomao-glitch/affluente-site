@@ -1,3 +1,4 @@
+import { Abertura } from "@/components/abertura";
 import { Fundador } from "@/components/fundador";
 import { meta } from "@/components/meta";
 import { DataAula } from "@/components/data";
@@ -9,56 +10,31 @@ export const metadata = meta(
 export default function Page() {
   return (
     <>
-      <section className="dark formacao">
-        <div className="wrap hero">
-          <div>
-            <img
-              className="signature"
-              src="/formacao-assinatura-escuro.svg"
-              alt="Formação Affluente: IA no Abastecimento"
-            />
-            <h1>
-              Sua equipe trabalha muito. Quanto desse tempo realmente gera
-              resultado?
-            </h1>
-            <p>
-              Ensine seus analistas a usar inteligência artificial (IA) para
-              conferir pedidos, comparar fornecedores, acompanhar importações e
-              antecipar faltas.
-            </p>
-            <p className="turma">
-              <strong>
-                16 horas em 4 semanas · 1 a 12 pessoas da mesma empresa
-              </strong>
-              <span>
-                Cada participante desenvolve uma melhoria. No dia 30, você
-                avalia o que mudou.
-              </span>
-            </p>
-            <a className="btn" href="/aula">
-              Quero assistir à aula gratuita
-            </a>
-            <p className="atalhos">
-              <a href="#preco">Consultar investimento</a>
-              <a href="/formacao/rh">Ficha para o RH</a>
-              <a href="/proposta">Pedir proposta</a>
-            </p>
+      <Abertura
+        categoria="Formação Affluente"
+        pergunta="Quanto tempo sua equipe gasta conferindo pedidos"
+        resumo="Em quatro semanas, cada participante aprende a usar inteligência artificial em uma tarefa da própria área. No dia 30, o gestor avalia o que mudou."
+        botao="Ver a aula gratuita"
+        destino="/aula"
+        apoio={<a href="#preco">Consultar investimento</a>}
+      >
+        <small className="legendaV6">Exercício de compras</small>
+        <h2>Conferência de pedidos</h2>
+        <ol className="exercicioV6">
+          <li><b>Reunir as respostas</b>Organizar as datas enviadas pelos fornecedores.</li>
+          <li><b>Conferir os prazos</b>Comparar a análise da IA com os e-mails originais.</li>
+          <li><b>Definir quem cobrar</b>Separar os atrasos que podem parar a produção.</li>
+        </ol>
+      </Abertura>
+      <div className="dark">
+        <div className="wrap resumoV6">
+          <div><strong>16 horas em 4 semanas</strong>De 1 a 12 pessoas da mesma empresa</div>
+          <div className="atalhosV6">
+            <a href="/formacao/rh">Ficha para o RH</a>
+            <a href="/proposta">Pedir proposta</a>
           </div>
-          <figure className="professor">
-            <img
-              src="/joao-paulo.jpg"
-              width="360"
-              height="360"
-              alt="João Paulo Costa"
-            />
-            <figcaption>
-              <strong>João Paulo Costa</strong>Fundador da Affluente e instrutor
-              da turma. Mais de 20 anos em compras, planejamento, importação e
-              logística no Polo Industrial de Manaus.
-            </figcaption>
-          </figure>
         </div>
-      </section>
+      </div>
       <section className="changes">
         <div className="wrap block">
           <span className="rotulo">Um projeto por participante</span>
