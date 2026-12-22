@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 // Conteúdo compartilhado pelo guia e pela Formação.
 export const cincoNiveis = {
   rotulo: "O QUE SUA EQUIPE APRENDE",
@@ -38,7 +40,7 @@ export const cincoNiveis = {
   fecho: "Os níveis 1 a 4 sua equipe aprende na Formação, sem depender da TI. O nível 5 é a Aplicação Affluente.",
 } as const;
 
-export function CincoNiveis() {
+export function CincoNiveis({ children }: { children?: ReactNode }) {
   const { rotulo, titulo, cabecalho, linhas, fecho } = cincoNiveis;
   return (
     <section className="niveis" aria-labelledby="cinco-niveis">
@@ -66,6 +68,7 @@ export function CincoNiveis() {
           </tbody>
         </table>
         <p>{fecho}</p>
+        {children}
       </div>
     </section>
   );

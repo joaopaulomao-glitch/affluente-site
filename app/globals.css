@@ -1728,6 +1728,7 @@ fieldset + fieldset {
   gap: 10px;
 }
 .rotulo,
+.antes .dupla > div > span,
 .servicos > div > span {
   display: block;
   font-size: 0.78rem;
@@ -2000,6 +2001,20 @@ fieldset + fieldset {
   color: var(--ink);
   font-weight: 550;
 }
+.weeks + .niveis .block {
+  border-top: 1px solid var(--line);
+}
+.esperaNiveis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin-top: 20px;
+}
+.esperaNiveis .linkAula {
+  margin: 0;
+  gap: 10px;
+}
 .guiaTopo, .guiaConferencia {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2124,6 +2139,12 @@ fieldset + fieldset {
     align-items: stretch;
   }
 }
+.antes .dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 70px);
+  align-items: start;
+}
 .servicos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2135,9 +2156,13 @@ fieldset + fieldset {
   grid-row: span 4;
   grid-template-rows: subgrid;
   align-items: start;
+}
+.antes .dupla > div,
+.servicos > div {
   border-top: 3px solid var(--gold);
   padding-top: 20px;
 }
+.antes .dupla h3,
 .servicos h3 {
   font-size: clamp(1.35rem, 2vw, 1.65rem);
   max-width: 29ch;
@@ -2406,6 +2431,7 @@ fieldset + fieldset {
     background: #0d1117de;
   }
   .perfil,
+  .antes .dupla,
   .problemas .block,
   .fecho .wrap {
     grid-template-columns: minmax(0, 1fr);

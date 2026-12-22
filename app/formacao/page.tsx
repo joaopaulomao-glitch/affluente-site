@@ -1,4 +1,5 @@
-import { Abertura } from "@/components/abertura";
+import { Abertura, Seta } from "@/components/abertura";
+import { CincoNiveis } from "@/components/cinco-niveis";
 import { Fundador } from "@/components/fundador";
 import { meta } from "@/components/meta";
 import { DataAula } from "@/components/data";
@@ -272,6 +273,14 @@ export default function Page() {
           </div>
         </div>
       </section>
+      <CincoNiveis>
+        <div className="esperaNiveis">
+          <span>Prefere uma versão on-line para a equipe?</span>{" "}
+          <a className="linkAula" href="#lista-espera" aria-haspopup="dialog">
+            Entrar na lista de espera <Seta />
+          </a>
+        </div>
+      </CincoNiveis>
       <section className="pair deliver alt">
         <div className="wrap block">
           <div>
