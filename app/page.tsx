@@ -19,12 +19,12 @@ export default function Page() {
         <div className="wrap">
           <div className="capaV6">
             <div className="textoV6">
-              <span className="chamadaV6">Abastecimento sem falta. · Polo Industrial de Manaus</span>
+              <span className="chamadaV6">Abastecimento sem falta. · Manaus</span>
               <h1>Sua&nbsp;equipe&nbsp;usa<br />IA com regra<span>.</span></h1>
               <p>Formação para equipes de compras, PCP, estoque e importação devolverem horas à operação, sem projeto de TI e com resultado medido no dia 30.</p>
               <div className="acoesV6">
-                <a className="btn" href="/aula">Quero assistir à aula gratuita <Seta /></a>
-                <a className="btn secundariaV6" href="/formacao">Conhecer a Formação <Seta diagonal /></a>
+                <a className="btn" href="/aula">Ver a aula gratuita <Seta /></a>
+                <a className="btn secundariaV6" href="/formacao">Ver a Formação <Seta diagonal /></a>
               </div>
             </div>
             <Mapa />
@@ -112,10 +112,9 @@ export default function Page() {
               <span>Formação Affluente</span>
               <h3>Sua equipe passa horas conferindo planilhas?</h3>
               <p>
-                Você escolhe o indicador antes da primeira aula. Em 4 semanas,
-                com 2 encontros na sua empresa e 4 aulas on-line, cada analista
-                resolve uma tarefa real e a turma escreve a regra de uso de IA.
-                No dia 30, você recebe a comparação em 1 página.
+                Em 4 semanas, cada analista resolve uma tarefa real
+                com IA e a turma escreve a regra de uso. No dia 30, você recebe a
+                comparação em 1 página.
               </p>
               <a className="linkAula" href="/formacao">
                 Conhecer a Formação de 16 horas <Seta />
@@ -133,7 +132,7 @@ export default function Page() {
               </a>
             </div>
             <div>
-              <span>Aplicação Affluente · Em desenvolvimento</span>
+              <span>Aplicação · Em desenvolvimento</span>
               <h3>O atraso só aparece quando o estoque acaba?</h3>
               <p>
                 Um sistema que avisa qual insumo vai faltar antes que a linha
