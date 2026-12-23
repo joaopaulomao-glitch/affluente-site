@@ -28,16 +28,16 @@ export default function Page() {
             <div>
               <h2>Quanto a rotina custa hoje?</h2>
               <p>
-                Exemplo fictício. Uma equipe dedica 40 horas por mês à
-                conferência de pedidos, a um custo médio de R$ 45 por hora.
+                A conta é simples e usa os números da sua equipe.
               </p>
               <p>
-                R$ 21.600 <span>por ano</span>
+                Seu custo <span>por ano</span>
               </p>
               <p>
-                São 40 horas × R$ 45 × 12 meses. Esse valor representa o custo
-                atual da tarefa. O tempo que a equipe conseguir liberar será
-                medido no dia 30.
+                Horas por mês na tarefa × custo médio da hora × 12 meses.
+                Depois do pedido, você pode informar os seus números para
+                receber a estimativa junto com a proposta. O tempo que a equipe
+                liberar é medido no dia 30.
               </p>
             </div>
             <div>

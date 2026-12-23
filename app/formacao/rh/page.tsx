@@ -1,4 +1,5 @@
 import { meta } from "@/components/meta";
+import { contato } from "@/conteudo/contato";
 export const metadata = meta(
   "/formacao/rh",
   "Formação para empresas | Ficha para o RH",
@@ -121,6 +122,10 @@ export default function Page() {
               <p>
                 O gestor quer ver um exemplo?{" "}
                 <a href="/aula">Veja a aula gratuita de 30 minutos.</a>
+              </p>
+              <p>
+                É de uma consultoria de RH ou de treinamento em Manaus? Fale
+                com João Paulo pelo <a href={contato.whatsapp}>WhatsApp</a>.
               </p>
             </div>
             <a href="/proposta">Pedir proposta</a>

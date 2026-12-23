@@ -53,7 +53,7 @@ export default function Page() {
               </a>
               <br />
               <a className="linkAula" href="/aplicacao">
-                Veja como avaliar pedidos em risco
+                Conheça a Aplicação, em desenvolvimento
               </a>
             </div>
             <dl>
@@ -68,10 +68,6 @@ export default function Page() {
               <div>
                 <dt>Importações do Amazonas</dt>
                 <dd>Comex Stat</dd>
-              </div>
-              <div>
-                <dt>Sobretaxa da seca</dt>
-                <dd>Antaq</dd>
               </div>
               <div>
                 <dt>Frete marítimo</dt>
