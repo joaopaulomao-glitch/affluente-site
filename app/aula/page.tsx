@@ -4,15 +4,11 @@ import { meta } from "@/components/meta";
 import { DataDestaque, Faixa, Repeticao } from "@/components/data";
 import { Formulario } from "@/components/formulario";
 
-const titulo = "Aula gratuita | IA com regra na equipe de abastecimento";
-export const metadata = {
-  ...meta(
-    "/aula",
-    titulo,
-    "Em 30 minutos, ao vivo, veja uma equipe de compras usar IA para ler as respostas dos fornecedores e preparar a cobrança, com a conta na planilha e conferida antes de enviar.",
-  ),
-  title: titulo,
-};
+export const metadata = meta(
+  "/aula",
+  "Aula gratuita | IA com regra na equipe de abastecimento",
+  "Em 30 minutos, ao vivo, veja uma equipe de compras usar IA para ler as respostas dos fornecedores e preparar a cobrança, com a conta na planilha e conferida antes de enviar.",
+);
 export default function Page() {
   return (
     <>
