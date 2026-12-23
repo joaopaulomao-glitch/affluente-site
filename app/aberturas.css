@@ -53,12 +53,10 @@
 .cartografia .linha {stroke:currentColor; stroke-width:1.8}
 .cartografia[data-local=true] .linha {stroke-width:1.65}
 .cartografia .aerea .linha {stroke-dasharray:6 5; stroke-linecap:round}
-.cartografia .aerea .sentido {fill:currentColor}
-.cartografia .aerea .remessa {stroke:white; filter:drop-shadow(0 0 4px #9fcce7)}
 .legendaRotas {position:absolute; bottom:13%; inset-inline:0; display:flex; justify-content:center; gap:22px; font:520 11px/1.4 var(--mono); letter-spacing:1px; text-transform:uppercase; color:#ffbb4d}
 .legendaRotas span {display:inline-flex; align-items:center; gap:8px}
-.legendaRotas span:before {content:""; width:24px; border-top:2px solid}
-.legendaRotas .aerea:before {border-top-style:dashed}
+.simboloModal {width:26px; height:22px}
+.aerea .simboloModal {transform:rotate(-22deg)}
 .cartografia img {mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
 .cartografia[data-local=true] {mask-image:linear-gradient(90deg,transparent 1%,#000 20%,#000 85%,transparent)}
 .cartografia[data-local=true]>* {width:111%; height:auto; top:-26.6%; left:-6%}
@@ -68,16 +66,41 @@
 .cartografia .destino {fill:#ffc35e; font-size:12px; font-weight:650; letter-spacing:2px}
 .cartografia .agua {font-size:12px; fill:#9cbfd9; letter-spacing:2px; stroke-width:3}
 .cartografia .solimoes {fill:#ecbe73}
-.sentido {fill:#ffb326; stroke:var(--ink); stroke-width:1.7; stroke-linejoin:round; transform:scale(1.08)}
-.remessa {stroke:#fff6d5; stroke-width:5; stroke-dasharray:.3 100; filter:drop-shadow(0 0 4px #ffab19); animation:entrega linear infinite}
+.remessa {offset-anchor:0 0; offset-rotate:0deg; animation:entrega linear infinite}
+.remessa[data-modal=aviao] {offset-rotate:auto}
+.luz {fill:#fff6d5; filter:drop-shadow(0 0 4px currentColor)}
+.veiculo {
+  fill:currentColor; stroke:var(--ink); stroke-width:3.5; stroke-linejoin:round; paint-order:stroke fill;
+  animation:embarque linear infinite; animation-duration:inherit; animation-delay:inherit;
+}
+[data-vista=Mundo] [data-modal=navio] .veiculo {animation-name:viaSingapura}
+[data-vista=Mundo] [data-modal=aviao] .veiculo {animation-name:viaLosAngeles}
+[data-modal=barco] {animation-name:atePorto}
+[data-modal=caminhao] {animation-name:ateFabrica}
+@supports not (offset-path:path("M0 0 L1 1")) { .remessa {display:none} }
 .anel {transform-box:fill-box; transform-origin:center; animation:chegada 3.6s ease-in infinite}
-@keyframes entrega {from {stroke-dashoffset:0} to {stroke-dashoffset:-100}}
+@keyframes entrega {from {offset-distance:0%} to {offset-distance:100%}}
+@keyframes embarque {0%,100% {opacity:0} 12%,86% {opacity:1}}
+/* Nos trechos mais densos fica apenas a luz, para preservar os nomes das cidades. */
+@keyframes viaSingapura {0%,25%,97%,100% {opacity:0} 30%,91% {opacity:1}}
+@keyframes viaLosAngeles {0%,4%,74%,78%,88%,100% {opacity:0} 9%,70%,81%,84% {opacity:1}}
+/* Um único ciclo de 9 s, com a troca de modal no porto. */
+@keyframes atePorto {
+  0% {offset-distance:0%; opacity:0}
+  7%,37% {opacity:1}
+  45%,100% {offset-distance:100%; opacity:0}
+}
+@keyframes ateFabrica {
+  0%,45% {offset-distance:0%; opacity:0}
+  52%,93% {opacity:1}
+  100% {offset-distance:100%; opacity:0}
+}
 @keyframes chegada {
   0% {transform:scale(1.65); opacity:0}
   42% {opacity:.6}
   95%,100% {transform:scale(.73); opacity:0}
 }
-.mapa[data-pausa=true] :is(.anel,.remessa) {animation-play-state:paused}
+.mapa[data-pausa=true] :is(.anel,.remessa,.veiculo) {animation-play-state:paused}
 .escalas {display:flex; position:relative; width:max-content; max-width:100%; margin:-15px auto 9px; gap:4px; background:#0e151e; border:1px solid #8ba4bc4c; padding:4px; border-radius:6px}
 .escalas button {padding:0 6px; width:92px; min-height:36px; background:none; border-radius:3px; font-size:14px; font-weight:520; letter-spacing:-.02em; color:#c9d1d9}
 .escalas button:hover {background:#293240; color:white}
@@ -86,8 +109,8 @@
 .escalas .movimento {width:36px; border-left:1px solid #303d4b}
 .mapa small {display:block; font-size:10px; color:#a6b3c2; letter-spacing:1.05px}
 @media (prefers-reduced-motion:reduce) {
-  .mapa .remessa, .mapa .movimento {display:none}
-  .mapa .anel, .mapa .remessa {animation:none}
+  .mapa .luz, .mapa .movimento {display:none}
+  .mapa :is(.anel,.remessa,.veiculo) {animation:none}
 }
 
 /* Páginas internas */
@@ -167,7 +190,8 @@
   .cartografia .chegada {font-size:30px}
   .cartografia .agua,.cartografia .destino {font-size:16px}
   .cartografia .destino {transform:translateY(-9px)}
-  .sentido {transform:scale(1.34)}
+  .veiculo {transform:scale(1.25)}
+  .simboloModal {width:21px; height:18px}
   .faixaV6 {max-width:575px; margin:auto; padding:16px 0 22px; grid-template-columns:49px 1fr; gap:10px 0}
   .diaCurto {grid-row:1; align-self:start; justify-items:start; padding-right:0; border:0; font-size:11px; letter-spacing:1.35px}
   .diaCurto b {font-size:30px; letter-spacing:-.045em}
@@ -229,6 +253,10 @@
   .horaExtenso {margin:12px 0 6px; font-size:16px}
   .horaExtenso b {font-size:32px}
   .painelV6 {font-size:14px}
+}
+@media (max-width:520px) {
+  .cartografia [data-resumir=true] > :is(text,path) {display:none}
+  .veiculo {transform:scale(1.4)}
 }
 @media (max-width:360px) {
   .capaV6 .btn {gap:4px}
