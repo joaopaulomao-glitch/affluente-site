@@ -47,6 +47,18 @@
 .mapa {width:112.5%; margin-left:-1.5%; text-align:center; padding:8px 0 18px; position:relative}
 .cartografia {aspect-ratio:720/470; position:relative; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 15%,#000 98%,transparent)}
 .cartografia>img,.cartografia>svg {position:absolute; inset:0; width:100%; height:100%; max-width:none}
+.cartografia>svg {color:#ffbb4d}
+.cartografia[data-vista=Mundo] {mask-image:linear-gradient(90deg,transparent,#000 5%,#000 93%,transparent)}
+.cartografia .aerea {color:#9fcce7}
+.cartografia .linha {stroke:currentColor; stroke-width:1.8}
+.cartografia[data-local=true] .linha {stroke-width:1.65}
+.cartografia .aerea .linha {stroke-dasharray:6 5; stroke-linecap:round}
+.cartografia .aerea .sentido {fill:currentColor}
+.cartografia .aerea .remessa {stroke:white; filter:drop-shadow(0 0 4px #9fcce7)}
+.legendaRotas {position:absolute; bottom:13%; inset-inline:0; display:flex; justify-content:center; gap:22px; font:520 11px/1.4 var(--mono); letter-spacing:1px; text-transform:uppercase; color:#ffbb4d}
+.legendaRotas span {display:inline-flex; align-items:center; gap:8px}
+.legendaRotas span:before {content:""; width:24px; border-top:2px solid}
+.legendaRotas .aerea:before {border-top-style:dashed}
 .cartografia img {mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
 .cartografia[data-local=true] {mask-image:linear-gradient(90deg,transparent 1%,#000 20%,#000 85%,transparent)}
 .cartografia[data-local=true]>* {width:111%; height:auto; top:-26.6%; left:-6%}
@@ -69,7 +81,7 @@
 .escalas {display:flex; position:relative; width:max-content; max-width:100%; margin:-15px auto 9px; gap:4px; background:#0e151e; border:1px solid #8ba4bc4c; padding:4px; border-radius:6px}
 .escalas button {padding:0 6px; width:92px; min-height:36px; background:none; border-radius:3px; font-size:14px; font-weight:520; letter-spacing:-.02em; color:#c9d1d9}
 .escalas button:hover {background:#293240; color:white}
-.escalas [aria-pressed=true] {color:#fbc567; background:#273241}
+.escalas button[aria-pressed=true] {color:#fbc567; background:#273241}
 .escalas [aria-pressed=true]:before {content:""; width:6px; height:6px; background:var(--gold); border-radius:50%; margin-right:8px}
 .escalas .movimento {width:36px; border-left:1px solid #303d4b}
 .mapa small {display:block; font-size:10px; color:#a6b3c2; letter-spacing:1.05px}
@@ -148,9 +160,13 @@
   .escalas {margin-top:-20px; margin-bottom:6px; padding:3px; gap:2px}
   .escalas button {width:min(21.4vw,92px); font-size:13px; min-height:34px}
   .cartografia text {font-size:19px; stroke-width:6; font-weight:620; letter-spacing:.35px}
+  .cartografia[data-local=false] {mask-image:none}
+  .cartografia[data-local=false] :is(img,svg) {width:93%; height:93%; left:3.5%}
+  .cartografia[data-local=false] text:not(.destino,.chegada) {font-size:20px}
+  .legendaRotas {font-size:10px; bottom:15%; gap:15px}
   .cartografia .chegada {font-size:30px}
   .cartografia .agua,.cartografia .destino {font-size:16px}
-  .cartografia .destino {transform:translateY(-5px)}
+  .cartografia .destino {transform:translateY(-9px)}
   .sentido {transform:scale(1.34)}
   .faixaV6 {max-width:575px; margin:auto; padding:16px 0 22px; grid-template-columns:49px 1fr; gap:10px 0}
   .diaCurto {grid-row:1; align-self:start; justify-items:start; padding-right:0; border:0; font-size:11px; letter-spacing:1.35px}
@@ -220,5 +236,6 @@
   .faixaV6 {grid-template-columns:43px 1fr}
   .horarioCurto {padding-left:9px; font-size:12px}
   .escalas button {padding:0 2px}
+  .escalas {margin-top:-25px}
   .cobertura {font-size:11px}
 }
