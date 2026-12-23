@@ -10,7 +10,7 @@ import { anuncio } from "@/conteudo/radar";
 export const metadata = meta(
   "/",
   "Início",
-  "Quanto custa descobrir um atraso tarde demais? Capacite a equipe ou identifique pedidos em risco no Polo Industrial de Manaus.",
+  "Formação para equipes de compras, PCP, estoque e importação usarem IA com regra, sem projeto de TI e com resultado medido no dia 30. Aula grátis toda terça, às 18h.",
 );
 export default function Page() {
   return (
@@ -19,12 +19,12 @@ export default function Page() {
         <div className="wrap">
           <div className="capaV6">
             <div className="textoV6">
-              <span className="chamadaV6">Polo Industrial de Manaus</span>
-              <h1>Abastecimento<br />sem falta<span>.</span></h1>
-              <p>Formamos equipes e aplicamos inteligência artificial para antecipar faltas de insumos na indústria.</p>
+              <span className="chamadaV6">Abastecimento sem falta. · Polo Industrial de Manaus</span>
+              <h1>Sua equipe usa<br />IA com regra<span>.</span></h1>
+              <p>Formação para equipes de compras, PCP, estoque e importação devolverem horas à operação, sem projeto de TI e com resultado medido no dia 30.</p>
               <div className="acoesV6">
-                <a className="btn" href="/formacao">Ver a Formação <Seta /></a>
-                <a className="btn secundariaV6" href="/aplicacao">Ver a Aplicação <Seta diagonal /></a>
+                <a className="btn" href="/aula">Quero assistir à aula gratuita <Seta /></a>
+                <a className="btn secundariaV6" href="/formacao">Conhecer a Formação <Seta diagonal /></a>
               </div>
             </div>
             <Mapa />
@@ -32,7 +32,7 @@ export default function Page() {
           <Faixa />
           <div className="faixaV6">
             <DataDestaque compacta />
-            <h2>Entre 500 pedidos, quais podem parar a produção?</h2>
+            <h2>Sua equipe já usa IA. Com qual regra?</h2>
             <a className="btn" href="/aula">Quero participar <Seta /></a>
           </div>
         </div>
@@ -40,21 +40,21 @@ export default function Page() {
       <section className="problemas">
         <div className="wrap block">
           <div>
-            <span className="rotulo">Na rotina da fábrica</span>
-            <h2>O pedido está no prazo. Mas a carga já saiu?</h2>
+            <span className="rotulo">Na rotina da equipe</span>
+            <h2>Onde vai a semana do seu analista?</h2>
           </div>
           <div className="sinais">
             <p>
-              <b>Compras</b>O fornecedor confirma que o material ficou pronto. A
-              coleta ainda depende de alguém chamar a transportadora.
+              <b>Compras</b>Abre e-mail por e-mail para achar a data nova de
+              cada fornecedor e copia tudo para a planilha.
             </p>
             <p>
-              <b>Planejamento</b>A data antiga continua no sistema. A produção
-              conta com uma entrega que pode chegar tarde.
+              <b>Planejamento</b>Exporta do sistema, cola na planilha e refaz o
+              relatório toda vez que um prazo muda.
             </p>
             <p>
-              <b>Gestão</b>Quando o atraso aparece na reunião, sobra pouco tempo
-              para negociar uma entrega parcial.
+              <b>Gestão</b>Sabe que a equipe já usa IA por conta própria, mas
+              não sabe com quais dados nem quem confere a resposta.
             </p>
           </div>
         </div>
@@ -109,6 +109,19 @@ export default function Page() {
           </h2>
           <div className="servicos">
             <div>
+              <span>Formação Affluente</span>
+              <h3>Sua equipe passa horas conferindo planilhas?</h3>
+              <p>
+                Você escolhe o indicador antes da primeira aula. Em 4 semanas,
+                com 2 encontros na sua empresa e 4 aulas on-line, cada analista
+                resolve uma tarefa real e a turma escreve a regra de uso de IA.
+                No dia 30, você recebe a comparação em 1 página.
+              </p>
+              <a className="linkAula" href="/formacao">
+                Conhecer a Formação de 16 horas <Seta />
+              </a>
+            </div>
+            <div>
               <span className="rotulo">Formação on-line · em avaliação</span>
               <h3>Prefere que a equipe aprenda no próprio ritmo?</h3>
               <p>
@@ -120,27 +133,15 @@ export default function Page() {
               </a>
             </div>
             <div>
-              <span>Formação Affluente</span>
-              <h3>Sua equipe passa horas conferindo planilhas?</h3>
-              <p>
-                Em quatro semanas, cada analista aprende a usar inteligência
-                artificial em uma tarefa da própria área. No dia 30, você
-                compara o tempo e a qualidade do trabalho.
-              </p>
-              <a className="linkAula" href="/formacao">
-                Conhecer a Formação de 16 horas <Seta />
-              </a>
-            </div>
-            <div>
-              <span>Aplicação Affluente</span>
+              <span>Aplicação Affluente · Em desenvolvimento</span>
               <h3>O atraso só aparece quando o estoque acaba?</h3>
               <p>
-                No piloto de 60 dias, analisamos suas planilhas e enviamos duas
-                vezes por semana os itens em risco, o impacto de uma parada e o
-                que pedir ao fornecedor.
+                Um sistema que avisa qual insumo vai faltar antes que a linha
+                pare. Enquanto isso, acompanhamos poucas fábricas em piloto
+                feito à mão.
               </p>
               <a className="linkAula" href="/aplicacao">
-                Entender como funciona o piloto <Seta />
+                Saber mais <Seta />
               </a>
             </div>
           </div>
@@ -187,10 +188,10 @@ export default function Page() {
         <div className="wrap block">
           <div>
             <Instrutor />
-            <h2>Entre 500 pedidos, quais podem parar a produção?</h2>
+            <h2>Sua equipe já usa IA. Com qual regra?</h2>
             <p>
-              Veja João Paulo analisar uma base fictícia ao vivo e preparar a
-              cobrança ao fornecedor.
+              Em 30 minutos, ao vivo, veja uma equipe de compras usar IA com a
+              conta na planilha e a resposta conferida.
             </p>
           </div>
           <a className="btn" href="/aula">

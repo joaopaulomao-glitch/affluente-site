@@ -7,7 +7,7 @@ export function meta(
 ): Metadata {
   const title =
     path === "/"
-      ? "Affluente | Produtividade e abastecimento industrial em Manaus"
+      ? "Affluente | IA na rotina das equipes de abastecimento em Manaus"
       : name + " | Affluente";
   const url = "https://affluente.com.br" + path;
   const images = [

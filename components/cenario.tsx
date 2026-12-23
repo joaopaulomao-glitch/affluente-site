@@ -9,12 +9,13 @@ export function Exemplo() {
     <section className="pair caso alt">
       <div className="wrap block">
         <div>
-          <span className="eyebrow">Simulação com dados fictícios</span>
-          <h2>O estoque dura {c.dias} dias. Quantas peças antecipar?</h2>
+          <span className="eyebrow">Exercício da aula · fábrica fictícia</span>
+          <h2>O fornecedor atrasou. Quantas peças pedir antes?</h2>
           <p>
-            Na vazante do Rio Negro, a data de chegada pode mudar. A fábrica tem{" "}
-            {n(c.saldo)} conectores e usa {c.consumo} por dia. A entrega está
-            prevista para o início do {c.limite}º dia. Simule um atraso.
+            Na vazante do Rio Negro, a chegada pode atrasar. A fábrica tem{" "}
+            {n(c.saldo)} conectores e usa {c.consumo} por dia, então o estoque
+            dura {c.dias} dias. A entrega estava marcada para o início do{" "}
+            {c.limite}º dia. Escolha o atraso e veja a conta.
           </p>
           <div role="group" aria-label="Atraso da entrega" className="prazos">
             {([0, 3, 5] as const).map((d) => (
@@ -32,16 +33,18 @@ export function Exemplo() {
         <div className="decisao" aria-live="polite" aria-atomic="true">
           <strong>
             Chegada no {c.chegada}º dia ·{" "}
-            {atraso ? atraso + " dias sem insumo" : "Estoque suficiente"}
+            {atraso ? atraso + " dias sem conector" : "Sem falta"}
           </strong>
           <p className={atraso ? "perda" : ""}>
-            R$ {n(c.risco)} <span>em risco</span>
+            {atraso ? n(c.antecipar) : "Nenhum"}{" "}
+            <span>{atraso ? "conectores" : "conector"} para antecipar</span>
           </p>
           <p>
             {atraso ? (
               <>
-                Peça uma entrega parcial de <b>{n(c.antecipar)} conectores</b>{" "}
-                até o início do {c.limite}º dia para cobrir o atraso.
+                Peça ao fornecedor uma entrega parcial de{" "}
+                <b>{n(c.antecipar)} conectores</b> até o início do {c.limite}º
+                dia. O restante pode chegar depois.
               </>
             ) : (
               <>
@@ -51,11 +54,11 @@ export function Exemplo() {
             )}
           </p>
           <small>
-            Se a linha parar por falta de conectores, cada dia de parada custa
-            R$ {n(c.custoDia)} neste exemplo.
+            Na aula, essa conta é feita na planilha e conferida antes de a IA
+            escrever a cobrança.
           </small>
           <a href="/aula" className="linkAula">
-            Ver como analisar 500 pedidos na aula gratuita
+            Ver essa conta na aula gratuita
           </a>
         </div>
       </div>
