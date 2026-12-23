@@ -20,7 +20,7 @@ export default function Page() {
           <div className="capaV6">
             <div className="textoV6">
               <span className="chamadaV6">Abastecimento sem falta. · Polo Industrial de Manaus</span>
-              <h1>Sua equipe usa<br />IA com regra<span>.</span></h1>
+              <h1>Sua&nbsp;equipe&nbsp;usa<br />IA com regra<span>.</span></h1>
               <p>Formação para equipes de compras, PCP, estoque e importação devolverem horas à operação, sem projeto de TI e com resultado medido no dia 30.</p>
               <div className="acoesV6">
                 <a className="btn" href="/aula">Quero assistir à aula gratuita <Seta /></a>
