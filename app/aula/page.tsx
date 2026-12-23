@@ -3,18 +3,23 @@ import { Instrutor } from "@/components/instrutor";
 import { meta } from "@/components/meta";
 import { DataDestaque, Faixa, Repeticao } from "@/components/data";
 import { Formulario } from "@/components/formulario";
-export const metadata = meta(
-  "/aula",
-  "Aula gratuita | 500 pedidos em aberto",
-  "Em 30 minutos, veja como identificar faltas em 500 pedidos fictícios e usar inteligência artificial para preparar a cobrança ao fornecedor.",
-);
+
+const titulo = "Aula gratuita | IA com regra na equipe de abastecimento";
+export const metadata = {
+  ...meta(
+    "/aula",
+    titulo,
+    "Em 30 minutos, ao vivo, veja uma equipe de compras usar IA para ler as respostas dos fornecedores e preparar a cobrança, com a conta na planilha e conferida antes de enviar.",
+  ),
+  title: titulo,
+};
 export default function Page() {
   return (
     <>
       <Abertura
         categoria="Aula grátis ao vivo"
-        pergunta="Entre 500 pedidos em aberto, quais podem parar sua fábrica"
-        resumo="Em 30 minutos, veja como identificar os itens que vão faltar e preparar uma cobrança ao fornecedor com inteligência artificial."
+        pergunta="Sua equipe já usa IA. Com qual regra"
+        resumo="Em 30 minutos, ao vivo, João Paulo mostra uma equipe de compras usando IA para ler as respostas dos fornecedores e preparar a cobrança, com a conta feita na planilha e conferida antes de enviar."
         botao="Quero participar da aula"
         destino="#inscricao"
         dataAntesDoBotao
@@ -26,7 +31,7 @@ export default function Page() {
         <div className="wrap hero inscricaoV6">
           <div>
             <h2>O que você vai ver na aula</h2>
-            <p>João Paulo mostra como priorizar pedidos em uma base fictícia. Você não precisa enviar arquivos da empresa.</p>
+            <p>João Paulo transforma respostas de fornecedores em uma lista de datas conferida na fonte, calcula na planilha quando o insumo acaba e prepara a cobrança, revisada antes de sair. Você não precisa enviar arquivos da empresa.</p>
             <Repeticao />
             <Instrutor />
           </div>
@@ -40,25 +45,25 @@ export default function Page() {
           <div>
             <div>
               <h2>
-                Um dos 500 pedidos precisa chegar antes. Quanto antecipar?
+                O fornecedor atrasou. Quanto antecipar?
               </h2>
               <p>
-                A entrega estava prevista para o dia 10. O estoque cobre o dia 9
-                inteiro. Se a carga chegar no início do dia 13, a linha fica sem
-                peças nos dias 10, 11 e 12.
+                A entrega estava prevista para o início do dia 10, e o estoque
+                cobre até o fim do dia 9. Se a carga chegar no início do dia
+                13, a linha fica sem peças nos dias 10, 11 e 12.
               </p>
               <dl>
                 <div>
                   <dt>3.600 peças ÷ 400 por dia</dt>
-                  <dd>9 dias</dd>
+                  <dd>9 dias de estoque</dd>
+                </div>
+                <div>
+                  <dt>Chegada no dia 13</dt>
+                  <dd>3 dias sem peça</dd>
                 </div>
                 <div>
                   <dt>3 dias × 400 por dia</dt>
-                  <dd>1.200 peças</dd>
-                </div>
-                <div>
-                  <dt>3 dias de parada a R$ 50.000 por dia</dt>
-                  <dd>R$ 150.000</dd>
+                  <dd>1.200 peças para antecipar</dd>
                 </div>
               </dl>
             </div>
@@ -77,8 +82,8 @@ export default function Page() {
               </blockquote>
             </div>
             <p>
-              Dados fictícios da Indústria Exemplo. Os R$ 150.000 representam o
-              custo estimado se a linha ficar parada durante os três dias.
+              Dados fictícios da Indústria Exemplo, a fábrica usada nos
+              exercícios.
             </p>
           </div>
         </div>
@@ -90,20 +95,19 @@ export default function Page() {
             <li>
               <div>5 min</div>
               <div>
-                <strong>O prazo que mudou</strong>
+                <strong>Onde a IA ajuda e onde atrapalha</strong>
                 <span>
-                  Onde procurar a primeira pista de que o estoque vai acabar.
+                  A conta fica na planilha, o texto fica com a IA.
                 </span>
               </div>
             </li>
             <li>
               <div>15 min</div>
               <div>
-                <strong>Dos 500 pedidos à cobrança</strong>
+                <strong>Do e-mail do fornecedor à cobrança</strong>
                 <span>
-                  João Paulo filtra os riscos, simula um atraso e confere as
-                  quantidades antes de redigir a mensagem com o Claude, uma
-                  ferramenta de inteligência artificial.
+                  João Paulo lê as respostas com o Claude, confere as datas na
+                  fonte, faz a conta na planilha e prepara a cobrança.
                 </span>
               </div>
             </li>
@@ -112,8 +116,8 @@ export default function Page() {
               <div>
                 <strong>A turma da sua empresa</strong>
                 <span>
-                  O que a equipe pratica, quanto custa e qual é a condição das
-                  primeiras turmas.
+                  O que a equipe pratica, a regra de uso de IA, quanto custa e
+                  a condição das primeiras turmas.
                 </span>
               </div>
             </li>
