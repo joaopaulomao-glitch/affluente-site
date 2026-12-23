@@ -129,7 +129,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className="pilot">
+      <section className="pilot" id="piloto">
         <div className="wrap block">
           <div>
             <h2>O que você testa em 60 dias</h2>
@@ -137,6 +137,11 @@ export default function Page() {
               Escolhemos de 50 a 200 itens críticos de uma fábrica. Antes de
               começar, você e a Affluente definem e assinam o critério que vão
               usar para avaliar o piloto.
+            </p>
+            <p className="regraPiloto">
+              Se na conversa inicial não houver planilhas que a equipe consiga
+              enviar ou um critério claro, o piloto não começa, e o motivo fica
+              registrado por escrito.
             </p>
           </div>
           <ol>
@@ -172,6 +177,38 @@ export default function Page() {
               </p>
             </li>
           </ol>
+          <h3 id="quem-participa">Quem participa</h3>
+          <table className="ficha" aria-labelledby="quem-participa">
+            <thead>
+              <tr>
+                <th scope="col">Quem</th>
+                <th scope="col">O que faz</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Gestor que decide</th>
+                <td>Assina o critério antes de começar e confere o resultado</td>
+              </tr>
+              <tr>
+                <th scope="row">Planejamento</th>
+                <td>
+                  Envia duas vezes por semana as planilhas de estoque, consumo e
+                  pedidos em aberto
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Comprador</th>
+                <td>
+                  Recebe a lista, confere a sugestão e decide se envia a cobrança
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Affluente</th>
+                <td>Calcula prazos e valores e prepara os textos</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
       <section className="manual">

@@ -502,6 +502,30 @@ td {
 .program ol {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+.pilot .regraPiloto {
+  margin-top: 20px;
+  padding-left: 18px;
+  border-left: 3px solid var(--gold);
+  color: var(--ink);
+  font-weight: 550;
+}
+.pilot ol + h3 {
+  margin-top: clamp(36px, 4vw, 56px);
+}
+.pilot .ficha {
+  margin-block: 16px 0;
+}
+.pilot .ficha thead th {
+  color: var(--rust);
+}
+.pilot .ficha thead th:last-child {
+  width: auto;
+  padding-left: 12px;
+}
+.pilot .ficha td {
+  color: var(--muted);
+  padding-left: 12px;
+}
 .manual {
   border-inline: none;
 }
