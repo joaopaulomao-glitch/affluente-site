@@ -74,6 +74,7 @@
   animation:embarque linear infinite; animation-duration:inherit; animation-delay:inherit;
 }
 [data-vista=Mundo] [data-modal=navio] .veiculo {animation-name:viaSingapura}
+[data-vista=Brasil] [data-modal=navio] .veiculo {animation-name:cabotagem}
 [data-vista=Mundo] [data-modal=aviao] .veiculo {animation-name:viaLosAngeles}
 [data-modal=barco] {animation-name:atePorto}
 [data-modal=caminhao] {animation-name:ateFabrica}
@@ -83,6 +84,12 @@
 @keyframes embarque {0%,100% {opacity:0} 12%,86% {opacity:1}}
 /* Nos trechos mais densos fica apenas a luz, para preservar os nomes das cidades. */
 @keyframes viaSingapura {0%,25%,97%,100% {opacity:0} 30%,91% {opacity:1}}
+@keyframes cabotagem {
+  0%,8%,40% {opacity:0; scale:-1 1}
+  15%,35% {opacity:1; scale:-1 1}
+  41%,55%,100% {opacity:0; scale:1 1}
+  61%,91% {opacity:1; scale:1 1}
+}
 @keyframes viaLosAngeles {0%,4%,74%,78%,88%,100% {opacity:0} 9%,70%,81%,84% {opacity:1}}
 /* Um único ciclo de 9 s, com a troca de modal no porto. */
 @keyframes atePorto {
@@ -184,7 +191,7 @@
   .escalas button {width:min(21.4vw,92px); font-size:13px; min-height:34px}
   .cartografia text {font-size:19px; stroke-width:6; font-weight:620; letter-spacing:.35px}
   .cartografia[data-local=false] {mask-image:none}
-  .cartografia[data-local=false] :is(img,svg) {width:93%; height:93%; left:3.5%}
+  .cartografia[data-local=false] > :is(img,svg) {width:93%; height:93%; left:3.5%}
   .cartografia[data-local=false] text:not(.destino,.chegada) {font-size:20px}
   .legendaRotas {font-size:10px; bottom:15%; gap:15px}
   .cartografia .chegada {font-size:30px}

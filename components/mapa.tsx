@@ -60,7 +60,7 @@ const mapas: {
     descricao: "Rotas nacionais ilustrativas para Manaus. Por cabotagem, de Santos, Rio de Janeiro e Pecém. Pelo ar, de São Paulo.",
     rotas: [
       { caminho: "M439 339 Q453 340 469 325 C552 308 604 143 520 130 Q455 85 405 95 C381 124 342 98 295 126",
-        segundos: 10, fase: .32, veiculo: "navio" },
+        segundos: 10, fase: .26, veiculo: "navio" },
       { caminho: "M430 328 Q415 188 295 126", segundos: 4, fase: .52, veiculo: "aviao", aerea: true },
     ],
     pontos: [
