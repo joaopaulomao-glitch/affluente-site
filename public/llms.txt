@@ -1,9 +1,9 @@
 # Affluente
-> Abastecimento para as indústrias do Polo Industrial de Manaus. A Affluente capacita equipes para ganhar produtividade e oferece um piloto de análise de pedidos.
+> Formação de equipes de abastecimento das indústrias do Polo Industrial de Manaus para usar IA com regra. A Aplicação Affluente, que avisa a falta de insumo antes, está em desenvolvimento.
 - [Formação Affluente: IA no Abastecimento](https://affluente.com.br/formacao) | 16 horas em 4 semanas para uma única empresa, com medição no dia 30.
 - [Ficha da Formação para Recursos Humanos](https://affluente.com.br/formacao/rh)
 - [Aula gratuita ao vivo](https://affluente.com.br/aula) | 30 minutos, toda terça às 18h, para ver uma equipe de compras usar IA com regra, com a conta na planilha e a cobrança conferida.
-- [Aplicação Affluente](https://affluente.com.br/aplicacao) | Piloto de 60 dias com análise manual e envio de prioridades duas vezes por semana.
+- [Aplicação Affluente](https://affluente.com.br/aplicacao) | Em desenvolvimento: vai avisar qual insumo pode faltar antes que a linha pare.
 - [Radar Affluente](https://affluente.com.br/radar) | Boletim mensal gratuito sobre compras e abastecimento em Manaus.
 - [Onde usar IA no abastecimento](https://affluente.com.br/onde-usar) | Guia do que é conta e do que é texto em compras, PCP, estoque e importação.
 - [Privacidade e uso de dados](https://affluente.com.br/privacidade)
