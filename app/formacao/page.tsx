@@ -13,8 +13,8 @@ export default function Page() {
     <>
       <Abertura
         categoria="Formação Affluente"
-        pergunta="Quanto tempo sua equipe gasta conferindo pedidos"
-        resumo="Em quatro semanas, cada participante aprende a usar inteligência artificial em uma tarefa da própria área. No dia 30, o gestor avalia o que mudou."
+        pergunta="Quantas horas sua equipe perde em planilha toda semana"
+        resumo="Em 4 semanas, cada analista aprende a usar IA com regra numa tarefa real da própria área, com João Paulo Costa, há mais de 20 anos na indústria de Manaus. No dia 30, você mede o que mudou."
         botao="Ver a aula gratuita"
         destino="/aula"
         apoio={<a href="#preco">Consultar investimento</a>}
@@ -80,24 +80,27 @@ export default function Page() {
           </div>
         </div>
       </section>
+      <Fundador curso />
       <section className="antes">
         <div className="wrap block dupla">
           <div>
             <span>Antes da Formação</span>
-            <h3>Um analista reúne as respostas de cada fornecedor.</h3>
+            <h3>A semana vai em planilha, e a IA é usada sem regra.</h3>
             <p>
-              Ele procura e-mails, copia datas e refaz o relatório a cada
-              mudança. Quando sai de férias, outra pessoa precisa descobrir os
-              critérios.
+              O analista copia dado do sistema, cobra fornecedor e refaz o
+              relatório a cada mudança. Parte da equipe já usa IA em conta
+              pessoal, sem ninguém conferir a resposta. E o treinamento de IA,
+              quando existe, ensina a ferramenta e não muda a rotina.
             </p>
           </div>
           <div>
             <span>O que a turma pratica</span>
-            <h3>A equipe aprende a repetir e conferir a análise.</h3>
+            <h3>Uma tarefa por analista, com método e regra escrita.</h3>
             <p>
-              O analista usa IA para organizar as respostas, verifica as datas
-              na fonte e registra o passo a passo. O gestor confere se algum
-              atraso ficou de fora.
+              Cada analista refaz uma tarefa real com IA, confere as datas na
+              fonte e documenta o passo a passo. A turma escreve a regra de
+              uso de IA da equipe: o que pode ir para a IA, quem confere cada
+              resposta e onde a conta fica na planilha.
             </p>
           </div>
         </div>
@@ -118,8 +121,8 @@ export default function Page() {
             </p>
           </div>
           <div className="amostra relatorio">
-            <span className="rotulo">Dia 30 · Dados fictícios</span>
-            <h3>Conferência de pedidos</h3>
+            <span className="rotulo">Dia 30 · Modelo do relatório</span>
+            <h3>Sua tarefa escolhida</h3>
             <table>
               <thead>
                 <tr>
@@ -130,30 +133,29 @@ export default function Page() {
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Pedidos no mês</th>
-                  <td>800</td>
-                  <td>800</td>
+                  <th scope="row">Indicador que você escolheu</th>
+                  <td>Ponto de partida</td>
+                  <td>Medido no dia 30</td>
                 </tr>
                 <tr>
-                  <th scope="row">Tempo gasto</th>
-                  <td>40 h</td>
-                  <td>24 h</td>
+                  <th scope="row">Horas por mês na tarefa</th>
+                  <td>Antes da turma</td>
+                  <td>No dia 30</td>
                 </tr>
                 <tr>
-                  <th scope="row">Atrasos omitidos</th>
-                  <td>5</td>
-                  <td>2</td>
+                  <th scope="row">Dez perguntas práticas</th>
+                  <td>Acertos antes</td>
+                  <td>Acertos depois</td>
                 </tr>
               </tbody>
             </table>
-            <b>16 horas liberadas no mês</b>
+            <b>O resultado é o da sua equipe</b>
             <p>
-              A R$ 45 por hora, esse tempo equivale a R$ 720 de trabalho. A
-              equipe pode usá-lo para negociar entregas. Ainda é preciso
-              investigar os dois atrasos omitidos.
+              Para saber quanto vale o tempo liberado: horas por mês × custo
+              da hora × 12.
             </p>
             <small>
-              Simulação sem garantia de ganho ou redução de despesas.
+              Não prometemos número antes de medir.
             </small>
           </div>
         </div>
@@ -287,7 +289,7 @@ export default function Page() {
             <h2>O que fica com o gestor</h2>
             <ul>
               <li>Relatório de uma página com a comparação do dia 30.</li>
-              <li>Regras de uso de IA que a turma escreveu para a equipe.</li>
+              <li>A regra de uso de IA da equipe, escrita pela turma em uma página.</li>
               <li>
                 Um projeto por analista, com a rotina documentada para repetir
                 no trabalho.
@@ -313,7 +315,6 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <Fundador curso />
       <section id="preco" className="price">
         <div className="wrap block">
           <div>
@@ -344,7 +345,7 @@ export default function Page() {
               </p>
               <p>
                 <strong>Pagamento em duas etapas.</strong> Metade na assinatura
-                e metade na entrega do relatório.
+                e metade na entrega do relatório do dia 30.
               </p>
               <p>
                 Precisa encaminhar para Recursos Humanos?{" "}
@@ -361,9 +362,10 @@ export default function Page() {
             <div>
               <h3>Como justifico o investimento à diretoria?</h3>
               <p>
-                Registre o volume de trabalho, as horas e as falhas antes da
-                turma. Com o relatório do dia 30, você mostra se a equipe ganhou
-                tempo e manteve a qualidade.
+                Faça a conta da rotina: horas por mês na tarefa × custo da
+                hora × 12, e compare com os R$ 7.500 da turma. Com o relatório
+                do dia 30, você mostra se a equipe ganhou tempo e manteve a
+                qualidade.
               </p>
             </div>
             <div>
@@ -421,6 +423,30 @@ export default function Page() {
                 João Paulo Costa conduz as aulas e acompanha os projetos.
               </p>
             </div>
+            <div>
+              <h3>Existe treinamento de IA gratuito. Por que pagar?</h3>
+              <p>
+                O gratuito ensina a ferramenta. A Formação muda uma rotina da
+                sua equipe, com exercícios do abastecimento em Manaus, e mede
+                o resultado no dia 30.
+              </p>
+            </div>
+            <div>
+              <h3>Minha equipe já usa IA por conta própria. O que muda?</h3>
+              <p>
+                Esse uso passa a ter regra: conta paga pela empresa, regras de
+                uso escritas pela turma e um gestor que sabe o que a equipe
+                faz com a IA.
+              </p>
+            </div>
+            <div>
+              <h3>A IA vai substituir meus analistas?</h3>
+              <p>
+                A Formação forma analistas que entregam mais. A rotina
+                continua com a pessoa: a IA tira a parte repetitiva e deixa a
+                decisão pronta para ela.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -434,8 +460,8 @@ export default function Page() {
             </div>
             <div>
               <p>
-                Veja como separar os pedidos que exigem ação em uma base de 500
-                pedidos fictícios. Traga uma dúvida da sua operação.
+                Tema: Sua equipe já usa IA. Com qual regra? Traga uma dúvida
+                da sua operação.
               </p>
               <a href="/aula">Quero assistir à aula gratuita</a>
             </div>
