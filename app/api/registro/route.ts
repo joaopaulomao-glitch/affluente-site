@@ -35,6 +35,7 @@ export async function POST(req: Request) {
           "/aplicacao",
           "/aula",
           "/radar",
+          "/onde-usar",
           "/proposta",
           "/privacidade",
         ].includes(evento.pagina)

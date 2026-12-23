@@ -375,7 +375,7 @@ export default function Page() {
               </p>
             </div>
             <div>
-              <h3>Podemos usar o Copilot no lugar do Claude?</h3>
+              <h3>Podemos usar o Copilot nas aulas?</h3>
               <p>
                 Os exercícios usam o Claude, ferramenta de IA da Anthropic. Se a
                 empresa só permite o Copilot, confirme se pode liberar o Claude

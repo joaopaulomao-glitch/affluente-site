@@ -279,23 +279,43 @@ for (const tipo of ["aula", "proposta"])
       assert.equal((await enviar(dados)).status, 502);
     },
   );
-test("Contagem agregada sem gravação dos dados do formulário", async () => {
-  const req = () =>
+test("Contagem agregada sem gravação dos dados do formulário", async (t) => {
+  const medir = process.env.NEXT_PUBLIC_MEDIR;
+  t.after(() => {
+    if (medir === undefined) delete process.env.NEXT_PUBLIC_MEDIR;
+    else process.env.NEXT_PUBLIC_MEDIR = medir;
+  });
+  const req = (pagina = "/aula") =>
     POST(
       new Request("https://example.invalid/api/registro", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          evento: { nome: "visita", pagina: "/aula", usuario: "privado" },
+          evento: { nome: "visita", pagina, usuario: "privado" },
         }),
       }),
     );
   delete process.env.NEXT_PUBLIC_MEDIR;
+  if (process.env.VERCEL_ENV === "preview") {
+    const receptor = t.mock.method(global, "fetch");
+    const antes = JSON.stringify(abas.Indicadores);
+    assert.equal((await req()).status, 200);
+    process.env.NEXT_PUBLIC_MEDIR = "1";
+    assert.equal((await req()).status, 200);
+    assert.equal((await req("/onde-usar")).status, 200);
+    assert.equal(receptor.mock.calls.length, 0);
+    assert.equal(JSON.stringify(abas.Indicadores), antes);
+    return;
+  }
   assert.equal((await req()).status, 400);
   process.env.NEXT_PUBLIC_MEDIR = "1";
   for (let i = 0; i < 2; i++) assert.equal((await req()).status, 200);
   assert.equal(abas.Indicadores.rows.length, 2);
   assert.equal(abas.Indicadores.rows[1].join("|"), "2026-12-19|/aula|visita|2");
+  assert.equal((await req("/onde-usar")).status, 200);
+  assert.equal(abas.Indicadores.rows[2].join("|"), "2026-12-19|/onde-usar|visita|1");
+  assert.equal((await req("/fora-da-lista")).status, 400);
+  assert.equal(abas.Indicadores.rows.length, 3);
 });
 
 test("Comprovantes da prévia restritos ao destinatário interno e sem dados livres", () => {

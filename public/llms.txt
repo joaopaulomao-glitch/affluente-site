@@ -5,4 +5,5 @@
 - [Aula gratuita ao vivo](https://affluente.com.br/aula) | 30 minutos para analisar 500 pedidos fictícios e negociar uma entrega parcial.
 - [Aplicação Affluente](https://affluente.com.br/aplicacao) | Piloto de 60 dias com análise manual e envio de prioridades duas vezes por semana.
 - [Radar Affluente](https://affluente.com.br/radar) | Boletim mensal gratuito sobre compras e abastecimento em Manaus.
+- [Onde usar IA no abastecimento](https://affluente.com.br/onde-usar) | Guia do que é conta e do que é texto em compras, PCP, estoque e importação.
 - [Privacidade e uso de dados](https://affluente.com.br/privacidade)

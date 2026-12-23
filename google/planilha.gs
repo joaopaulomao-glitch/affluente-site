@@ -33,7 +33,7 @@ function doPost(e) {
       data.controle = teste ? 'TESTE INTERNO' : 'Cadastro';
     }
     if(data.tipo==='contagem'){
-      if(!['visita','agenda','inicio','envio'].includes(data.evento)||!['/','/formacao','/formacao/rh','/aplicacao','/aula','/radar','/proposta','/privacidade'].includes(data.pagina)||!lock.tryLock(2000))return resposta(false);
+      if(!['visita','agenda','inicio','envio'].includes(data.evento)||!['/','/formacao','/formacao/rh','/aplicacao','/aula','/radar','/onde-usar','/proposta','/privacidade'].includes(data.pagina)||!lock.tryLock(2000))return resposta(false);
       const ss=SpreadsheetApp.openById(props.getProperty('PLANILHA_ID'));
       const t=ss.getSheetByName('Indicadores')||ss.insertSheet('Indicadores');
       if(!t.getLastRow())t.appendRow(['Dia em Manaus','Página','Ação','Total']);

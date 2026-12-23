@@ -45,7 +45,7 @@ const todos: Record<Tipo, Campo[]> = {
       largo: true,
       opcoes: ["1 a 5", "6 a 15", "16 a 40", "mais de 40"],
     },
-    { nome: "aceitaAviso", titulo: "Consentimento para receber o aviso", largo: true },
+    { nome: "aceitaAviso", titulo: "Aceito receber por e-mail o aviso sobre a Formação on-line.", largo: true },
   ],
   aula: [
     { ...nome, largo: true },
