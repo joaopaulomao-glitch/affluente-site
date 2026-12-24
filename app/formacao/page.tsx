@@ -109,11 +109,11 @@ export default function Page() {
         <div className="wrap block">
           <div>
             <span className="eyebrow">Relatório do dia 30</span>
-            <h2>O que mudou na rotina da sua equipe?</h2>
+            <h2>Quanto vale recuperar tempo da sua equipe?</h2>
             <p>
-              Antes da primeira aula, você escolhe um indicador e registra o
-              ponto de partida. No dia 30, mede de novo. A Affluente reúne a
-              comparação em uma página para você levar à diretoria.
+              Antes da primeira aula, você escolhe um indicador e registra quanto
+              tempo a equipe dedica à tarefa. No dia 30, mede de novo. A Affluente
+              reúne a comparação em uma página para você levar à diretoria.
             </p>
             <p>
               Você preenche dois formulários de 5 minutos. A abertura da turma e
@@ -149,13 +149,11 @@ export default function Page() {
                 </tr>
               </tbody>
             </table>
-            <b>O resultado é o da sua equipe</b>
-            <p>
-              Para saber quanto vale o tempo liberado: horas por mês × custo
-              da hora × 12.
-            </p>
+            <b>Valor anual estimado do tempo recuperado</b>
+            <p>Horas recuperadas por mês × custo médio da hora × 12 meses.</p>
             <small>
-              Não prometemos número antes de medir.
+              A conta estima o valor do tempo disponível para outras tarefas.
+              A redução de despesas depende de como a empresa usa esse tempo.
             </small>
           </div>
         </div>
@@ -198,6 +196,37 @@ export default function Page() {
               </div>
             </dl>
           </div>
+        </div>
+      </section>
+      <section className="entregas alt">
+        <div className="wrap block">
+          <span className="rotulo">Entregas da turma</span>
+          <h2>O que fica na sua empresa depois da Formação</h2>
+          <dl>
+            <div>
+              <dt>Um projeto por participante</dt>
+              <dd>Uma tarefa real documentada para repetir no trabalho.</dd>
+            </div>
+            <div>
+              <dt>Regra de uso de IA em uma página</dt>
+              <dd>A equipe sabe quais dados pode usar e o que precisa conferir.</dd>
+            </div>
+            <div>
+              <dt>Planilhas e materiais de trabalho</dt>
+              <dd>
+                Classificação de itens, cobertura de estoque, comparação de
+                fornecedores, quadro de embarques e painel de riscos.
+              </dd>
+            </div>
+            <div>
+              <dt>Avaliação prática</dt>
+              <dd>Você acompanha o aprendizado da equipe antes e depois da Formação.</dd>
+            </div>
+            <div>
+              <dt>Relatório do dia 30</dt>
+              <dd>Uma página para apresentar à diretoria o que mudou no indicador escolhido.</dd>
+            </div>
+          </dl>
         </div>
       </section>
       <section className="weeks">
@@ -283,43 +312,11 @@ export default function Page() {
           </a>
         </div>
       </CincoNiveis>
-      <section className="pair deliver alt">
-        <div className="wrap block">
-          <div>
-            <h2>O que fica com o gestor</h2>
-            <ul>
-              <li>Relatório de uma página com a comparação do dia 30.</li>
-              <li>A regra de uso de IA da equipe, escrita pela turma em uma página.</li>
-              <li>
-                Um projeto por analista, com a rotina documentada para repetir
-                no trabalho.
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h2>O que cada participante leva</h2>
-            <ul>
-              <li>
-                Planilha para classificar os itens por importância, calcular
-                quantos dias o estoque cobre e comparar fornecedores.
-              </li>
-              <li>Quadro de embarques com a previsão de chegada a Manaus.</li>
-              <li>
-                Painel com as datas de possível falta e os valores em risco.
-              </li>
-              <li>
-                Certificado de 16 horas para quem tiver ao menos 75% de presença
-                e aprovação no projeto final.
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
       <section id="preco" className="price">
         <div className="wrap block">
           <div>
             <div>
-              <h2>Investimento por turma</h2>
+              <h2>Investimento por turma exclusiva</h2>
               <p>R$ 7.500</p>
               <p>
                 O investimento cobre uma turma de 1 a 12 pessoas da mesma
@@ -331,12 +328,17 @@ export default function Page() {
                 As 3 primeiras turmas de 2027 têm uma condição especial. João
                 Paulo explica os detalhes na aula gratuita.
               </p>
+              <a className="btn pedir" href="/proposta">
+                Quero receber uma proposta <Seta />
+              </a>
+              <small>Por e-mail em até 48 horas, sem reunião obrigatória.</small>
             </div>
             <div>
               <p>
-                <strong>A Affluente entrega</strong> as 16 horas de formação, o
-                material de cada participante, as planilhas de exercícios, os
-                certificados de quem concluir e o relatório do dia 30.
+                <strong>A Affluente entrega</strong> 16 horas em quatro semanas,
+                um projeto por participante, material, planilhas e o relatório
+                do dia 30. O certificado exige ao menos 75% de presença e
+                aprovação no projeto final.
               </p>
               <p>
                 <strong>A empresa fornece</strong> uma licença do Claude por
@@ -362,10 +364,19 @@ export default function Page() {
             <div>
               <h3>Como justifico o investimento à diretoria?</h3>
               <p>
-                Faça a conta da rotina: horas por mês na tarefa × custo da
-                hora × 12, e compare com os R$ 7.500 da turma. Com o relatório
-                do dia 30, você mostra se a equipe ganhou tempo e manteve a
-                qualidade.
+                Compare o investimento com o valor do tempo que pode ser
+                recuperado. Use a diferença de horas por mês, multiplique pelo
+                custo da hora e por 12. No dia 30, confira a estimativa com os
+                dados da equipe.
+              </p>
+            </div>
+            <div>
+              <h3>E se a Formação não gerar o resultado que esperamos?</h3>
+              <p>
+                Antes de começar, você escolhe o que será medido. No dia 30,
+                recebe a comparação entre o ponto de partida e o resultado da
+                equipe, inclusive se o indicador não melhorar. A Affluente
+                apresenta o que foi medido, sem promessa de ganho antes da aplicação.
               </p>
             </div>
             <div>
@@ -460,7 +471,7 @@ export default function Page() {
             </div>
             <div>
               <p>
-                Tema: Sua equipe já usa IA. Com qual regra? Traga uma dúvida
+                Do e-mail do fornecedor à cobrança pronta, com IA. Traga uma dúvida
                 da sua operação.
               </p>
               <a href="/aula">Quero assistir à aula gratuita</a>
