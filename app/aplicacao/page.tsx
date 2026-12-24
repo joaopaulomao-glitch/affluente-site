@@ -4,39 +4,49 @@ import { contato } from "@/conteudo/contato";
 export const metadata = meta(
   "/aplicacao",
   "Aplicação em desenvolvimento",
-  "A Aplicação Affluente vai avisar qual insumo pode faltar antes que a linha pare. Está em desenvolvimento. Enquanto isso, acompanhamos poucas fábricas em piloto feito à mão.",
+  "A Aplicação Affluente está em desenvolvimento. Em uma conversa de 30 minutos, avalie se o piloto manual de acompanhamento de pedidos faz sentido para a sua fábrica.",
 );
 export default function Page() {
   return (
     <>
       <Abertura
         categoria="Aplicação Affluente / Em desenvolvimento"
-        pergunta="Qual insumo vai faltar antes que a linha pare"
-        resumo="Estamos construindo um sistema que lê as planilhas que sua equipe já tira do sistema de gestão, calcula quando cada insumo acaba e prepara a cobrança do fornecedor. A conta é feita por código e pode ser conferida. A IA só escreve os textos."
+        pergunta="Qual material pode acabar antes da próxima entrega"
+        resumo="A Aplicação Affluente está em desenvolvimento. Hoje, acompanhamos pedidos em um piloto manual. Em 30 minutos, vamos avaliar com você se esse acompanhamento faz sentido para a sua fábrica."
         botao="Marcar conversa de 30 min"
         destino={contato.agenda}
       >
-        <small className="legendaV6">O que ela vai fazer</small>
-        <h2>Em desenvolvimento</h2>
+        <small className="legendaV6">Aplicação Affluente</small>
+        <h2>O que o sistema vai mostrar</h2>
         <ol className="exercicioV6">
-          <li><b>Itens em risco</b>Mostrar todo dia os itens que podem acabar antes da próxima entrega.</li>
-          <li><b>Ordem por valor</b>Ordenar os pedidos pelo valor em risco, com o custo de parada que a sua fábrica informar.</li>
-          <li><b>Cobrança pronta</b>Deixar pronta a mensagem para o comprador cobrar o fornecedor.</li>
+          <li>
+            <b>Qual material pode faltar?</b>
+            O sistema vai comparar o saldo e o consumo com a data prevista de entrega.
+          </li>
+          <li>
+            <b>Qual pedido tratar primeiro?</b>
+            A prioridade vai considerar o valor em risco, com base no custo de
+            parada informado pela fábrica.
+          </li>
+          <li>
+            <b>O que pedir ao fornecedor?</b>
+            A IA vai preparar a mensagem com os dados do cálculo para o comprador
+            conferir e enviar.
+          </li>
         </ol>
       </Abertura>
       <section id="conversa" className="meet alt">
         <div className="wrap block">
           <div>
             <div>
-              <h2>A falta de insumo é a sua dor hoje?</h2>
+              <h2>No último atraso, ainda dava tempo de agir?</h2>
             </div>
             <div>
               <p>
-                A Aplicação ainda não está à venda como sistema. Enquanto isso,
-                acompanhamos poucas fábricas em piloto feito à mão. Em 30
-                minutos, conte a João Paulo o que atrasou e quando sua equipe
-                descobriu. A conversa é on-line. Sua equipe pode aprender o
-                método agora, <a href="/formacao">na Formação</a>.
+                Na conversa on-line, conte a João Paulo o que atrasou, quando a
+                equipe soube e quanto estoque restava. Com esse exemplo, vocês
+                vão avaliar se o piloto se encaixa na sua rotina. Se a prioridade
+                é capacitar a equipe, <a href="/formacao">conheça a Formação</a>.
               </p>
               <a href={contato.agenda}>Marcar conversa de 30 min</a>
             </div>
