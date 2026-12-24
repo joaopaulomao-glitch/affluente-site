@@ -291,3 +291,32 @@
   .form.aula .extenso {display:none}
   .form.aula .compacto {display:inline}
 }
+
+/* Página inicial */
+.capaV6 h1 {max-width:8.3em; font-size:clamp(39px,4.45vw,65px); line-height:1.026; letter-spacing:-.058em; text-wrap:balance}
+.capaV6 .textoV6 {padding-block:20px}
+.capaV6 .acoesV6 {gap:12px; flex-wrap:nowrap}
+.capaV6 .acoesV6 .btn {font-size:clamp(13px,1.14vw,16px); padding:10px 16px; gap:9px; white-space:nowrap}
+.capaV6 .curto {display:none}
+.faixaV6 h2 small {display:block; font-size:15px; color:#bfcbd6; font-weight:400; margin-top:8px; line-height:1.45; letter-spacing:-.012em; max-width:64ch}
+.principal .wrap {display:grid; grid-template-columns:1.15fr 1fr; gap:9%; align-items:center}
+.principal p {margin:20px 0 25px}
+.principal dl div {display:block; padding:18px 0; border-top:1px solid var(--line)}
+.principal dt {font-weight:680; font-size:21px; letter-spacing:-.035em}
+.principal dd {color:var(--muted); margin:4px 0 0; text-align:left; max-width:none}
+.mapaHome .mapaAbastecimento .block {padding-bottom:0}
+.mapaHome > .block {padding-top:26px}
+.escolha .servicos {grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1120px) {
+  .capaV6 .longo {display:none}
+  .capaV6 .curto {display:inline}
+}
+@media (max-width:800px) {
+  .principal .wrap, .escolha .servicos {grid-template-columns:1fr; gap:6px}
+  .principal dl {margin-top:20px}
+  .principal dl div {padding-block:14px}
+  .capaV6 .textoV6 {padding-block:0}
+  .capaV6 h1 {font-size:clamp(32px,8.95vw,54px)}
+  .capaV6 .acoesV6 .btn {font-size:clamp(12px,3.6vw,15px); padding:8px 4px; gap:7px}
+  .faixaV6 h2 small {font-size:14px}
+}

@@ -1,4 +1,4 @@
-import { Fundador } from "@/components/fundador";
+import { contato } from "@/conteudo/contato";
 import { meta } from "@/components/meta";
 import { Exemplo } from "@/components/cenario";
 import { Instrutor } from "@/components/instrutor";
@@ -20,10 +20,14 @@ export default function Page() {
           <div className="capaV6">
             <div className="textoV6">
               <span className="chamadaV6">Abastecimento sem falta. · Manaus</span>
-              <h1>Sua&nbsp;equipe&nbsp;usa<br />IA com regra<span>.</span></h1>
-              <p>Formação para equipes de compras, PCP, estoque e importação devolverem horas à operação, sem projeto de TI e com resultado medido no dia 30.</p>
+              <h1>Sua equipe ganha tempo<span>.</span><br />Você mantém o controle<span>.</span></h1>
+              <p>Em quatro semanas, sua equipe de compras, PCP, estoque e importação aprende a usar IA em tarefas reais, com regras claras e resultado medido no dia 30.</p>
               <div className="acoesV6">
-                <a className="btn" href="/aula">Ver a aula gratuita <Seta /></a>
+                <a className="btn" href="/aula">
+                  <span className="longo">Quero participar da aula gratuita</span>
+                  <span className="curto">Aula gratuita</span>
+                  <Seta />
+                </a>
                 <a className="btn secundariaV6" href="/formacao">Ver a Formação <Seta diagonal /></a>
               </div>
             </div>
@@ -32,7 +36,10 @@ export default function Page() {
           <Faixa />
           <div className="faixaV6">
             <DataDestaque compacta />
-            <h2>Sua equipe já usa IA. Com qual regra?</h2>
+            <h2>
+              Do e-mail do fornecedor à cobrança pronta, com IA.
+              <small>Veja como conferir prazos, identificar o risco de falta e preparar uma cobrança sem enviar dados da sua empresa.</small>
+            </h2>
             <a className="btn" href="/aula">Quero participar <Seta /></a>
           </div>
         </div>
@@ -65,9 +72,9 @@ export default function Page() {
           <div className="teseIntro">
             <div>
               <span className="rotulo">COMO A AFFLUENTE USA IA</span>
-              <h2 id="titulo-tese">Onde a IA ajuda no abastecimento. E onde atrapalha.</h2>
+              <h2 id="titulo-tese">A planilha calcula.<br />A IA ajuda a escrever.<br />Sua equipe decide.</h2>
             </div>
-            <p>A data em que um insumo acaba é conta. Conta precisa dar o mesmo resultado toda vez, e quem faz é o código. A IA entra onde o trabalho é texto: e-mail de fornecedor, status da importação, explicação de atraso, cobrança. Ela pode ajudar a montar a planilha que calcula, mas o número sai da fórmula, não da resposta do chat.</p>
+            <p>A data de entrega e a cobertura de estoque precisam ser conferidas. A planilha mostra quando o material pode faltar. A IA ajuda a interpretar as respostas e a preparar a cobrança. A decisão fica com quem conhece a operação.</p>
           </div>
           <div className="teseColunas">
             <div>
@@ -92,34 +99,80 @@ export default function Page() {
             </div>
           </div>
           <div className="teseFecho">
-            <p>Na Formação, sua equipe aprende a separar as duas coisas. Na Aplicação Affluente, o código faz a conta e a IA escreve o aviso.</p>
-            <a className="linkAula" href="/onde-usar">
-              Leia o guia: onde usar IA no abastecimento <Seta />
-            </a>
+            <p>Na aula, você acompanha cada etapa, da conferência do pedido à mensagem pronta para revisar.</p>
+            <a className="linkAula" href="/aula">Ver a aula gratuita <Seta /></a>
           </div>
         </div>
       </section>
-      <MapaAbastecimento />
-      <section className="escolha" id="na-sua-fabrica">
+      <section className="autor">
         <div className="wrap block">
-          <span className="rotulo">E na sua fábrica?</span>
-          <h2>
-            Quanto tempo sua equipe leva para descobrir quais pedidos precisam
-            de atenção?
-          </h2>
-          <div className="servicos">
+          <div className="perfil">
+            <img loading="lazy" src="/joao-paulo.jpg" alt="João Paulo Costa" width="480" height="480" />
             <div>
-              <span>Formação Affluente</span>
-              <h3>Sua equipe passa horas conferindo planilhas?</h3>
+              <span className="rotulo">Fundador da Affluente</span>
+              <h2>Mais de 20 anos entre a planilha e a decisão.</h2>
               <p>
-                Em 4 semanas, cada analista resolve uma tarefa real
-                com IA e a turma escreve a regra de uso. No dia 30, você recebe a
-                comparação em 1 página.
+                Comecei em 2002, no planejamento e controle da produção. Já fui o responsável
+                por atualizar a planilha. Hoje, lidero equipes que precisam decidir o que
+                fazer com as informações que chegam até ela.
               </p>
-              <a className="linkAula" href="/formacao">
-                Conhecer a Formação de 16 horas <Seta />
+              <p>
+                Na indústria de Manaus, trabalhei com abastecimento, produção,
+                importação, logística, sistemas de gestão e análise de dados.
+              </p>
+              <p>
+                Criei a Affluente para ensinar equipes a usar inteligência artificial
+                com o mesmo cuidado que uma decisão industrial exige.
+              </p>
+              <strong>João Paulo Costa</strong>
+              <a className="linkAula" href={contato.linkedin}>
+                Conheça minha trajetória no LinkedIn ↗
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+      <section className="principal" id="na-sua-fabrica">
+        <div className="wrap block">
+          <div>
+            <span className="rotulo">Formação Affluente · IA no Abastecimento</span>
+            <h2>Qual tarefa da sua equipe você gostaria de mudar primeiro?</h2>
+            <p>
+              Em quatro semanas, cada participante refaz uma tarefa real.
+              A turma escreve a regra de uso de IA e você recebe uma comparação
+              dos resultados no dia 30.
+            </p>
+            <a className="btn" href="/formacao">Conhecer a Formação <Seta /></a>
+          </div>
+          <dl>
+            <div>
+              <dt>16 horas</dt>
+              <dd>Dois encontros presenciais e quatro aulas on-line</dd>
+            </div>
+            <div>
+              <dt>1 a 12 pessoas</dt>
+              <dd>Turma exclusiva da sua empresa</dd>
+            </div>
+            <div>
+              <dt>Um projeto por pessoa</dt>
+              <dd>Uma rotina documentada para repetir no trabalho</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <div className="mapaHome alt">
+        <MapaAbastecimento />
+        <div className="wrap block">
+          <a className="linkAula" href="/onde-usar">
+            Leia o guia: onde usar IA no abastecimento <Seta />
+          </a>
+        </div>
+      </div>
+      <section className="escolha">
+        <div className="wrap block">
+          <span className="rotulo">Em estudo e desenvolvimento</span>
+          <h2>Outros caminhos para sua equipe</h2>
+          <div className="servicos">
             <div>
               <span className="rotulo">Formação on-line · em avaliação</span>
               <h3>Prefere que a equipe aprenda no próprio ritmo?</h3>
@@ -144,15 +197,9 @@ export default function Page() {
               </a>
             </div>
           </div>
-          <div className="barraServicos">
-            <span>Sua equipe faz</span>
-            <span className="direcaoServicos" aria-hidden="true" />
-            <span>A Affluente vigia por você</span>
-          </div>
         </div>
       </section>
-      <Fundador />
-      <section id="radar" className="radarHome pair">
+      <section id="radar" className="radarHome pair alt">
         <div className="wrap block">
           <div>
             <h2>O que pode afetar suas compras nos próximos 30 dias?</h2>
@@ -187,14 +234,14 @@ export default function Page() {
         <div className="wrap block">
           <div>
             <Instrutor />
-            <h2>Sua equipe já usa IA. Com qual regra?</h2>
+            <h2>O fornecedor mudou a data. O que você cobra agora?</h2>
             <p>
-              Em 30 minutos, ao vivo, veja uma equipe de compras usar IA com a
-              conta na planilha e a resposta conferida.
+              Veja como passar da resposta do fornecedor à cobrança revisada.
+              São 30 minutos, ao vivo e sem custo.
             </p>
           </div>
           <a className="btn" href="/aula">
-            Ver a próxima aula <Seta />
+            Quero participar da aula <Seta />
           </a>
         </div>
       </section>
