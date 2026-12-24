@@ -235,7 +235,7 @@ for (const tipo of ["aula", "proposta"])
       const { complemento } = require("../conteudo/campos.ts");
       assert.equal(
         campos[tipo].filter((c) => !c.opcional).length,
-        tipo === "aula" ? 5 : 6,
+        tipo === "aula" ? 4 : 6,
       );
       assert(complemento[tipo].every((c) => c.opcional));
       const rows = abas[tipo === "aula" ? "Aula" : "Proposta"].rows;
@@ -576,6 +576,7 @@ test("B | consentimento explícito, proteção da origem e isolamento entre form
         body:JSON.stringify({tipo:"aula",dados,idEnvio:crypto.randomUUID(),ambiente:"production"}),
       }));
       assert.equal(r.status,200);assert.equal(lido.aceitaWhatsapp,esperada);
+      assert.equal(lido.whatsapp, esperada === "sim" ? dados.whatsapp : "");
       assert.equal(lido.ambiente,"preview");assert.ok(!("emailEnviadoEm" in lido));
     }
   } finally {
@@ -679,4 +680,47 @@ test("Espera | simulação de aviso interno único sem mensagem ao visitante", (
   assert.equal(destino, "teste");
   assert.match(assunto, /Espera/);
   assert.ok(!corpo.includes(dados.email));
+});
+
+test("Aula | inscrição sem telefone e validação só com consentimento", async () => {
+  const realFetch = global.fetch;
+  const { PLANILHA_CHAVE, PLANILHA_URL } = process.env;
+  const { validar } = require("../conteudo/campos.ts");
+  const base = { nome: "TESTE INTERNO", email: "teste@example.invalid", empresa: "Teste", cargo: "Teste" };
+  const enviar = (dados) => POST(new Request("https://example.invalid/api/registro", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ tipo: "aula", idEnvio: crypto.randomUUID(), dados }),
+  }));
+  const s = simularAula();
+  let gravacoes = 0;
+  try {
+    process.env.PLANILHA_CHAVE = chave;
+    process.env.PLANILHA_URL = "https://example.invalid";
+    global.fetch = async (_, op) => {
+      gravacoes++;
+      const d = JSON.parse(op.body);
+      assert.equal(d.whatsapp, "");
+      assert.equal(d.aceitaWhatsapp, "não");
+      s.enviar(d);
+      return Response.json({ ok: true });
+    };
+    for (const whatsapp of [undefined, "", "123"]) {
+      const r = await enviar({ ...base, aceitaWhatsapp: "sim", whatsapp });
+      assert.equal(r.status, 422);
+      assert.ok((await r.json()).erros.whatsapp);
+    }
+    assert.equal(gravacoes, 0);
+    assert.equal((await enviar(base)).status, 200);
+    assert.equal(gravacoes, 1);
+    assert.equal(s.valor("whatsapp"), "");
+    assert.equal(s.valor("aceitaWhatsapp"), "não");
+    assert.equal(s.valor("abrirWhatsapp"), "");
+    assert.ok(validar("proposta", base).whatsapp);
+  } finally {
+    global.fetch = realFetch;
+    if (PLANILHA_CHAVE === undefined) delete process.env.PLANILHA_CHAVE;
+    else process.env.PLANILHA_CHAVE = PLANILHA_CHAVE;
+    if (PLANILHA_URL === undefined) delete process.env.PLANILHA_URL;
+    else process.env.PLANILHA_URL = PLANILHA_URL;
+  }
 });

@@ -49,10 +49,10 @@ const todos: Record<Tipo, Campo[]> = {
   ],
   aula: [
     { ...nome, largo: true },
-    email,
-    whatsapp,
+    { ...email, largo: true },
     empresa,
     cargo,
+    { ...whatsapp, largo: true, opcional: true },
     {
       nome: "pessoas",
       titulo: "Quantas pessoas trabalham na sua equipe de abastecimento?",
@@ -149,6 +149,13 @@ export function validar(tipo: Tipo, dados: Dados, adicional = false) {
     if (nome === "aceitaAviso" && valor !== "sim") {
       erros[nome] = "Marque a opção para receber o aviso.";
       continue;
+    }
+    if (tipo === "aula" && nome === "whatsapp") {
+      if (dados.aceitaWhatsapp !== "sim") continue;
+      if (!valor) {
+        erros[nome] = "Informe seu WhatsApp ou desmarque o recebimento por esse canal.";
+        continue;
+      }
     }
     if (!valor) {
       if (!opcional)

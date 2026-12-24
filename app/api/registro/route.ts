@@ -98,6 +98,8 @@ export async function POST(req: Request) {
         typeof dados[nome] === "string" ? dados[nome].trim() : "",
       ]),
     );
+    // Não encaminhar um telefone residual ou enviado sem autorização.
+    if (inscricao && dados.aceitaWhatsapp !== "sim") limpos.whatsapp = "";
     if (complementar && !Object.values(limpos).some(Boolean))
       return json({ ok: false }, 422);
     const campanha: Dados = {};

@@ -6,17 +6,17 @@ import { Formulario } from "@/components/formulario";
 
 export const metadata = meta(
   "/aula",
-  "Aula gratuita | IA com regra na equipe de abastecimento",
+  "Aula gratuita | Como cobrar fornecedores com IA",
   "Em 30 minutos, ao vivo, veja uma equipe de compras usar IA para ler as respostas dos fornecedores e preparar a cobrança, com a conta na planilha e conferida antes de enviar.",
 );
 export default function Page() {
   return (
     <>
       <Abertura
-        categoria="Aula grátis ao vivo"
-        pergunta="Sua equipe já usa IA. Com qual regra"
-        resumo="Em 30 minutos, ao vivo, João Paulo mostra uma equipe de compras usando IA para ler as respostas dos fornecedores e preparar a cobrança, com a conta feita na planilha e conferida antes de enviar."
-        botao="Quero participar da aula"
+        categoria="Aula gratuita ao vivo · Abastecimento industrial"
+        pergunta="Como cobrar fornecedores em menos tempo, sem confiar de olhos fechados na IA"
+        resumo="Em 30 minutos, João Paulo Costa mostra como transformar respostas de fornecedores em uma lista de prioridades e preparar uma cobrança com as informações conferidas."
+        botao="Quero participar da aula gratuita"
         destino="#inscricao"
         dataAntesDoBotao
       >
@@ -26,8 +26,14 @@ export default function Page() {
       <section className="dark aula">
         <div className="wrap hero inscricaoV6">
           <div>
-            <h2>O que você vai ver na aula</h2>
-            <p>João Paulo transforma respostas de fornecedores em uma lista de datas conferida na fonte, calcula na planilha quando o insumo acaba e prepara a cobrança, revisada antes de sair. Você não precisa enviar arquivos da empresa.</p>
+            <h2>O que você vai aprender em 30 minutos</h2>
+            <ol className="aprende">
+              <li>Como localizar mudanças de prazo nas respostas dos fornecedores.</li>
+              <li>Como calcular quanto material precisa chegar antes.</li>
+              <li>Como preparar uma cobrança com IA e revisar a mensagem antes de enviar.</li>
+              <li>Como definir o que sua equipe pode ou não fazer com IA.</li>
+            </ol>
+            <p>Demonstração com uma fábrica fictícia. Você não precisa enviar dados da sua empresa.</p>
             <Repeticao />
             <Instrutor />
           </div>
@@ -93,7 +99,7 @@ export default function Page() {
               <div>
                 <strong>Onde a IA ajuda e onde atrapalha</strong>
                 <span>
-                  A conta fica na planilha, o texto fica com a IA.
+                  Como separar cálculo, texto e decisão e definir uma regra para a equipe.
                 </span>
               </div>
             </li>

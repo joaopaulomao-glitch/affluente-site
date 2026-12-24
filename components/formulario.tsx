@@ -18,7 +18,10 @@ const info = {
     "Usamos seus dados para avisar sobre a Formação on-line, se ela sair.",
   ],
   aula: [
-    "Quero participar da aula gratuita",
+    <>
+      <span className="extenso">Quero garantir minha inscrição gratuita</span>
+      <span className="compacto">Garantir inscrição gratuita</span>
+    </>,
     "Usamos seus dados para enviar o acesso por e-mail e falar com você sobre a aula e a Formação.",
   ],
   proposta: [
@@ -43,6 +46,8 @@ export function Formulario({
   const ocupado = useRef(false),
     id = useRef("");
   const extra = !!anterior;
+  const inscricao = tipo === "aula" && !extra;
+  const [receberWhats, setReceberWhats] = useState(false);
   const iniciou = useRef(false);
   const estado = useAula(tipo === "aula" && !extra);
   const exibida = estado ? estado.proxima?.data || "A confirmar" : "";
@@ -241,10 +246,28 @@ export function Formulario({
                     exemplo,
                     auto,
                   }) => {
+                    const telefoneAula = inscricao && nome === "whatsapp";
+                    const aceite = telefoneAula && (
+                      <label className="wide aceite">
+                        <input
+                          type="checkbox"
+                          name="aceitaWhatsapp"
+                          value="sim"
+                          checked={receberWhats}
+                          onChange={(e) => {
+                            setReceberWhats(e.target.checked);
+                            setErros((atuais) => ({ ...atuais, whatsapp: "" }));
+                          }}
+                        />
+                        Quero receber o link e o lembrete pelo WhatsApp.
+                      </label>
+                    );
+                    if (telefoneAula && !receberWhats)
+                      return <Fragment key={nome}>{aceite}</Fragment>;
                     const props = {
                       id: campoId(nome),
                       name: nome,
-                      required: !opcional,
+                      required: telefoneAula || !opcional,
                       "aria-invalid": Boolean(erros[nome]),
                       "aria-describedby": erros[nome]
                         ? campoId(nome) + "-erro"
@@ -264,10 +287,11 @@ export function Formulario({
                       );
                     return (
                       <Fragment key={nome}>
+                        {aceite}
                         <div className={largo ? "wide" : ""}>
                           <label htmlFor={campoId(nome)}>
                             {titulo}
-                            {opcional && <small> (opcional)</small>}
+                            {opcional && !telefoneAula && <small> (opcional)</small>}
                           </label>
                           {opcoes ? (
                             <select {...props} defaultValue="">
@@ -304,12 +328,6 @@ export function Formulario({
                             </span>
                           )}
                         </div>
-                        {tipo === "aula" && !extra && nome === "whatsapp" && (
-                          <label className="wide aceite">
-                            <input type="checkbox" name="aceitaWhatsapp" value="sim" />
-                            Quero receber o link e o lembrete também por WhatsApp.
-                          </label>
-                        )}
                       </Fragment>
                     );
                   },
@@ -331,6 +349,11 @@ export function Formulario({
                 ? "Enviar informações opcionais"
                 : info[tipo][0]}
           </button>
+          {inscricao && estado?.proxima && (
+            <p className="acesso">
+              Você recebe por e-mail o link e o convite para adicionar a aula à agenda.
+            </p>
+          )}
           {status === "vazio" && (
             <p role="alert" className="error">
               Preencha pelo menos um campo ou feche esta etapa opcional.

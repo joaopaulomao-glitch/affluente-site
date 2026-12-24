@@ -274,3 +274,20 @@
   .escalas {margin-top:-25px}
   .cobertura {font-size:11px}
 }
+
+/* Aula gratuita */
+.internaV6[data-calendario] h1 {font-size:clamp(35px,3.85vw,56px); text-wrap:balance}
+.aprende {list-style:none; padding:0; counter-reset:item; margin:26px 0 15px}
+.aprende li {border-top:1px solid #ffffff2d; display:flex; gap:20px; align-items:baseline; padding:14px 0; line-height:1.42; color:white; font-size:17px}
+.aprende li::before {counter-increment:item; content:counter(item,decimal-leading-zero); color:var(--gold); font:550 14px var(--mono)}
+.inscricaoV6 .semanal {font-size:15px}
+.form.aula .acesso {font-size:15px; line-height:1.4; color:var(--ink); margin:14px 0 0}
+.form.aula .compacto {display:none}
+@media (max-width:800px) {
+  .internaV6[data-calendario] h1 {font-size:clamp(28px,7.8vw,41px)}
+  .aprende li {font-size:16px; gap:14px}
+}
+@media (max-width:540px) {
+  .form.aula .extenso {display:none}
+  .form.aula .compacto {display:inline}
+}

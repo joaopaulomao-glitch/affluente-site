@@ -46,15 +46,16 @@ export default function Page() {
             <section>
               <h2>O que coletamos e para quê?</h2>
               <p>
-                <strong>Aula gratuita.</strong> Pedimos nome, e-mail, WhatsApp,
+                <strong>Aula gratuita.</strong> Pedimos nome, e-mail,
                 empresa e cargo para enviar o acesso e falar sobre a aula e a
                 Formação. Depois da inscrição, você pode informar o tamanho da
                 equipe e as ferramentas de inteligência artificial permitidas.
               </p>
               <p>
-                Se você se inscrever na aula, enviamos o link e um lembrete por
-                e-mail e, se você aceitar, por WhatsApp. Para parar de receber,
-                responda a qualquer mensagem.
+                Enviamos o acesso à aula por e-mail. O número de WhatsApp é
+                opcional. Só pedimos esse número se você escolher receber o link
+                e o lembrete também por WhatsApp. Para parar de receber, responda
+                a qualquer mensagem.
               </p>
               <p>
                 <strong>Proposta.</strong> Pedimos nome, cargo, empresa, e-mail,
