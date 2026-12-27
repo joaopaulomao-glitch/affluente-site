@@ -64,7 +64,7 @@ export default function Page() {
                 <th scope="row">Certificado</th>
                 <td>
                   Formação Affluente: IA no Abastecimento, 16 h. Exige ao menos
-                  75% de presença e aprovação no projeto final.
+                  75% de presença e aprovação no projeto final. Quem não cumprir recebe uma declaração de participação com as horas cumpridas.
                 </td>
               </tr>
               <tr>

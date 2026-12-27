@@ -336,7 +336,7 @@ export default function Page() {
                 <strong>A Affluente entrega</strong> 16 horas em quatro semanas,
                 um projeto por participante, material, planilhas e o relatório
                 do dia 30. O certificado exige ao menos 75% de presença e
-                aprovação no projeto final.
+                aprovação no projeto final. Quem não cumprir recebe uma declaração de participação com as horas cumpridas.
               </p>
               <p>
                 <strong>A empresa fornece</strong> uma licença do Claude por
