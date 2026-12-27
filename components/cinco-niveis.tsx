@@ -31,13 +31,13 @@ export const cincoNiveis = {
       "Na Formação",
     ],
     [
-      "5. Vigia diária do abastecimento",
-      "Conta auditável todo dia, com histórico, fila e cobrança",
-      "Data da falta, R$ em risco e fila do dia",
+      "5. Cotação e pedidos em um só lugar",
+      "Respostas reunidas, com histórico e acompanhamento da equipe toda",
+      "Quadro de cotação e cobrança dos pedidos atrasados",
       "Na Aplicação Affluente",
     ],
   ],
-  fecho: "Os níveis 1 a 4 sua equipe aprende na Formação, sem depender da TI. O nível 5 é a Aplicação Affluente.",
+  fecho: "Os níveis 1 a 4 sua equipe aprende na Formação, sem depender da TI. O nível 5 é a Aplicação Affluente, em desenvolvimento.",
 } as const;
 
 export function CincoNiveis({ children }: { children?: ReactNode }) {

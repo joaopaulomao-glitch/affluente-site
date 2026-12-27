@@ -186,11 +186,9 @@ export default function Page() {
             </div>
             <div>
               <span>Aplicação · Em desenvolvimento</span>
-              <h3>O atraso só aparece quando o estoque acaba?</h3>
+              <h3>Suas cotações chegam pelo WhatsApp e viram planilha à mão?</h3>
               <p>
-                Um sistema que avisa qual insumo vai faltar antes que a linha
-                pare. Enquanto isso, acompanhamos poucas fábricas em piloto
-                feito à mão.
+                Um sistema que vai juntar as respostas dos fornecedores em um quadro e acompanhar o pedido até a chegada. Está em desenvolvimento e começa por um piloto feito à mão.
               </p>
               <a className="linkAula" href="/aplicacao">
                 Saber mais <Seta />
