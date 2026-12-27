@@ -19,9 +19,7 @@ export default function Page() {
           <p>Formação Affluente: IA no Abastecimento</p>
           <h1>Um projeto por participante. Medição no dia 30.</h1>
           <p>
-            A equipe usa inteligência artificial (IA) para conferir pedidos e
-            cobrar fornecedores. A diretoria compara tempo e qualidade antes e
-            depois da Formação.
+            A equipe usa inteligência artificial (IA) para comparar cotações, acompanhar pedidos e cobrar fornecedores. A diretoria compara tempo e qualidade antes e depois da Formação.
           </p>
         </div>
       </section>

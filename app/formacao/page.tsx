@@ -49,7 +49,7 @@ export default function Page() {
             {[
               [
                 "Compras",
-                "Compare as condições de cada cotação e identifique o que falta confirmar com o fornecedor.",
+                "Reúna as respostas da cotação em um quadro, confira cada condição e escreva o e-mail para quem decide.",
               ],
               [
                 "Planejamento",
@@ -214,8 +214,7 @@ export default function Page() {
             <div>
               <dt>Planilhas e materiais de trabalho</dt>
               <dd>
-                Classificação de itens, cobertura de estoque, comparação de
-                fornecedores, quadro de embarques e painel de riscos.
+                Quadro de cotação, lista de pedidos em aberto, classificação de itens, cobertura de estoque, comparação de fornecedores, quadro de embarques e painel de riscos.
               </dd>
             </div>
             <div>
@@ -251,8 +250,7 @@ export default function Page() {
                 <div>
                   <strong>Presencial, 6 h</strong>
                   <span>
-                    Conferir documentos, comparar cotações e cobrar pedidos a
-                    partir de planilhas.
+                    Montar um quadro de cotação com três respostas de fornecedor, acompanhar os pedidos em aberto, cobrar atrasos e organizar os dados exportados do ERP.
                   </span>
                 </div>
               </li>

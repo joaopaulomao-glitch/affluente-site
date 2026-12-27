@@ -9,7 +9,7 @@ export const cincoNiveis = {
     [
       "1. Pedir e conferir",
       "Pedir com contexto e conferir o que volta",
-      "Resumir os e-mails da semana de um fornecedor",
+      "Montar o quadro de uma cotação com três respostas de fornecedor",
       "Na Formação",
     ],
     [
