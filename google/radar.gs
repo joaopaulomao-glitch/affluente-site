@@ -113,6 +113,7 @@ function sairRadar_(data, props, lock) {
     linhas[i][7] !== 'Teste' && linhas[i][7] !== 'Saiu' && linhas[i] !== alvo);
   indices.push(linhas.indexOf(alvo));
   indices.forEach(i => {
+    aba.getRange(i+2,6).setNote('');
     aba.getRange(i+2,3,1,8).setNumberFormat('@').setValues([
       ['','','',textoSeguro(linhas[i][5]),'','Saiu',linhas[i][8],agora]
     ]);
@@ -218,33 +219,44 @@ function filaRadar_(abas,id) {
   linhasRadar_(abas.envios,COL_ENVIOS).forEach((v,i) => {
     if (v[0] !== id) return;
     const email = porCodigo.get(v[1]);
-    if (email) historico.set(email,{n:i+2,estado:v[2]});
+    if (email) historico.set(email,{n:i+2,estado:v[2],codigo:v[1]});
   });
   const fila = new Map();
+  const posicoes = new Map(registros.map((r,i)=>[r,i+2]));
   recentesRadar_(registros).forEach((r,email) => {
     if (r[7] !== 'Ativo' || !COD_RADAR.test(r[8]) ||
         !/^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)) return;
     const anterior = historico.get(email);
     if (anterior && (anterior.estado !== 'FALHA' ||
         abas.envios.getRange(anterior.n,3).getNote() !== 'Tentativa 1')) return;
-    fila.set(email,{r,n:anterior ? anterior.n : 0});
+    fila.set(email,{codigo:r[8],linha:posicoes.get(r),anterior});
   });
   return fila;
 }
-function reservarRadar_(abas,props,id,email,turno) {
+// O turno exclui outros lotes. A trava só cobre a releitura e a reserva de uma linha.
+// Se a aba cresceu ou foi reordenada, aguarde a próxima leitura completa.
+function reservarRadar_(abas,props,id,email,candidato,total,turno) {
   return comTravaRadar_(() => {
     const atual = edicoesRadar_(abas.ed).find(x=>x.e[0]===id);
     if (!atual || !prontaRadar_(atual.e,props) || !horarioRadar_(props) ||
         props.getProperty('turnoRadar') !== turno) return null;
-    const fila = filaRadar_(abas,id);
-    if (!fila.size) {
-      abas.ed.getRange(atual.n,6).setValue('Enviada');
-      abas.ed.getRange(atual.n,8).setNumberFormat('@').setValue(new Date().toISOString());
+    if (!candidato) {
+      if (!filaRadar_(abas,id).size) {
+        abas.ed.getRange(atual.n,8).setNumberFormat('@').setValue(new Date().toISOString());
+        abas.ed.getRange(atual.n,6).setValue('Enviada');
+      }
       return null;
     }
-    const item = fila.get(email);
-    if (!item) return {pular:true};
-    const {r,n} = item;
+    if (abas.radar.getLastRow() !== total) return null;
+    const r = abas.radar.getRange(candidato.linha,1,1,COL_RADAR.length).getValues()[0];
+    if (emailRadar_(r[5]) !== email || r[8] !== candidato.codigo || r[7] !== 'Ativo' ||
+        testeInterno_(r)) return {pular:true};
+    const n = candidato.anterior && candidato.anterior.n;
+    if (n) {
+      const v = abas.envios.getRange(n,1,1,4).getValues()[0];
+      if (v[0] !== id || v[1] !== candidato.anterior.codigo || v[2] !== 'FALHA' ||
+          abas.envios.getRange(n,3).getNote() !== 'Tentativa 1') return {pular:true};
+    }
     const linha = n || abas.envios.getLastRow()+1;
     if (linha > abas.envios.getMaxRows()) abas.envios.insertRowAfter(linha-1);
     const instante = new Date().toISOString();
@@ -287,11 +299,12 @@ function enviarRadar() {
     for (const {e} of edicoesRadar_(abas.ed)) {
       if (!prontaRadar_(e,props)) continue;
       const id = e[0];
-      const candidatos = [...filaRadar_(abas,id).keys()];
-      for (const email of candidatos) {
+      const total = abas.radar.getLastRow();
+      const candidatos = filaRadar_(abas,id);
+      for (const [email,candidato] of candidatos) {
         if (tentativas >= limite || Date.now()-inicio > 240000 || !horarioRadar_(props) ||
             MailApp.getRemainingDailyQuota() <= 200) return;
-        const item = reservarRadar_(abas,props,id,email,turno);
+        const item = reservarRadar_(abas,props,id,email,candidato,total,turno);
         if (!item) break;
         if (item.pular) continue;
         tentativas++;
@@ -300,13 +313,13 @@ function enviarRadar() {
         try { MailApp.sendEmail(msg); }
         catch (erro) {
           // Uma resposta incerta nunca pode liberar uma repetição automática.
-          estado = /timeout|timed out|interromp|tempo limite|unknown|internal error/i.test(String(erro))
-            ? 'CONFERIR' : 'FALHA';
+          estado = /invalid (email|recipient|address|argument)|quota|cota|limit exceeded|too many times|endereço inválido/i.test(String(erro))
+            ? 'FALHA' : 'CONFERIR';
         }
         finalizarRadar_(abas.envios,item,estado);
       }
       // Cadastros novos e a primeira falha ficam para a próxima execução.
-      reservarRadar_(abas,props,id,null,turno);
+      reservarRadar_(abas,props,id,null,null,total,turno);
     }
   } finally {
     comTravaRadar_(() => {

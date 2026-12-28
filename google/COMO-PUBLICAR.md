@@ -1,4 +1,4 @@
-# Affluente | Como configurar os e-mails da aula de terça
+# Affluente | Como configurar os e-mails da aula de terça e do Radar
 
 **Prompt B · 20/12/2026 · Prévia em site-completo**
 
@@ -96,6 +96,36 @@ Após aprovação e implantação do site completo, confira o acesso a [calendá
 - **Pedido para parar**. Localize as linhas do mesmo endereço na aba Aula. Digite `PARAR` em P, altere M para `não` e limpe Q nessas linhas. O lembrete e as novas tentativas consultam a marca. As respostas ao e-mail e ao WhatsApp precisam de leitura humana.
 - **Pausa geral**. O cadastro permanece aberto e a confirmação não anexa convite sem data. Quando a programação voltar, confira manualmente quem ficou com “A confirmar”.
 - **Interromper os envios**. Retire `SIM` de `AULA_ATIVA`. Se precisar restaurar a automação anterior, selecione a versão anotada na mesma implantação e desative os dois novos gatilhos. Preserve a planilha e todas as colunas.
+
+## 8. Radar Affluente, só depois do lançamento e da automação da aula
+
+**Deixe `RADAR_ATIVO` ausente ou em `NAO` até autorização escrita de João.** Aprovar uma edição é uma decisão separada. A configuração abaixo não muda os envios da aula. Para lançar a aula primeiro, preserve o código do Google já conciliado para a aula. Não antecipe a migração do Radar.
+
+### Preparar uma vez, com o responsável técnico
+
+1. Confira a conta, a planilha original, o fuso de Manaus e o número da versão atual conforme a seção 1. Preserve a configuração vigente da aula e das confirmações. Não crie outra planilha, outro projeto ou outra implantação.
+2. Na prévia, cadastre **TESTE INTERNO** no Radar. Confira se entrou na aba Radar. Se houver filtro só de A até G, anote os critérios e remova o filtro sem apagar as linhas.
+3. No mesmo projeto, incorpore as mudanças de Radar de `google/planilha.gs` ao código do editor e inclua `google/radar.gs` como arquivo de código Radar. Não duplique funções. Preserve a configuração, a ordem e as cores das abas, o tratamento da lista de espera e as funções da aula que já foram validadas no Google. Revise as diferenças antes de salvar. Não atualize a implantação ainda.
+4. Execute **prepararRadar**. Se o Google pedir acesso, confira a conta e as permissões. Verifique os sete títulos antigos e os novos H, I e J, respectivamente `situacao`, `codigoSaida` e `saiuEm`. Confira as abas **Edições** e **Envios Radar**. A propriedade interna `RADAR_PREPARADO` registra a preparação, sem autorizar envios.
+5. Execute **prepararRadar** outra vez. Os códigos devem permanecer iguais. No registro de execução, verifique os números das linhas pendentes. A planilha antiga não separava toda a prévia dos cadastros reais. Marque em H apenas as inscrições comprovadas como **Ativo**. Use **Teste** para a prévia e **Saiu** para saídas anteriores. Deixe dúvidas em branco e fora dos envios. Confira as linhas na planilha privada, sem copiar contatos. Refaça o filtro de A até J.
+6. Repita o cadastro de teste antes da troca. Só com as dez colunas conferidas, atualize a **mesma implantação** conforme a seção 3. Execute **prepararRadar** novamente para revisar quem entrou no intervalo. Faça outro cadastro de teste. Deve entrar como **Teste**, com código próprio e sem data de saída. Confira também Aula, Espera e Proposta.
+7. Na prévia, valide a tela de saída com um código fictício. Em produção, só com a autorização de publicação, confira o link com uma inscrição controlada da própria conta. Abrir não altera a lista. O botão **Confirmar saída** marca as inscrições reais daquele endereço como **Saiu** e registra a data. Repetir mostra a mesma mensagem. Reinscrever cria um código novo. A prévia não cancela inscrições de produção.
+8. Se houver erro de cadastro, mantenha o Radar desligado e volte à versão anotada na mesma implantação. Preserve as colunas e o histórico. Confira os registros pendentes antes de retomar. Após divulgar links de saída, mantenha o atendimento por resposta disponível durante qualquer recuperação.
+
+### Preparar e aprovar cada edição
+
+1. Em **Edições**, preencha uma linha. Use um mês único como `2027-01` em A, assunto em B, texto em C, link público do PDF em D, data com hora de Manaus em E e **Rascunho** em F. Deixe G e H para o sistema. Use uma data real da planilha. O PDF deve abrir sem login em `https://affluente.com.br/` ou `https://drive.google.com/`. Não inclua contatos no texto.
+2. Deixe um único rascunho. Execute **testarRadar** no editor. A mensagem com **[TESTE]** vai só à conta corporativa. Confira nessa mesma caixa pelo Gmail e pelo Outlook, sem encaminhar. Abra o PDF. O link de saída do teste não cancela inscrições. Veja se G registrou o teste. Nada é aprovado automaticamente.
+3. Se mudar assunto, texto, link ou horário antes do envio, volte para **Rascunho** e teste de novo. Só depois de conferir, mude F para **Aprovado**. Para interromper, escreva **Parar**. Uma mensagem já entregue ao Google não pode ser recolhida. Para retomar, restaure o conteúdo testado e use **Aprovado**. Se já começou, não altere a edição nem apague linhas.
+4. Somente depois da conferência e autorização escrita, configure no relógio do editor um acionador por hora para **enviarRadar** e outro para **resumirRadar**. Cada acionador executa a função automaticamente. Confira se não há duplicatas. Só com a liberação expressa, ajuste `RADAR_ATIVO` para `SIM`. Para suspender, use `NAO`. O descadastro continua disponível.
+5. O envio começa na primeira execução elegível a partir do horário escolhido, das 8h até antes das 18h de Manaus. São até 100 tentativas por execução, com reserva de 200 destinatários para os outros e-mails. O sistema pode continuar na hora ou no dia seguinte. **Enviando** indica andamento. **Enviada** indica fim do processamento. Confira as falhas separadamente.
+
+### Conferir o resultado
+
+- **Envios Radar** registra a edição, o código, o estado e o horário. Nenhum e-mail é copiado. Em **CONFERIR**, procure a mensagem em Enviados antes de qualquer ação. O sistema não repete entregas incertas. Em **FALHA**, há no máximo uma segunda tentativa automática na execução seguinte. O número da tentativa fica na nota da célula. Não ordene nem edite a aba durante os lotes.
+- Na primeira execução disponível a partir do dia seguinte ao término, confira o resumo de enviados, falhas, linhas a conferir, saídas e cliques aproximados. Verificações de segurança também podem abrir links. Não há medição de abertura. Se o resumo faltar, confira as execuções, a cota e a marca de conferência antes de repetir qualquer ação.
+- Se o Google devolver uma mensagem por endereço inexistente, marque **Inválido** em H no cadastro mais recente. Para saídas pedidas por resposta, use o link correspondente e confirme ou registre **Saiu** e a data em todas as linhas reais do endereço. Respeite pedidos de exclusão. Nunca importe contatos de outras listas.
+- Reavalie a ferramenta perto de mil assinantes ou se precisar separar públicos. Se a validação estiver incompleta em 05/01/2027, mantenha a automação desligada e a primeira edição fora da fila automática.
 
 ## Referências
 

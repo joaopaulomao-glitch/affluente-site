@@ -193,7 +193,7 @@ test("Radar | no máximo 100, falha repetida só uma vez e incerteza preservada"
   s.aoEnviar=m=>{
     chamadas++;
     if(m.to==="0@example.invalid")throw Error("timeout");
-    if(m.to==="1@example.invalid")throw Error("falha confirmada");
+    if(m.to==="1@example.invalid")throw Error("Invalid recipient");
   };
   s.enviar();assert.equal(chamadas,100);assert.equal(s.ed[5],"Enviando");
   s.enviar();s.enviar();
@@ -247,4 +247,25 @@ test("Radar | servidor filtra destinos, preserva PDF e não expõe o código",as
   const codigo=crypto.randomUUID();
   assert.deepEqual(await (await sair(codigo)).json(),{ok:true});
   assert.equal(payload.codigo,codigo);assert.equal(payload.ambiente,process.env.VERCEL_ENV||"development");
+});
+test("Radar | nova inscrição no lote não recebe a edição duas vezes",()=>{
+  const s=edicao();s.inscrever();s.inscrever("b@example.invalid");
+  s.aoEnviar=()=>{s.aoEnviar=null;s.inscrever();s.inscrever("novo@example.invalid")};
+  s.enviar();s.enviar();s.enviar();
+  assert.deepEqual(s.mensagens.map(m=>m.to).sort(),["b@example.invalid","nome@example.invalid","novo@example.invalid"]);
+  assert.equal(s.ed[5],"Enviada");
+});
+test("Radar | saída imediata e troca de conteúdo entre duas mensagens",()=>{
+  const s=edicao();s.inscrever();const b=s.inscrever("b@example.invalid");
+  s.inscrever("c@example.invalid");
+  s.aoEnviar=()=>{s.sair(b[8]);s.ed[1]="Outro assunto";s.aoEnviar=null};
+  s.enviar();s.enviar();assert.equal(s.mensagens.length,1);
+  s.ed[1]="Assunto";s.enviar();
+  assert.deepEqual(s.mensagens.map(m=>m.to),["nome@example.invalid","c@example.invalid"]);
+});
+test("Radar | não envia antes da data efetivamente testada nem com a chave desligada",()=>{
+  const s=edicao();s.inscrever();
+  s.agora-=60000;s.enviar();s.agora+=60000;
+  delete s.p.RADAR_ATIVO;s.enviar();
+  assert.equal(s.mensagens.length,0);assert.equal(s.envios.length,1);
 });
