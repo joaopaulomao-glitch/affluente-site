@@ -248,7 +248,10 @@ function reservarRadar_(abas,props,id,email,turno) {
     const linha = n || abas.envios.getLastRow()+1;
     if (linha > abas.envios.getMaxRows()) abas.envios.insertRowAfter(linha-1);
     const instante = new Date().toISOString();
-    if (!props.getProperty('inicioRadar:'+id)) props.setProperty('inicioRadar:'+id,instante);
+    if (!props.getProperty('inicioRadar:'+id)) {
+      props.setProperty('pdfRadar:'+id,atual.e[3]);
+      props.setProperty('inicioRadar:'+id,instante);
+    }
     if (atual.e[5] === 'Aprovado') abas.ed.getRange(atual.n,6).setValue('Enviando');
     abas.envios.getRange(linha,1,1,4).setNumberFormat('@').setValues([[id,r[8],'CONFERIR',instante]]);
     abas.envios.getRange(linha,3).setNote(n ? 'Tentativa 2' : 'Tentativa 1');
@@ -309,5 +312,57 @@ function enviarRadar() {
     comTravaRadar_(() => {
       if (props.getProperty('turnoRadar') === turno) props.deleteProperty('turnoRadar');
     });
+  }
+}
+
+// Parte 3. O destino é o link aprovado na aba Edições quando o envio começou.
+// A leitura continua disponível com a lista pausada ou a contagem indisponível.
+function lerRadar_(data,props,lock) {
+  const id = data.edicao;
+  if (typeof id !== 'string' || !MES_RADAR.test(id)) return resposta(false);
+  const link = props.getProperty('pdfRadar:'+id);
+  if (!destinoRadar_(link) || !props.getProperty('inicioRadar:'+id)) return resposta(false);
+  try {
+    if (data.ambiente === 'production' && lock.tryLock(1000)) {
+      const k = 'cliquesRadar:'+id;
+      props.setProperty(k, String(Number(props.getProperty(k) || 0)+1));
+    }
+  } catch (_) { /* A contagem é aproximada. */ }
+  return ContentService.createTextOutput(JSON.stringify({ok:true,link})).setMimeType(ContentService.MimeType.JSON);
+}
+function resumirRadar() {
+  const props = PropertiesService.getScriptProperties();
+  if (!horarioRadar_(props)) return;
+  const dono = verificarConta_(props);
+  const abas = abrirRadar_(props);
+  const dia = d=>Utilities.formatDate(d,FUSO_AULA,'yyyy-MM-dd');
+  for (const {e} of edicoesRadar_(abas.ed)) {
+    const id = e[0], chave = 'resumoRadar:'+id;
+    const fim = new Date(e[7]);
+    if (e[5] !== 'Enviada' || !e[7] || !Number.isFinite(+fim) || dia(fim) >= dia(new Date()) ||
+        props.getProperty(chave) || !horarioRadar_(props) || MailApp.getRemainingDailyQuota() <= 200) continue;
+    const envio = linhasRadar_(abas.envios,COL_ENVIOS);
+    const contar = estado=>envio.filter(v=>v[0]===id && v[2]===estado).length;
+    const inicio = Date.parse(props.getProperty('inicioRadar:'+id) || e[7]);
+    const saidas = new Set(linhasRadar_(abas.radar,COL_RADAR)
+      .filter(r=>r[7]==='Saiu' && Date.parse(r[9]) >= inicio).map(r=>emailRadar_(r[5])));
+    const pendentes = [];
+    envio.forEach((v,i)=>{ if (v[0]===id && v[2]==='CONFERIR') pendentes.push(i+2); });
+    const texto = [
+      'Enviados: '+contar('ENVIADO'), 'Falhas: '+contar('FALHA'),
+      'A conferir: '+pendentes.length, 'Saídas desde o início do envio: '+saidas.size,
+      'Cliques aproximados: '+(props.getProperty('cliquesRadar:'+id)||0),
+      'Os cliques incluem verificações automáticas. Não medimos aberturas.',
+      pendentes.length ? 'Confira as linhas de Envios Radar antes de agir: '+pendentes.join(', ') : '',
+      'Confira as devoluções na caixa de entrada e marque os endereços inválidos na planilha.'
+    ].join('\n');
+    const reservado = comTravaRadar_(()=>{
+      if (props.getProperty(chave) || !horarioRadar_(props)) return false;
+      props.setProperty(chave,'CONFERIR');
+      return true;
+    });
+    if (!reservado) continue;
+    MailApp.sendEmail({to:dono,subject:'Radar Affluente | Resumo de '+id,body:texto});
+    props.setProperty(chave,'ENVIADO');
   }
 }

@@ -91,7 +91,8 @@ export default function Page() {
                 código temporário nessa aba para associar respostas opcionais ao
                 registro inicial. Podemos contar visitas, inícios de formulário,
                 envios e cliques na agenda por página e dia. Esses totais não
-                incluem respostas ou identificação do visitante.
+                incluem respostas ou identificação do visitante. Também contamos os
+                cliques no link de cada edição do Radar, sem identificar quem clicou.
               </p>
             </section>
             <section>

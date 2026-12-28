@@ -200,3 +200,51 @@ test("Radar | no máximo 100, falha repetida só uma vez e incerteza preservada"
   assert.equal(chamadas,102);assert.equal(s.envios[1][2],"CONFERIR");assert.equal(s.envios[2][2],"FALHA");
   assert.equal(s.ed[5],"Enviada");
 });
+test("Radar | cliques agregados, falha da contagem e resumo único no dia seguinte",()=>{
+  const s=edicao(),a=s.inscrever();s.inscrever("outra@example.invalid");
+  const ler=(ambiente="production")=>s.post({tipo:"radarLer",edicao:"2027-01",ambiente});
+  assert.equal(ler().ok,false);
+  s.aoEnviar=m=>{if(m.to==="outra@example.invalid") throw Error("timeout")};
+  s.enviar();s.sair(a[8]);
+  s.travado=true;assert.equal(ler().link,s.ed[3]);s.travado=false;
+  assert.equal(ler("preview").link,s.ed[3]);ler();ler();
+  assert.equal(s.p["cliquesRadar:2027-01"],"2");
+  assert.equal(s.post({tipo:"radarLer",edicao:"2027-13"}).ok,false);
+  s.g.resumirRadar();assert.equal(s.mensagens.length,1);
+  s.agora+=86400000;s.g.resumirRadar();s.g.resumirRadar();
+  assert.equal(s.mensagens.length,2);
+  const m=s.mensagens.at(-1);assert.equal(m.to,s.p.EMAIL_AVISO);
+  for(const trecho of ["Enviados: 1","Falhas: 0","A conferir: 1","envio: 1","aproximados: 2"])
+    assert.ok(m.body.includes(trecho));
+  assert.ok(!m.body.includes("@"));
+});
+test("Radar | servidor filtra destinos, preserva PDF e não expõe o código",async t=>{
+  const {GET}=require("../app/radar/ler/route.ts");
+  const {POST}=require("../app/api/radar/route.ts");
+  const antes={...process.env};
+  t.after(()=>{for(const k of ["PLANILHA_URL","PLANILHA_CHAVE"]) {
+    if(antes[k]===undefined)delete process.env[k];else process.env[k]=antes[k];
+  }});
+  process.env.PLANILHA_URL="https://example.invalid";
+  process.env.PLANILHA_CHAVE=crypto.randomUUID();
+  let link="https://affluente.com.br/arquivo.pdf",payload;
+  const rede=t.mock.method(global,"fetch",async (u,o)=>{
+    payload=JSON.parse(o.body);
+    if(!link)throw Error("rede");
+    return Response.json({ok:true,link});
+  });
+  const ler=id=>GET(new Request("https://example.invalid/radar/ler?e="+id+"&nome=ignorar"));
+  const sair=codigo=>POST(new Request("https://example.invalid/api/radar",{method:"POST",
+    headers:{"Content-Type":"application/json"},body:JSON.stringify({codigo,ambiente:"production"})}));
+  assert.equal((await ler("foo")).status,404);
+  assert.equal((await sair("teste")).status,200);assert.equal(rede.mock.calls.length,0);
+  assert.equal((await ler("2027-01")).headers.get("location"),link);
+  assert.deepEqual(Object.keys(payload).sort(),["ambiente","chave","edicao","tipo"]);
+  link="";assert.match((await ler("2027-01")).headers.get("location"),/arquivo.pdf$/);
+  assert.equal((await sair(crypto.randomUUID())).status,503);
+  for(link of ["https://affluente.com.br.falso.invalid/x","https://outra@drive.google.com/x","javascript:alert(1)"])
+    assert.equal((await ler("2027-02")).headers.get("location"),"https://affluente.com.br/radar");
+  const codigo=crypto.randomUUID();
+  assert.deepEqual(await (await sair(codigo)).json(),{ok:true});
+  assert.equal(payload.codigo,codigo);assert.equal(payload.ambiente,process.env.VERCEL_ENV||"development");
+});

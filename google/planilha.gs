@@ -22,6 +22,7 @@ function doPost(e) {
     const chave=props.getProperty('PLANILHA_CHAVE');
     const aviso=props.getProperty('EMAIL_AVISO');
     if(!chave||data.chave!==chave||!aviso||!props.getProperty('PLANILHA_ID'))return resposta(false);
+    if(data.tipo==='radarLer') return lerRadar_(data, props, lock);
     if(data.tipo==='radarSair') return sairRadar_(data, props, lock);
     if(data.tipo==='espera'){
       if(data.complementar || data.aceitaAviso!=='sim' ||

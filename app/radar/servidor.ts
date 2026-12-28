@@ -1,5 +1,6 @@
 // Apenas para as rotas do servidor. Nunca repasse parâmetros livres ao Google.
-export async function consultarRadar(dados: { tipo: "radarSair"; codigo: string }) {
+export async function consultarRadar(dados: { tipo: "radarSair"; codigo: string } |
+  { tipo: "radarLer"; edicao: string }) {
   const url = process.env.PLANILHA_URL;
   const chave = process.env.PLANILHA_CHAVE;
   if (!url || !chave) throw new Error("Integração indisponível");
