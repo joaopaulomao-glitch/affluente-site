@@ -120,3 +120,194 @@ function sairRadar_(data, props, lock) {
   SpreadsheetApp.flush();
   return resposta(true);
 }
+
+// Parte 2. A única fonte de destinatários é a aba Radar.
+const MES_RADAR = /^20\d{2}-(0[1-9]|1[0-2])$/;
+function destinoRadar_(link) {
+  return typeof link === 'string' && link.length <= 1800 &&
+    /^https:\/\/(?:affluente\.com\.br|drive\.google\.com)\/[^\s<>"'\\]+$/.test(link) &&
+    !/^https:\/\/affluente\.com\.br\/radar\/ler(?:[/?#]|$)/i.test(link);
+}
+function escaparRadar_(v) {
+  return String(v).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+function mensagemRadar_(ed, dono, pessoa) {
+  const teste = !pessoa;
+  const ler = teste ? ed[3] : SITE_RADAR + 'ler?e=' + ed[0];
+  const sair = linkSaidaRadar_(teste ? 'teste' : pessoa[8]);
+  const saudacao = teste ? 'Olá!' : 'Olá, ' + String(pessoa[4]).trim() + '!';
+  const rodape = 'Você recebe este e-mail porque se cadastrou no Radar Affluente. Não quero mais receber: ';
+  const html = escaparRadar_;
+  return {
+    name:'João Paulo, da Affluente', replyTo:dono, to:teste ? dono : emailRadar_(pessoa[5]),
+    subject:(teste ? '[TESTE] ' : '') + ed[1],
+    body:saudacao+'\n\n'+ed[2]+'\n\nLer o Radar: '+ler+'\n\n'+rodape+sair,
+    htmlBody:'<p>'+html(saudacao)+'</p><p>'+html(ed[2]).replace(/\r?\n/g,'<br>')+
+      '</p><p><a href="'+html(ler)+'">Ler o Radar em PDF</a></p><p>'+rodape+
+      '<a href="'+html(sair)+'">Sair da lista</a></p>'
+  };
+}
+function abrirRadar_(props) {
+  const livro = SpreadsheetApp.openById(props.getProperty('PLANILHA_ID'));
+  if (props.getProperty('RADAR_PREPARADO') !== 'SIM' || livro.getSpreadsheetTimeZone() !== FUSO_AULA)
+    throw new Error('Prepare o Radar e confira o fuso de Manaus.');
+  return { radar:livro.getSheetByName('Radar'), ed:livro.getSheetByName('Edições'),
+    envios:livro.getSheetByName('Envios Radar') };
+}
+function edicoesRadar_(aba) {
+  const linhas = linhasRadar_(aba,COL_EDICOES);
+  const ids = new Set();
+  return linhas.map((e,i) => {
+    if (!e[0] && !e[5]) return null;
+    if (!MES_RADAR.test(e[0]) || ids.has(e[0])) throw new Error('Confira o mês da edição na linha '+(i+2));
+    ids.add(e[0]);
+    return {e, n:i+2};
+  }).filter(Boolean);
+}
+function assinaturaRadar_(e) {
+  const texto = JSON.stringify(e.slice(0,5));
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256, texto, Utilities.Charset.UTF_8));
+}
+function validaRadar_(e) {
+  return MES_RADAR.test(e[0]) && typeof e[1] === 'string' && e[1].trim() &&
+    e[1].length <= 180 && !/[\r\n]/.test(e[1]) && typeof e[2] === 'string' &&
+    e[2].trim() && e[2].length <= 15000 && destinoRadar_(e[3]) &&
+    e[4] instanceof Date && Number.isFinite(+e[4]) && !e[7];
+}
+function testarRadar() {
+  const props = PropertiesService.getScriptProperties();
+  const dono = verificarConta_(props);
+  const {ed} = abrirRadar_(props);
+  const rascunhos = edicoesRadar_(ed).filter(x=>x.e[5]==='Rascunho');
+  if (rascunhos.length !== 1 || !validaRadar_(rascunhos[0].e))
+    throw new Error('Deixe um único Rascunho completo. Confira mês, assunto, texto, link e data com hora.');
+  const {e} = rascunhos[0];
+  const id = e[0];
+  if (props.getProperty('inicioRadar:'+id)) throw new Error('Essa edição já começou.');
+  const assinatura = assinaturaRadar_(e);
+  props.deleteProperty('testeRadar:'+id);
+  MailApp.sendEmail(mensagemRadar_(e,dono,null));
+  comTravaRadar_(() => {
+    const atual = edicoesRadar_(ed).find(x=>x.e[0]===id);
+    if (!atual || atual.e[5] !== 'Rascunho' || assinaturaRadar_(atual.e) !== assinatura)
+      throw new Error('A edição mudou. Teste novamente.');
+    const instante = new Date().toISOString();
+    ed.getRange(atual.n,7).setNumberFormat('@').setValue(instante);
+    props.setProperty('testeRadar:'+id,assinatura+'|'+instante);
+  });
+}
+function horarioRadar_(props) {
+  const h = Number(Utilities.formatDate(new Date(),FUSO_AULA,'HH'));
+  return h >= 8 && h < 18 && props.getProperty('RADAR_ATIVO') === 'SIM';
+}
+function prontaRadar_(e,props) {
+  return ['Aprovado','Enviando'].includes(e[5]) && validaRadar_(e) &&
+    +e[4] <= Date.now() && !!e[6] &&
+    props.getProperty('testeRadar:'+e[0]) === assinaturaRadar_(e)+'|'+e[6] &&
+    (e[5] === 'Aprovado' || !!props.getProperty('inicioRadar:'+e[0]));
+}
+// A correspondência entre códigos e e-mails só existe em memória.
+// Um novo cadastro pode mudar o código sem liberar outro envio da mesma edição.
+function filaRadar_(abas,id) {
+  const registros = linhasRadar_(abas.radar,COL_RADAR);
+  const porCodigo = new Map(registros.filter(r=>r[8]).map(r=>[r[8],emailRadar_(r[5])]));
+  const historico = new Map();
+  linhasRadar_(abas.envios,COL_ENVIOS).forEach((v,i) => {
+    if (v[0] !== id) return;
+    const email = porCodigo.get(v[1]);
+    if (email) historico.set(email,{n:i+2,estado:v[2]});
+  });
+  const fila = new Map();
+  recentesRadar_(registros).forEach((r,email) => {
+    if (r[7] !== 'Ativo' || !COD_RADAR.test(r[8]) ||
+        !/^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)) return;
+    const anterior = historico.get(email);
+    if (anterior && (anterior.estado !== 'FALHA' ||
+        abas.envios.getRange(anterior.n,3).getNote() !== 'Tentativa 1')) return;
+    fila.set(email,{r,n:anterior ? anterior.n : 0});
+  });
+  return fila;
+}
+function reservarRadar_(abas,props,id,email,turno) {
+  return comTravaRadar_(() => {
+    const atual = edicoesRadar_(abas.ed).find(x=>x.e[0]===id);
+    if (!atual || !prontaRadar_(atual.e,props) || !horarioRadar_(props) ||
+        props.getProperty('turnoRadar') !== turno) return null;
+    const fila = filaRadar_(abas,id);
+    if (!fila.size) {
+      abas.ed.getRange(atual.n,6).setValue('Enviada');
+      abas.ed.getRange(atual.n,8).setNumberFormat('@').setValue(new Date().toISOString());
+      return null;
+    }
+    const item = fila.get(email);
+    if (!item) return {pular:true};
+    const {r,n} = item;
+    const linha = n || abas.envios.getLastRow()+1;
+    if (linha > abas.envios.getMaxRows()) abas.envios.insertRowAfter(linha-1);
+    const instante = new Date().toISOString();
+    if (!props.getProperty('inicioRadar:'+id)) props.setProperty('inicioRadar:'+id,instante);
+    if (atual.e[5] === 'Aprovado') abas.ed.getRange(atual.n,6).setValue('Enviando');
+    abas.envios.getRange(linha,1,1,4).setNumberFormat('@').setValues([[id,r[8],'CONFERIR',instante]]);
+    abas.envios.getRange(linha,3).setNote(n ? 'Tentativa 2' : 'Tentativa 1');
+    return {linha,r,e:atual.e};
+  });
+}
+function finalizarRadar_(aba,item,estado) {
+  comTravaRadar_(() => {
+    const v = aba.getRange(item.linha,1,1,4).getValues()[0];
+    if (v[0] !== item.e[0] || v[1] !== item.r[8] || v[2] !== 'CONFERIR')
+      throw new Error('Confira a ordem das linhas em Envios Radar.');
+    aba.getRange(item.linha,3,1,2).setValues([[estado,new Date().toISOString()]]);
+  });
+}
+function enviarRadar() {
+  const props = PropertiesService.getScriptProperties();
+  if (!horarioRadar_(props)) return;
+  const dono = verificarConta_(props);
+  const abas = abrirRadar_(props);
+  const inicio = Date.now();
+  // Uma execução por vez, sem ocupar a trava dos formulários durante o envio.
+  const turno = comTravaRadar_(() => {
+    const anterior = props.getProperty('turnoRadar');
+    if (anterior && inicio-Number(anterior.split('|')[0]) < 420000) return '';
+    const valor = inicio+'|'+Utilities.getUuid();
+    props.setProperty('turnoRadar',valor);
+    return valor;
+  });
+  if (!turno) return;
+  try {
+    const limite = Math.min(100,MailApp.getRemainingDailyQuota()-200);
+    let tentativas = 0;
+    for (const {e} of edicoesRadar_(abas.ed)) {
+      if (!prontaRadar_(e,props)) continue;
+      const id = e[0];
+      const candidatos = [...filaRadar_(abas,id).keys()];
+      for (const email of candidatos) {
+        if (tentativas >= limite || Date.now()-inicio > 240000 || !horarioRadar_(props) ||
+            MailApp.getRemainingDailyQuota() <= 200) return;
+        const item = reservarRadar_(abas,props,id,email,turno);
+        if (!item) break;
+        if (item.pular) continue;
+        tentativas++;
+        const msg = mensagemRadar_(item.e,dono,item.r);
+        let estado = 'ENVIADO';
+        try { MailApp.sendEmail(msg); }
+        catch (erro) {
+          // Uma resposta incerta nunca pode liberar uma repetição automática.
+          estado = /timeout|timed out|interromp|tempo limite|unknown|internal error/i.test(String(erro))
+            ? 'CONFERIR' : 'FALHA';
+        }
+        finalizarRadar_(abas.envios,item,estado);
+      }
+      // Cadastros novos e a primeira falha ficam para a próxima execução.
+      reservarRadar_(abas,props,id,null,turno);
+    }
+  } finally {
+    comTravaRadar_(() => {
+      if (props.getProperty('turnoRadar') === turno) props.deleteProperty('turnoRadar');
+    });
+  }
+}

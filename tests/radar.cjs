@@ -9,7 +9,7 @@ function simular() {
   const s = { agora: Date.parse("2027-01-05T14:00Z"), mensagens: [], cota: 1500, travado: false };
   const abas = s.abas = {};
   function inserir(nome) {
-    const rows = abas[nome] = [];
+    const rows = abas[nome] = [], notas = {};
     return {
       getLastRow: () => rows.length, getMaxRows: () => 1000, getMaxColumns: () => 26,
       getLastColumn: () => rows[0]?.length || 0, getFilter: () => null, setFrozenRows() {},
@@ -28,7 +28,7 @@ function simular() {
           },
           setValue(v) { return this.setValues([[v]]) },
           setNumberFormat(){return this}, setFontWeight(){return this}, setFontColor(){return this},
-          setBackground(){return this}, setNote(){return this},
+          setBackground(){return this}, setNote(v){notas[i+","+j]=v;return this}, getNote(){return notas[i+","+j]},
           createTextFinder(v) { return { matchEntireCell(){return this}, findNext(){
             const n=rows.findIndex(r=>r[j-1]===v);
             return n<0?null:{getRow:()=>n+1};
@@ -112,4 +112,91 @@ test("Radar 2 | confirmação, repetição, prévia e retorno sem reusar saída"
   const c=s.inscrever();
   assert.deepEqual(s.sair(crypto.randomUUID()),s.sair(a[8]));assert.equal(c[7],"Ativo");
   assert.equal(s.post({tipo:"radarSair",codigo:c[8],chave:"incorreta"}).ok,false);
+});
+function edicao() {
+  const s=simular();s.g.prepararRadar();
+  s.ed=["2027-01","Assunto","<texto>","https://drive.google.com/file/d/exemplo/view",new s.g.Date(s.agora),"Rascunho","",""];
+  s.abas["Edições"].push(s.ed);
+  s.g.testarRadar();
+  s.teste=s.mensagens.pop();
+  s.p.RADAR_ATIVO="SIM";
+  s.ed[5]="Aprovado";
+  s.enviar=()=>s.g.enviarRadar();
+  s.envios=s.abas["Envios Radar"];
+  return s;
+}
+test("Radar 3 e 8 | só ativos, sem duplicar, saída, retorno e prévia",()=>{
+  const s=edicao();
+  const a=s.inscrever();s.inscrever("NOME@example.invalid",{nome:"<nome>"});
+  const b=s.inscrever("saiu@example.invalid");s.sair(b[8]);
+  s.inscrever("fora@example.invalid",{ambiente:"preview"});
+  s.inscrever("interno@example.invalid",{nome:"TESTE INTERNO"});
+  s.inscrever("invalido@example.invalid")[7]="Inválido";
+  s.inscrever("voltou@example.invalid").splice(7,1,"Saiu");s.inscrever("voltou@example.invalid");
+  s.enviar();s.enviar();
+  assert.equal(s.ed[5],"Enviada");
+  assert.deepEqual(s.mensagens.map(m=>m.to),["nome@example.invalid","voltou@example.invalid"]);
+  assert.equal(s.envios.length,3);
+  assert.ok(!JSON.stringify(s.envios).includes("@"));
+  assert.notEqual(s.envios[1][1],a[8]);
+  const msg=s.mensagens[0];
+  assert.match(msg.htmlBody,/&lt;nome&gt;/);assert.match(msg.htmlBody,/&lt;texto&gt;/);
+  assert.match(msg.body,/radar\/ler\?e=2027-01/);assert.ok(msg.body.includes(s.envios[1][1]));
+  assert.ok(!msg.bcc&&!msg.cc);
+});
+test("Radar 4 | teste corporativo não aprova, trava de conteúdo, data, horário e chave",()=>{
+  const s=edicao();s.inscrever();
+  assert.equal(s.teste.to,s.p.EMAIL_AVISO);assert.match(s.teste.subject,/^\[TESTE\]/);
+  assert.match(s.teste.body,/sair\?c=teste/);
+  for(const [i,v] of [[5,"Rascunho"],[5,"Enviando"],[6,""],[1,"Novo"],[2,"Novo"],
+      [3,"https://affluente.com.br/outro"],[4,new s.g.Date(s.agora+3600000)]]){
+    const antigo=s.ed[i];s.ed[i]=v;s.enviar();s.ed[i]=antigo;
+  }
+  s.p.RADAR_ATIVO="NAO";s.enviar();s.p.RADAR_ATIVO="SIM";
+  s.agora+=8*3600000;s.enviar();
+  assert.equal(s.mensagens.length,0);assert.equal(s.envios.length,1);
+  s.ed[5]="Rascunho";s.ed[3]="https://drive.google.com.falso.invalid/x";
+  assert.throws(()=>s.g.testarRadar());
+});
+test("Radar 5 e 7 | interrupção, nova inscrição durante o envio e duas execuções",()=>{
+  const s=edicao();s.inscrever();s.inscrever("b@example.invalid");
+  let livre,ok;
+  s.aoEnviar=()=>{
+    livre=!s.travado;
+    s.g.enviarRadar();
+    ok=s.inscrever("c@example.invalid")[7];
+    s.aoEnviar=null;
+  };
+  const gravar=s.g.finalizarRadar_;
+  s.g.finalizarRadar_=()=>{throw Error("interrupção")};
+  assert.throws(s.enviar,/interrupção/);
+  assert.equal(s.envios[1][2],"CONFERIR");assert.equal(livre,true);assert.equal(ok,"Ativo");
+  s.g.finalizarRadar_=gravar;
+  s.inscrever();s.enviar();s.enviar();
+  assert.deepEqual(s.mensagens.map(m=>m.to),["nome@example.invalid","b@example.invalid","c@example.invalid"]);
+  assert.equal(s.ed[5],"Enviada");
+});
+test("Radar 6 | Parar, cota reservada e saída antes do próximo e-mail",()=>{
+  const s=edicao();s.inscrever();s.inscrever("b@example.invalid");s.inscrever("c@example.invalid");
+  const d=s.inscrever("d@example.invalid");
+  s.aoEnviar=()=>{s.ed[5]="Parar";s.aoEnviar=null};
+  s.enviar();assert.equal(s.mensagens.length,1);s.ed[5]="Aprovado";s.cota=201;
+  s.aoEnviar=()=>{s.sair(d[8]);s.aoEnviar=null};
+  s.enviar();assert.equal(s.mensagens.length,2);s.enviar();assert.equal(s.cota,200);
+  s.agora+=86400000;s.cota=1500;s.enviar();
+  assert.equal(s.mensagens.length,3);assert.equal(s.ed[5],"Enviada");
+});
+test("Radar | no máximo 100, falha repetida só uma vez e incerteza preservada",()=>{
+  const s=edicao();
+  for(let i=0;i<101;i++)s.inscrever(i+"@example.invalid");
+  let chamadas=0;
+  s.aoEnviar=m=>{
+    chamadas++;
+    if(m.to==="0@example.invalid")throw Error("timeout");
+    if(m.to==="1@example.invalid")throw Error("falha confirmada");
+  };
+  s.enviar();assert.equal(chamadas,100);assert.equal(s.ed[5],"Enviando");
+  s.enviar();s.enviar();
+  assert.equal(chamadas,102);assert.equal(s.envios[1][2],"CONFERIR");assert.equal(s.envios[2][2],"FALHA");
+  assert.equal(s.ed[5],"Enviada");
 });
