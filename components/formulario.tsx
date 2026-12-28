@@ -30,7 +30,7 @@ const info = {
   ],
   radar: [
     "Quero receber o Radar gratuitamente",
-    "Um e-mail por mês. Para cancelar, responda ao boletim pedindo a saída.",
+    "Um e-mail por mês. Para cancelar, use o link no fim de cada edição ou responda ao boletim.",
   ],
 };
 export function Formulario({

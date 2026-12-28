@@ -22,6 +22,7 @@ function doPost(e) {
     const chave=props.getProperty('PLANILHA_CHAVE');
     const aviso=props.getProperty('EMAIL_AVISO');
     if(!chave||data.chave!==chave||!aviso||!props.getProperty('PLANILHA_ID'))return resposta(false);
+    if(data.tipo==='radarSair') return sairRadar_(data, props, lock);
     if(data.tipo==='espera'){
       if(data.complementar || data.aceitaAviso!=='sim' ||
          !['/','/formacao'].includes(data.pagina) ||
@@ -50,6 +51,13 @@ function doPost(e) {
     if(!lock.tryLock(8000))return resposta(false);
     const [nome,...campos]=ABAS[data.tipo];
     const colunas=['idEnvio','enviadoEm','pagina','origem'].concat(campos);
+    // A versão da Aula pode ser usada antes de preparar a aba Radar.
+    if (data.tipo === 'radar' && props.getProperty('RADAR_PREPARADO') === 'SIM') {
+      colunas.push(...EXTRAS_RADAR);
+      data.situacao = data.ambiente === 'production' && !testeInterno_(data) ? 'Ativo' : 'Teste';
+      data.codigoSaida = Utilities.getUuid();
+      data.saiuEm = '';
+    }
     const livro=SpreadsheetApp.openById(props.getProperty('PLANILHA_ID'));
     const aba=livro.getSheetByName(nome)||livro.insertSheet(nome);
     if(!aba.getLastRow()) {
@@ -96,7 +104,7 @@ function doPost(e) {
     if (inscricao && data.ambiente === 'preview') {
       try { guardarAulaTeste_(data, props); } catch (_) {}
     }
-    if (interno) return resposta(true);
+    if (interno || (data.tipo==='espera' && data.controle==='TESTE INTERNO')) return resposta(true);
     let statusConfirmacao = '';
     try {
       if (inscricao) {
@@ -133,7 +141,12 @@ function mensagemConfirmacao(d) {
     texto = 'Seu pedido para a Formação Affluente foi registrado. Você receberá a proposta neste e-mail em até 48 horas.\n\nSe quiser acrescentar uma informação sobre a equipe ou a tarefa que precisa melhorar, responda a esta mensagem.';
   } else if (d.tipo === 'radar') {
     assunto = 'Sua assinatura do Radar Affluente está confirmada';
-    texto = 'Você está na lista do Radar Affluente. A cada mês, enviaremos uma análise gratuita sobre o abastecimento em Manaus.\n\nPara cancelar a assinatura ou se não reconhece este cadastro, responda a este e-mail pedindo a retirada.';
+    texto = 'Você está na lista do Radar Affluente. A cada mês, enviaremos uma análise gratuita sobre o abastecimento em Manaus.\n\n' +
+      (d.codigoSaida
+        ? 'Se quiser sair da lista ou não reconhece este cadastro, use este link: ' +
+          linkSaidaRadar_(d.situacao === 'Ativo' ? d.codigoSaida : 'teste') +
+          '. Você também pode responder a este e-mail.'
+        : 'Para cancelar a assinatura ou se não reconhece este cadastro, responda a este e-mail pedindo a retirada.');
   } else throw new Error('Tipo inválido');
   return {subject:assunto,body:entrada+texto+'\n\n'+assinatura};
 }

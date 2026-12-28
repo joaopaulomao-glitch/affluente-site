@@ -69,7 +69,10 @@ export default function Page() {
               <p>
                 <strong>Radar.</strong> Usamos seu nome e e-mail para enviar o
                 boletim mensal. Informar a empresa é opcional. Para cancelar,
-                responda ao boletim ou use o canal de atendimento abaixo.
+                use o link no fim de cada edição, responda ao boletim ou use o
+                canal de atendimento abaixo. Depois da saída, guardamos seu
+                e-mail apenas para não enviar de novo, até o fim do prazo de
+                guarda ou até você pedir a exclusão.
               </p>
               <p>
                 <strong>Lista de espera.</strong> Com seu consentimento, usamos

@@ -724,3 +724,5 @@ test("Aula | inscrição sem telefone e validação só com consentimento", asyn
     else process.env.PLANILHA_URL = PLANILHA_URL;
   }
 });
+
+require("./radar.cjs");

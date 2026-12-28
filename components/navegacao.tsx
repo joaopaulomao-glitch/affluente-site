@@ -6,7 +6,7 @@ import { contato } from "@/conteudo/contato";
 export function Origem() {
   useEffect(() => {
     const pagina = location.pathname.replace(/\/$/, "") || "/";
-    if (pagina.includes("inscricao-feita") || pagina.includes("pedido-enviado"))
+    if (pagina === "/radar/sair" || pagina.includes("inscricao-feita") || pagina.includes("pedido-enviado"))
       return;
     medir("visita", pagina);
     function registrar(e: MouseEvent) {
